@@ -139,6 +139,72 @@ async def test_run_scheduled_action_happy_path(db_session, test_user_email):
     assert refreshed.last_run_at is not None
 
 
+async def test_run_scheduled_action_uses_visual_summary_in_notification(
+    db_session, test_user_email
+):
+    svc = ScheduledActionService(db_session)
+    action = await svc.create(
+        user_id=test_user_email,
+        prompt="Daily Radar",
+        cron_expr="0 9 * * *",
+        title="Daily Radar",
+    )
+
+    patches: list = []
+    _, _, chat_instance, send_stub = await _make_stub_module(action, patches, db_session=db_session)
+
+    async def _visual_stream(**kwargs):
+        from app.services.llm_provider import ChatChunk
+
+        yield ChatChunk(
+            content="",
+            is_finished=False,
+            metadata={
+                "tool_result": {
+                    "tool_name": "render_ui",
+                    "result": {
+                        "ok": True,
+                        "presentation": {"summary": "Top radar headline summary"},
+                    },
+                }
+            },
+        )
+        yield ChatChunk(content="", is_finished=True, metadata={"visual_answer": True})
+
+    chat_instance.send_message = MagicMock(side_effect=_visual_stream)
+
+    session_maker_mock = MagicMock()
+
+    class _Ctx:
+        async def __aenter__(self):  # noqa: N805
+            return db_session
+
+        async def __aexit__(self, *_):  # noqa: N805
+            return False
+
+    session_maker_mock.return_value = _Ctx()
+    patches.append(patch("app.jobs.scheduled_action_job.async_session_maker", session_maker_mock))
+    patches.append(
+        patch(
+            "app.jobs.scheduled_action_job.get_settings",
+            return_value=SimpleNamespace(scheduled_action_model="glm-5.3:cloud"),
+        )
+    )
+
+    for p in patches:
+        p.start()
+    try:
+        from app.jobs.scheduled_action_job import run_scheduled_action
+
+        await run_scheduled_action(action.id)
+    finally:
+        for p in reversed(patches):
+            p.stop()
+
+    send_stub.assert_awaited_once()
+    assert send_stub.await_args.kwargs["body"] == "Top radar headline summary"
+
+
 async def test_run_scheduled_action_skips_inactive(db_session, test_user_email):
     svc = ScheduledActionService(db_session)
     action = await svc.create(

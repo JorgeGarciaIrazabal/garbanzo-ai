@@ -18,12 +18,13 @@ class _ReadAloud extends Mock implements ReadAloudController {}
 class _Service extends VisualUIService {
   int submissions = 0;
   bool fail = false;
+  bool available = true;
   final records = <Map<String, dynamic>>[];
   @override
   Future<Map<String, dynamic>> state(
     String conversationId,
     String callId,
-  ) async => {'available': true, 'submissions': records};
+  ) async => {'available': available, 'submissions': records};
   @override
   Future<Map<String, dynamic>> submit(
     String conversationId,
@@ -571,4 +572,249 @@ void main() {
       expect(submitted.single['name'], 'Water plants');
     },
   );
+
+  testWidgets(
+    'visual answer toggles text summary and renders thinking and KB sources',
+    (tester) async {
+      final base = _message([
+        {'id': 'root', 'component': 'Metric', 'label': 'Sales', 'value': '42'},
+      ]);
+      final enriched = base.copyWith(
+        metadata: {
+          ...base.metadata!,
+          'thinking': 'Compared Q1 vs Q2 performance.',
+          'kb_sources': ['quarterly-report.pdf'],
+          'memories_used': 2,
+        },
+      );
+      await tester.pumpWidget(
+        _wrap(
+          VisualAnswer(
+            message: enriched,
+            conversationId: null,
+            canSubmit: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Sales'), findsOneWidget);
+      expect(find.text('quarterly-report.pdf'), findsOneWidget);
+      expect(find.text('Show thinking'), findsOneWidget);
+
+      await tester.tap(find.text('View as text'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sales'), findsNothing);
+      expect(find.text('A useful visual answer'), findsOneWidget);
+
+      await tester.tap(find.text('View visual'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sales'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'older turns retire unclicked follow-up choices quietly while keeping unsubmitted forms read-only',
+    (tester) async {
+      final staleService = _Service()..available = false;
+      await tester.pumpWidget(
+        _wrap(
+          VisualAnswer(
+            message: _message([
+              {
+                'id': 'root',
+                'component': 'Choices',
+                'action': 'choose',
+                'options': [
+                  {'label': 'Explore deeper', 'value': 'deep'},
+                ],
+              },
+            ]),
+            conversationId: 'chat-1',
+            canSubmit: true,
+            service: staleService,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Explore deeper'), findsNothing);
+      expect(
+        find.text(
+          'This answer is available for viewing. Start a new request to make further changes.',
+        ),
+        findsNothing,
+      );
+
+      final formMessage = ChatMessage(
+        id: 'message-form',
+        role: 'tool_result',
+        content: 'Create reminder form',
+        createdAt: DateTime(2026),
+        metadata: {
+          'tool_call_id': 'call-form',
+          'tool_name': 'render_ui',
+          'result': {
+            'ok': true,
+            'presentation': {
+              'summary': 'Create reminder form',
+              'surface_id': 'form-surface',
+              'components': [
+                {
+                  'id': 'root',
+                  'component': 'Form',
+                  'action': 'save',
+                  'submitLabel': 'Save reminder',
+                  'fields': [
+                    {'name': 'title', 'label': 'Title', 'type': 'text'},
+                  ],
+                },
+              ],
+              'actions': [
+                {'id': 'save', 'kind': 'follow_up', 'prompt': 'Save'},
+              ],
+            },
+          },
+        },
+      );
+      await tester.pumpWidget(
+        _wrap(
+          VisualAnswer(
+            key: const ValueKey('stale-form'),
+            message: formMessage,
+            conversationId: 'chat-1',
+            canSubmit: true,
+            service: staleService,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Save reminder'), findsOneWidget);
+      expect(
+        find.text(
+          'This answer is available for viewing. Start a new request to make further changes.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'new catalog polish: metric trend, timeline when, checklist progress, nested panels, textarea & date picker',
+    (tester) async {
+      final message = _message([
+        {
+          'id': 'root',
+          'component': 'Card',
+          'title': 'Outer card',
+          'children': ['kpi', 'steps', 'tasks', 'form'],
+        },
+        {
+          'id': 'kpi',
+          'component': 'Metric',
+          'label': 'Revenue',
+          'value': '\$120k',
+          'trend': '+14%',
+          'trendDirection': 'up',
+        },
+        {
+          'id': 'steps',
+          'component': 'Timeline',
+          'items': [
+            {'when': 'Day 1', 'title': 'Kickoff', 'detail': 'Align scope'},
+            {'when': 'Day 2', 'title': 'Launch'},
+          ],
+        },
+        {
+          'id': 'tasks',
+          'component': 'Checklist',
+          'items': [
+            {'label': 'Draft plan', 'checked': true},
+            {'label': 'Review plan', 'checked': false},
+          ],
+        },
+        {
+          'id': 'form',
+          'component': 'Form',
+          'action': 'choose',
+          'submitLabel': 'Send update',
+          'fields': [
+            {
+              'name': 'due',
+              'label': 'Due date',
+              'type': 'date',
+              'value': '2026-05-10',
+            },
+            {'name': 'notes', 'label': 'Notes', 'type': 'textarea'},
+          ],
+        },
+      ]);
+      await tester.pumpWidget(
+        _wrap(
+          VisualAnswer(
+            message: message,
+            conversationId: null,
+            canSubmit: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('+14%'), findsOneWidget);
+      expect(find.text('Day 1'), findsOneWidget);
+      expect(find.text('1 of 2 completed'), findsOneWidget);
+      await tester.ensureVisible(find.text('Review plan'));
+      await tester.tap(find.text('Review plan'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 of 2 completed'), findsOneWidget);
+      expect(find.byIcon(Icons.calendar_today_outlined), findsOneWidget);
+    },
+  );
+
+  testWidgets('desktop table copies CSV and opens expanded dialog', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1024, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    String? copiedText;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copiedText = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+
+    await tester.pumpWidget(
+      _wrap(
+        const VisualTable(
+          data: {
+            'columns': ['Item', 'Qty'],
+            'rows': [
+              ['Apples, Gala', 12],
+              ['Bananas', 5],
+            ],
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.copy_all_outlined));
+    await tester.pumpAndSettle();
+    expect(copiedText, 'Item,Qty\n"Apples, Gala",12\nBananas,5');
+
+    await tester.tap(find.byIcon(Icons.open_in_full_rounded));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
+  });
 }

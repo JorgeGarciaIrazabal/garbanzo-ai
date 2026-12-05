@@ -186,6 +186,37 @@ class ChatProvider extends ChangeNotifier {
     _notifySafely();
   }
 
+  /// Stream a newly submitted visual follow-up live over SSE, falling back to
+  /// durable server polling if the stream already finished.
+  void streamVisualFollowUp(
+    String conversationId,
+    String messageId, {
+    String? displayText,
+  }) {
+    if (_currentConversation?.id != conversationId || isSending) return;
+    _clearError();
+    _actionEpoch++;
+    _isSending = true;
+    if (displayText != null &&
+        displayText.isNotEmpty &&
+        !_messages.any((m) => m.id == messageId)) {
+      _messages = [
+        ..._messages,
+        buildOptimisticUiFollowUpMessage(messageId, displayText),
+      ];
+    }
+    _notifySafely();
+    try {
+      _consumeAssistantStream(
+        _chatService.streamVisualFollowUp(conversationId, messageId),
+        fallbackToRecoveryOnError: true,
+      );
+    } catch (_) {
+      _isSending = false;
+      followServerResponse(conversationId);
+    }
+  }
+
   bool _syncingFromServer = false;
 
   Future<void> syncFromServer() async {
@@ -262,24 +293,7 @@ class ChatProvider extends ChangeNotifier {
     if (_stream.isActive) await stopStreaming();
     _actionEpoch++;
     _messages = [];
-    final switched = response.topic;
-    _currentConversation = current.copyWith(
-      title: switched?.label ?? current.title,
-      messageCount: 0,
-      messages: const [],
-      hasMoreMessages: false,
-      contextSummary: null,
-      activeTopicId: switched?.id,
-      activeTopic: switched == null
-          ? null
-          : topicNodeFromSwitched(
-              switched,
-              contextStatus: response.contextStatus,
-            ),
-      topicIsPinned: switched?.pinned ?? false,
-      contextVersion: response.contextVersion,
-      sessionEpoch: response.sessionEpoch,
-    );
+    _currentConversation = conversationAfterTopicSwitch(current, response);
     _clearError();
     _updateConversationInList();
     _notifySafely();
@@ -287,24 +301,13 @@ class ChatProvider extends ChangeNotifier {
 
   void applyTopicCombine(TopicSwitchResponse response) {
     final current = _currentConversation;
-    final combined = response.topic;
     if (current == null ||
         current.id != response.conversationId ||
-        combined == null) {
+        response.topic == null) {
       return;
     }
     _actionEpoch++;
-    _currentConversation = current.copyWith(
-      title: combined.label,
-      activeTopicId: combined.id,
-      activeTopic: topicNodeFromSwitched(
-        combined,
-        contextStatus: response.contextStatus,
-      ),
-      topicIsPinned: combined.pinned,
-      contextVersion: response.contextVersion,
-      sessionEpoch: response.sessionEpoch,
-    );
+    _currentConversation = conversationAfterTopicCombine(current, response);
     _updateConversationInList();
     _notifySafely();
   }
@@ -680,23 +683,19 @@ class ChatProvider extends ChangeNotifier {
 
   Future<void> regenerateLastAssistant() async {
     if (_currentConversation == null || isSending) return;
-
-    final lastAssistantIdx = _messages.lastIndexWhere(
-      (m) => m.isAssistant && !m.id.startsWith('temp-'),
-    );
-    if (lastAssistantIdx < 0) return;
-    final messageId = _messages[lastAssistantIdx].id;
+    final slice = findRegeneratableTurnSlice(_messages);
+    if (slice == null) return;
 
     _clearError();
     _actionEpoch++;
     _isSending = true;
-    _messages = _messages.sublist(0, lastAssistantIdx);
+    _messages = slice.remainingMessages;
     _notifySafely();
 
     try {
       final stream = _chatService.regenerateMessage(
         _currentConversation!.id,
-        messageId,
+        slice.messageId,
       );
       _consumeAssistantStream(stream);
     } catch (e) {
@@ -756,7 +755,10 @@ class ChatProvider extends ChangeNotifier {
     }
   }
 
-  void _consumeAssistantStream(Stream<ChatResponseChunk> stream) {
+  void _consumeAssistantStream(
+    Stream<ChatResponseChunk> stream, {
+    bool fallbackToRecoveryOnError = false,
+  }) {
     final assistantMessageId = 'temp-${_uuid.v4()}';
     final streamConversationId = _currentConversation?.id;
     final streamActionEpoch = _actionEpoch;
@@ -821,7 +823,13 @@ class ChatProvider extends ChangeNotifier {
           _notifySafely();
         } else if (chunk.isToolResult) {
           _syncStreamingIntoList();
-          final resultMsg = buildTempToolResultMessage(chunk.toolResult);
+          final tr = chunk.toolResult;
+          final isVisual = tr?.toolName == 'render_ui';
+          final resultMsg = buildTempToolResultMessage(
+            tr,
+            pendingThinking: isVisual ? accumulatedThinking : null,
+          );
+          if (isVisual) accumulatedThinking = '';
           if (resultMsg != null) {
             _messages = insertMessagesBeforeAnchor(
               _messages,
@@ -829,7 +837,6 @@ class ChatProvider extends ChangeNotifier {
               [resultMsg],
             );
           }
-          final tr = chunk.toolResult;
           if (tr != null) {
             panel.openFromToolResult(tr.toolName, tr.result);
           }
@@ -862,17 +869,29 @@ class ChatProvider extends ChangeNotifier {
         _stream.clear();
         _liveness.reset();
         final connErr = isStreamConnectionError(e);
-        if (connErr) {
+        if (connErr || fallbackToRecoveryOnError) {
+          if (accumulatedContent.isEmpty && accumulatedThinking.isEmpty) {
+            _messages = _messages
+                .where((m) => m.id != assistantMessageId)
+                .toList();
+          }
           _clearError();
           final id = _currentConversation?.id;
           if (id != null) {
-            _recovery.begin(conversationId: id, currentMessages: _messages);
+            _recovery.begin(
+              conversationId: id,
+              currentMessages: _messages,
+              initialState: fallbackToRecoveryOnError && !connErr
+                  ? ChatResponseRecoveryState.syncing
+                  : ChatResponseRecoveryState.waitingForConnection,
+            );
           }
+          _notifySafely();
         } else {
           _setError(friendlyStreamError(e));
+          _notifySafely();
+          _reloadCurrentConversation();
         }
-        _notifySafely();
-        if (!connErr) _reloadCurrentConversation();
       },
       onDone: () {
         if (!ownsCurrentState()) return;
@@ -944,16 +963,9 @@ class ChatProvider extends ChangeNotifier {
   }
 
   void _applyToolExecution(Map<String, dynamic>? execution) {
-    final callId = execution?['tool_call_id'];
-    if (execution == null || callId == null) return;
-    final idx = _messages.indexWhere((m) => m.id == 'temp-tool-call-$callId');
-    if (idx < 0) return;
-    final message = _messages[idx];
-    _upsertIntoList(
-      message.copyWith(
-        metadata: {...?message.metadata, 'tool_execution': execution},
-      ),
-    );
+    final updated = applyToolExecutionToMessages(_messages, execution);
+    if (updated == null) return;
+    _messages = updated;
     _liveness.noteSignal();
     _notifySafely();
   }

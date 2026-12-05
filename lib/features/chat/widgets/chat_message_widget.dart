@@ -76,6 +76,7 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
         key: ValueKey(widget.message.toolCallId),
         message: widget.message,
         conversationId: widget.conversationId,
+        isLastAssistant: widget.isLastAssistant,
         canSubmit: !context.select<ChatProvider, bool>(
           (chat) => chat.isSending,
         ),
@@ -122,6 +123,7 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
     final message = widget.message;
+    final displayText = message.displayContent;
 
     final bubbleColor = Color.alphaBlend(
       colorScheme.primary.withValues(alpha: isDark ? 0.14 : 0.08),
@@ -160,9 +162,9 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
                         colorScheme: colorScheme,
                         textTheme: theme.textTheme,
                       ),
-                    if (message.content.isNotEmpty)
+                    if (displayText.isNotEmpty)
                       MessageContent(
-                        content: message.content,
+                        content: displayText,
                         isUser: true,
                         colorScheme: colorScheme,
                         textTheme: theme.textTheme,
@@ -172,7 +174,7 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
               ),
             ),
           ),
-          if (message.content.isNotEmpty)
+          if (displayText.isNotEmpty)
             RevealOnHover(
               revealed: _hovered || message.isStarred,
               child: Padding(
@@ -182,7 +184,7 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
                   runSpacing: 4,
                   alignment: WrapAlignment.end,
                   children: [
-                    CopyButton(content: message.content),
+                    CopyButton(content: displayText),
                     if (widget.conversationId != null &&
                         !widget.isStreaming &&
                         !message.id.startsWith('temp-')) ...[
@@ -191,7 +193,8 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
                         conversationId: widget.conversationId!,
                       ),
                     ],
-                    if (!message.id.startsWith('temp-'))
+                    if (!message.id.startsWith('temp-') &&
+                        !message.isUiFollowUp)
                       Builder(
                         builder: (ctx) {
                           final chat = ctx.watch<ChatProvider>();
@@ -204,7 +207,7 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
                         },
                       ),
                     RememberThisButton(
-                      content: message.content,
+                      content: displayText,
                       sourceConversationId: widget.conversationId,
                     ),
                     if (!message.id.startsWith('temp-')) ...[

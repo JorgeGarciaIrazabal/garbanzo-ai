@@ -3780,4 +3780,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchTopicsHint => 'Search topics...';
+
+  @override
+  String get visualPreparing => 'Building visual answer…';
+
+  @override
+  String get visualViewText => 'View as text';
+
+  @override
+  String get visualViewVisual => 'View visual';
+
+  @override
+  String get visualCopyCsv => 'Copy CSV';
+
+  @override
+  String get visualCsvCopied => 'Table copied as CSV';
+
+  @override
+  String get visualExpandTable => 'Expand table';
+
+  @override
+  String get visualPickDate => 'Select date';
+
+  @override
+  String get visualOpenResult => 'Open';
+
+  @override
+  String visualChecklistProgress(int done, int total) {
+    return '$done of $total completed';
+  }
+
+  @override
+  String visualShowingRows(int shown, int total) {
+    return '$shown of $total rows';
+  }
 }

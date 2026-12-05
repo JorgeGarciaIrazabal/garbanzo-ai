@@ -12,9 +12,10 @@ import 'package:uuid/uuid.dart';
 import 'package:garbanzo_ai/features/chat/models/chat_message.dart';
 import 'package:garbanzo_ai/features/chat/providers/chat_provider.dart';
 import 'package:garbanzo_ai/features/chat/services/visual_ui_service.dart';
-import 'package:garbanzo_ai/features/chat/widgets/message/copy_button.dart';
-import 'package:garbanzo_ai/features/chat/widgets/message/speak_button.dart';
+import 'package:garbanzo_ai/features/chat/widgets/message/message_content.dart';
+import 'package:garbanzo_ai/features/chat/widgets/visual_answers/visual_answer_chrome.dart';
 import 'package:garbanzo_ai/features/chat/widgets/visual_answers/visual_components.dart';
+import 'package:garbanzo_ai/features/chat/widgets/visual_answers/visual_layout.dart';
 import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
 
 /// The SDK is confined here; chat history and model calls remain app-owned.
@@ -24,12 +25,14 @@ class VisualAnswer extends StatefulWidget {
     required this.message,
     required this.conversationId,
     required this.canSubmit,
+    this.isLastAssistant = false,
     this.service,
   });
 
   final ChatMessage message;
   final String? conversationId;
   final bool canSubmit;
+  final bool isLastAssistant;
   final VisualUIService? service;
 
   @override
@@ -39,14 +42,67 @@ class VisualAnswer extends StatefulWidget {
 class _VisualAnswerState extends State<VisualAnswer> {
   genui.SurfaceController? _controller;
   StreamSubscription<genui.ChatMessage>? _sdkErrors;
+  final ValueNotifier<int> _surfaceRevision = ValueNotifier<int>(0);
   Object? _error;
   bool _available = false;
+  bool _hydrating = false;
+  bool _hydrated = false;
+  bool _showTextSummary = false;
   final _statuses = <String, Map<String, dynamic>>{};
   final _inFlight = <String>{};
   final _requestIds = <String, String>{};
 
   Map<String, dynamic> get _presentation => widget.message.visualPresentation!;
   VisualUIService get _service => widget.service ?? VisualUIService();
+
+  void _bumpSurface() => _surfaceRevision.value++;
+
+  /// Unclicked follow-up `Choices` on older turns collapse quietly once the
+  /// conversation moves past them, while submitted choices and forms stay
+  /// visible as part of the permanent transcript.
+  Set<String> get _retiredActions {
+    if (!_hydrated ||
+        _hydrating ||
+        !widget.canSubmit ||
+        _available ||
+        _error != null) {
+      return const {};
+    }
+    final actionKinds = <String, String>{
+      for (final raw in (_presentation['actions'] as List).cast<Map>())
+        if (raw['id'] is String && raw['kind'] is String)
+          raw['id'] as String: raw['kind'] as String,
+    };
+    final retired = <String>{};
+    for (final comp in (_presentation['components'] as List).cast<Map>()) {
+      if (comp['component'] == 'Choices' && comp['action'] is String) {
+        final actionId = comp['action'] as String;
+        if (actionKinds[actionId] == 'follow_up' &&
+            !_statuses.containsKey(actionId)) {
+          retired.add(actionId);
+        }
+      }
+    }
+    return retired;
+  }
+
+  bool get _hasRemainingReadOnlyActions {
+    if (!_hydrated ||
+        _hydrating ||
+        !widget.canSubmit ||
+        _available ||
+        _error != null) {
+      return false;
+    }
+    final retired = _retiredActions;
+    for (final raw in (_presentation['actions'] as List).cast<Map>()) {
+      final id = raw['id'];
+      if (id is String && !_statuses.containsKey(id) && !retired.contains(id)) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   @override
   void initState() {
@@ -58,6 +114,9 @@ class _VisualAnswerState extends State<VisualAnswer> {
   @override
   void didUpdateWidget(VisualAnswer oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.canSubmit != widget.canSubmit) {
+      _bumpSurface();
+    }
     if (!oldWidget.canSubmit && widget.canSubmit) _hydrate();
   }
 
@@ -85,21 +144,25 @@ class _VisualAnswerState extends State<VisualAnswer> {
           (entry) => genui.CatalogItem(
             name: entry.key,
             dataSchema: Schema.fromMap(Map<String, Object?>.from(entry.value)),
-            widgetBuilder: (item) {
-              try {
-                return buildVisualComponent(
-                  item,
-                  onSubmit: _submit,
-                  canSubmit: widget.canSubmit && _available,
-                  statuses: _statuses,
-                  inFlight: _inFlight,
-                );
-              } catch (error) {
-                return Text(
-                  '${AppLocalizations.of(item.buildContext)!.visualAnswerError}: $error',
-                );
-              }
-            },
+            widgetBuilder: (item) => ValueListenableBuilder<int>(
+              valueListenable: _surfaceRevision,
+              builder: (_, _, _) {
+                try {
+                  return buildVisualComponent(
+                    item,
+                    onSubmit: _submit,
+                    canSubmit: widget.canSubmit && _available,
+                    statuses: _statuses,
+                    inFlight: _inFlight,
+                    retiredActions: _retiredActions,
+                  );
+                } catch (error) {
+                  return Text(
+                    '${AppLocalizations.of(item.buildContext)!.visualAnswerError}: $error',
+                  );
+                }
+              },
+            ),
           ),
         ),
         catalogId: schema['catalog_id'] as String,
@@ -143,8 +206,10 @@ class _VisualAnswerState extends State<VisualAnswer> {
     if (!widget.canSubmit ||
         widget.conversationId == null ||
         (_presentation['actions'] as List).isEmpty) {
+      _hydrated = true;
       return;
     }
+    _hydrating = true;
     try {
       final state = await _service.state(
         widget.conversationId!,
@@ -152,14 +217,24 @@ class _VisualAnswerState extends State<VisualAnswer> {
       );
       if (!mounted) return;
       setState(() {
+        _hydrating = false;
+        _hydrated = true;
         _available = state['available'] == true;
         for (final raw in state['submissions'] as List) {
           final status = Map<String, dynamic>.from(raw as Map);
           _statuses[status['action_id'] as String] = status;
         }
+        _bumpSurface();
       });
     } catch (error) {
-      if (mounted) setState(() => _error = error);
+      if (mounted) {
+        setState(() {
+          _hydrating = false;
+          _hydrated = true;
+          _error = error;
+          _bumpSurface();
+        });
+      }
     }
   }
 
@@ -167,7 +242,10 @@ class _VisualAnswerState extends State<VisualAnswer> {
     if (!widget.canSubmit || !_available || _inFlight.contains(actionId)) {
       return;
     }
-    setState(() => _inFlight.add(actionId));
+    setState(() {
+      _inFlight.add(actionId);
+      _bumpSurface();
+    });
     try {
       final result = await _service.submit(widget.conversationId!, {
         'tool_call_id': widget.message.toolCallId,
@@ -180,15 +258,23 @@ class _VisualAnswerState extends State<VisualAnswer> {
         'values': values,
       });
       if (!mounted) return;
-      setState(() => _statuses[actionId] = result);
+      setState(() {
+        _statuses[actionId] = result;
+        _bumpSurface();
+      });
       final payload = result['result'];
       if (result['status'] == 'completed' &&
           payload is Map &&
           widget.service == null) {
-        final chat = context.read<ChatProvider>();
-        if (chat.currentConversation?.id == widget.conversationId) {
+        final chat = context.read<ChatProvider?>();
+        if (chat != null &&
+            chat.currentConversation?.id == widget.conversationId) {
           if (payload['message_id'] is String) {
-            chat.followServerResponse(widget.conversationId!);
+            chat.streamVisualFollowUp(
+              widget.conversationId!,
+              payload['message_id'] as String,
+              displayText: payload['display_text'] as String?,
+            );
           } else {
             await chat.loadConversation(widget.conversationId!);
           }
@@ -201,10 +287,16 @@ class _VisualAnswerState extends State<VisualAnswer> {
         setState(() {
           _available = false;
           _error = error;
+          _bumpSurface();
         });
       }
     } finally {
-      if (mounted) setState(() => _inFlight.remove(actionId));
+      if (mounted) {
+        setState(() {
+          _inFlight.remove(actionId);
+          _bumpSurface();
+        });
+      }
     }
   }
 
@@ -212,30 +304,54 @@ class _VisualAnswerState extends State<VisualAnswer> {
   void dispose() {
     _sdkErrors?.cancel();
     _controller?.dispose();
+    _surfaceRevision.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
     final summary = _presentation['summary'] as String;
     final controller = _controller;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
+
+    return VisualAnswerChrome(
+      message: widget.message,
+      summary: summary,
+      conversationId: widget.conversationId,
+      isLastAssistant: widget.isLastAssistant,
+      canToggleTextSummary:
+          (controller != null || _showTextSummary) && summary.trim().isNotEmpty,
+      showTextSummary: _showTextSummary,
+      onToggleTextSummary: () =>
+          setState(() => _showTextSummary = !_showTextSummary),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
         children: [
-          if (controller != null)
+          if (_showTextSummary)
+            MessageContent(
+              content: summary,
+              isUser: false,
+              colorScheme: scheme,
+              textTheme: theme.textTheme,
+            )
+          else if (controller != null)
             genui.Surface(
               surfaceContext: controller.contextFor(
                 _presentation['surface_id'] as String,
               ),
             )
           else if (_error == null)
-            const LinearProgressIndicator(),
+            const VisualSkeletonCard(),
           if (_error != null) ...[
-            Text('${l10n.visualAnswerError}: $_error'),
-            if (controller == null) SelectableText(summary),
+            Text(
+              '${l10n.visualAnswerError}: $_error',
+              style: theme.textTheme.bodySmall?.copyWith(color: scheme.error),
+            ),
+            if (controller == null && !_showTextSummary)
+              SelectableText(summary),
           ],
           if ((_presentation['actions'] as List).isNotEmpty &&
               (_error != null ||
@@ -248,22 +364,27 @@ class _VisualAnswerState extends State<VisualAnswer> {
               child: Text(l10n.visualCheckStatus),
             ),
           if (controller != null &&
-              widget.canSubmit &&
-              !_available &&
-              (_presentation['actions'] as List).isNotEmpty &&
-              _error == null)
-            Text(l10n.visualAnswerReadOnly),
-          Wrap(
-            spacing: 8,
-            children: [
-              CopyButton(content: summary),
-              SpeakButton(
-                content: summary,
-                messageId: widget.message.id,
-                isStreaming: false,
-              ),
-            ],
-          ),
+              !_showTextSummary &&
+              _hasRemainingReadOnlyActions)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 6,
+              children: [
+                Icon(
+                  Icons.lock_outline_rounded,
+                  size: 13,
+                  color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
+                ),
+                Flexible(
+                  child: Text(
+                    l10n.visualAnswerReadOnly,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant.withValues(alpha: 0.8),
+                    ),
+                  ),
+                ),
+              ],
+            ),
         ],
       ),
     );

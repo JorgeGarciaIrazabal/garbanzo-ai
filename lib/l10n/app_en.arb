@@ -4667,5 +4667,61 @@
   "searchTopicsHint": "Search topics...",
   "@searchTopicsHint": {
     "description": "Placeholder text in the topic landing search input"
+  },
+  "visualPreparing": "Building visual answer…",
+  "@visualPreparing": {
+    "description": "Skeleton placeholder status while a generated visual answer is being prepared"
+  },
+  "visualViewText": "View as text",
+  "@visualViewText": {
+    "description": "Action button tooltip/label to view the prose summary of a visual answer"
+  },
+  "visualViewVisual": "View visual",
+  "@visualViewVisual": {
+    "description": "Action button tooltip/label to switch back to the interactive visual answer"
+  },
+  "visualCopyCsv": "Copy CSV",
+  "@visualCopyCsv": {
+    "description": "Tooltip on table button that copies filtered/sorted table rows as CSV"
+  },
+  "visualCsvCopied": "Table copied as CSV",
+  "@visualCsvCopied": {
+    "description": "Snackbar confirmation after copying a visual table as CSV"
+  },
+  "visualExpandTable": "Expand table",
+  "@visualExpandTable": {
+    "description": "Tooltip on table button that opens the table in a wide dialog"
+  },
+  "visualPickDate": "Select date",
+  "@visualPickDate": {
+    "description": "Tooltip on calendar button in generated visual date inputs"
+  },
+  "visualOpenResult": "Open",
+  "@visualOpenResult": {
+    "description": "Action button opening the route created by a submitted visual form"
+  },
+  "visualChecklistProgress": "{done} of {total} completed",
+  "@visualChecklistProgress": {
+    "description": "Progress caption above an interactive visual checklist",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "visualShowingRows": "{shown} of {total} rows",
+  "@visualShowingRows": {
+    "description": "Compact row counter in visual tables",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

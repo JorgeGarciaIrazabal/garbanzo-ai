@@ -77,6 +77,30 @@ class _FakeChatService extends ChatService {
     return controller.stream;
   }
 
+  String? regeneratedMessageId;
+
+  @override
+  Stream<ChatResponseChunk> regenerateMessage(
+    String conversationId,
+    String messageId, {
+    double temperature = 0.7,
+    int? maxTokens,
+    double? topP,
+  }) {
+    regeneratedMessageId = messageId;
+    if (streamChatError != null) throw streamChatError!;
+    return controller.stream;
+  }
+
+  @override
+  Stream<ChatResponseChunk> streamVisualFollowUp(
+    String conversationId,
+    String messageId,
+  ) {
+    if (streamChatError != null) throw streamChatError!;
+    return controller.stream;
+  }
+
   @override
   Future<void> stopStreaming(String conversationId) async {
     stopCalled = true;
@@ -469,6 +493,136 @@ void main() {
       expect(provider.error, contains('temporarily unavailable'));
       expect(provider.isSending, isFalse);
     });
+
+    test(
+      'streamVisualFollowUp appends clean displayText bubble and streams live reply',
+      () async {
+        final service = _FakeChatService();
+        final provider = await _providerWithOpenConversation(service);
+        addTearDown(provider.dispose);
+
+        provider.streamVisualFollowUp(
+          'conv-1',
+          'user-followup-1',
+          displayText: 'Option A',
+        );
+
+        final userMsg = provider.messages.firstWhere(
+          (m) => m.id == 'user-followup-1',
+        );
+        expect(userMsg.displayContent, 'Option A');
+        expect(userMsg.isUiFollowUp, isTrue);
+
+        service.controller.add(
+          const ChatResponseChunk(type: 'chunk', content: 'Great choice!'),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 120));
+        expect(provider.streamingMessage.value?.content, 'Great choice!');
+
+        await service.controller.close();
+      },
+    );
+
+    test(
+      'streamVisualFollowUp falls back to recovery polling if live stream already expired',
+      () async {
+        final service = _FakeChatService();
+        final provider = await _providerWithOpenConversation(
+          service,
+          recoveryPollInterval: const Duration(milliseconds: 10),
+        );
+        addTearDown(provider.dispose);
+
+        provider.streamVisualFollowUp(
+          'conv-1',
+          'user-followup-2',
+          displayText: 'Option B',
+        );
+        service.controller.addError(ChatException.fromStatus(404));
+        await Future<void>.delayed(const Duration(milliseconds: 25));
+
+        expect(provider.error, isNull);
+        expect(provider.isRecoveringResponse, isTrue);
+
+        service.reloadedConversation = service._conversation.copyWith(
+          messages: [
+            ChatMessage(
+              id: 'user-followup-2',
+              role: 'user',
+              content: 'Explain Option B\n\nSelected option: Option B (B)',
+              createdAt: DateTime.utc(2026),
+              metadata: {
+                'ui_submission_id': 'sub-2',
+                'ui_display_text': 'Option B',
+              },
+            ),
+            ChatMessage(
+              id: 'assistant-2',
+              role: 'assistant',
+              content: 'Here is Option B.',
+              createdAt: DateTime.utc(2026),
+            ),
+          ],
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 35));
+        expect(provider.isRecoveringResponse, isFalse);
+        expect(provider.messages.first.displayContent, 'Option B');
+        expect(provider.messages.last.content, 'Here is Option B.');
+      },
+    );
+
+    test(
+      'regenerateLastAssistant targets visualPresentation and trims preceding tool_call',
+      () async {
+        final service = _FakeChatService();
+        service.reloadedConversation = service._conversation.copyWith(
+          messages: [
+            ChatMessage(
+              id: 'u1',
+              role: 'user',
+              content: 'Chart sales',
+              createdAt: DateTime.utc(2026),
+            ),
+            ChatMessage(
+              id: 'tc1',
+              role: 'tool_call',
+              content: 'render_ui',
+              createdAt: DateTime.utc(2026),
+              metadata: {
+                'tool_calls': [
+                  {'id': 'call-1', 'name': 'render_ui'},
+                ],
+              },
+            ),
+            ChatMessage(
+              id: 'tr1',
+              role: 'tool_result',
+              content: 'Sales chart summary',
+              createdAt: DateTime.utc(2026),
+              metadata: {
+                'tool_call_id': 'call-1',
+                'tool_name': 'render_ui',
+                'result': {
+                  'ok': true,
+                  'presentation': {'summary': 'Sales chart summary'},
+                },
+              },
+            ),
+          ],
+        );
+        final provider = await _providerWithOpenConversation(service);
+        addTearDown(provider.dispose);
+
+        await provider.regenerateLastAssistant();
+
+        expect(service.regeneratedMessageId, 'tr1');
+        expect(provider.messages.any((m) => m.id == 'tc1'), isFalse);
+        expect(provider.messages.any((m) => m.id == 'tr1'), isFalse);
+        expect(provider.messages.first.id, 'u1');
+
+        await service.controller.close();
+      },
+    );
   });
 
   group('ChatException', () {

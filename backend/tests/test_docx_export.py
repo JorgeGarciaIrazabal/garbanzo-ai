@@ -212,6 +212,52 @@ class TestSectionBuilders:
         ]
         assert omitted == 2
 
+    def test_conversation_sections_include_visual_answers_and_clean_ui_choices(self):
+        sections, omitted = conversation_sections(
+            [
+                SimpleNamespace(
+                    role="user",
+                    content="Compare options",
+                    meta=None,
+                    created_at=datetime(2026, 1, 1, tzinfo=UTC),
+                ),
+                SimpleNamespace(
+                    role="tool_call",
+                    content="render_ui",
+                    meta={"tool_calls": [{"id": "call-ui", "name": "render_ui"}]},
+                    created_at=datetime(2026, 1, 1, tzinfo=UTC),
+                ),
+                SimpleNamespace(
+                    role="tool_result",
+                    content="Option A is best for travel; Option B is best for desks.",
+                    meta={
+                        "tool_call_id": "call-ui",
+                        "tool_name": "render_ui",
+                        "result": {
+                            "ok": True,
+                            "presentation": {
+                                "summary": "Option A is best for travel; Option B is best for desks."
+                            },
+                        },
+                    },
+                    created_at=datetime(2026, 1, 1, tzinfo=UTC),
+                ),
+                SimpleNamespace(
+                    role="user",
+                    content="Internal prompt instruction\n\nCompare pricing: pricing",
+                    meta={"ui_submission_id": "sub-1", "ui_display_text": "Compare pricing"},
+                    created_at=datetime(2026, 1, 1, tzinfo=UTC),
+                ),
+            ],
+            user_label="jorge@example.com",
+        )
+        assert [(s.author, s.body) for s in sections] == [
+            ("jorge@example.com", "Compare options"),
+            ("Assistant", "Option A is best for travel; Option B is best for desks."),
+            ("jorge@example.com", "Compare pricing"),
+        ]
+        assert omitted == 0
+
     def test_room_sections_resolve_agent_names_and_audio_notes(self):
         class Message:
             def __init__(self, **kwargs):

@@ -12,6 +12,7 @@ import 'package:garbanzo_ai/features/chat/widgets/context_summary_widget.dart';
 import 'package:garbanzo_ai/features/chat/widgets/empty_chat_state.dart';
 import 'package:garbanzo_ai/features/chat/widgets/progress/agent_progress_card.dart';
 import 'package:garbanzo_ai/features/chat/widgets/system_prompt_banner.dart';
+import 'package:garbanzo_ai/features/chat/widgets/visual_answers/visual_layout.dart';
 import 'package:garbanzo_ai/features/settings/providers/settings_provider.dart';
 import 'package:garbanzo_ai/features/topics/models/topic_node.dart';
 import 'package:garbanzo_ai/features/topics/providers/topic_discovery_provider.dart';
@@ -112,6 +113,24 @@ class ChatTranscriptView extends StatelessWidget {
       for (final message in chatProvider.messages)
         if (message.visualPresentation != null) message.toolCallId,
     };
+    final resolvedToolCallIds = {
+      for (final message in chatProvider.messages)
+        if (message.isToolResult && message.toolCallId != null)
+          message.toolCallId,
+    };
+    bool isPendingVisualCall(ChatMessage m) {
+      if (!chatProvider.isSending || !m.isToolCall) return false;
+      final calls = m.metadata?['tool_calls'];
+      return calls is List &&
+          calls.isNotEmpty &&
+          calls.every(
+            (call) =>
+                call is Map &&
+                call['name'] == 'render_ui' &&
+                !resolvedToolCallIds.contains(call['id']),
+          );
+    }
+
     final messages = chatProvider.messages.where((message) {
       final calls = message.metadata?['tool_calls'];
       // Successful presentation calls are already represented by their visual
@@ -129,13 +148,16 @@ class ChatTranscriptView extends StatelessWidget {
     // unreachable), so it stays a top-level item.
     bool isGroupableTool(ChatMessage m) =>
         (m.isToolCall || m.isToolResult) &&
+        !isPendingVisualCall(m) &&
         m.actionProposal == null &&
         m.visualPresentation == null;
 
     var i = 0;
     var lastAssistantIdx = -1;
     for (var j = 0; j < messages.length; j++) {
-      if (messages[j].isAssistant) lastAssistantIdx = j;
+      if (messages[j].isAssistant || messages[j].visualPresentation != null) {
+        lastAssistantIdx = j;
+      }
     }
     while (i < messages.length) {
       final m = messages[i];
@@ -221,6 +243,17 @@ class ChatTranscriptView extends StatelessWidget {
         final msgIdx = messageItem.idx;
         final isLastMessage = msgIdx == messages.length - 1;
 
+        if (isPendingVisualCall(message)) {
+          return FadeSlideIn(
+            child: centered(
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: VisualSkeletonCard(),
+              ),
+            ),
+          );
+        }
+
         Widget buildBubble(ChatMessage m) => FadeSlideIn(
           child: centered(
             ChatMessageWidget(
@@ -228,7 +261,9 @@ class ChatTranscriptView extends StatelessWidget {
               isStreaming:
                   isLastMessage && chatProvider.isSending && m.isAssistant,
               conversationId: chatProvider.currentConversation?.id,
-              isLastAssistant: m.isAssistant && msgIdx == lastAssistantIdx,
+              isLastAssistant:
+                  (m.isAssistant || m.visualPresentation != null) &&
+                  msgIdx == lastAssistantIdx,
               onOpenTopicContext: onOpenActiveContext,
             ),
           ),

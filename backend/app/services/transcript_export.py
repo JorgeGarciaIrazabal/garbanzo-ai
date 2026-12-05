@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from app.schemas.chat import clean_workflow_completion
+from app.schemas.visual_ui import is_visual_answer_meta
 from app.services.docx_export import (
     TranscriptSection,
     export_filename,
@@ -74,14 +75,56 @@ def conversation_sections(
     labels = {"user": user_label, "assistant": "Assistant", "system": "System"}
     sections: list[TranscriptSection] = []
     omitted = 0
+    visual_call_ids = {
+        meta.get("tool_call_id")
+        for m in messages
+        if str(getattr(m, "role", "") or "") == "tool_result"
+        and is_visual_answer_meta(meta := getattr(m, "meta", None))
+        and isinstance(meta, dict)
+        and meta.get("tool_call_id")
+    }
     for message in messages:
         role = str(getattr(message, "role", "") or "")
+        meta = getattr(message, "meta", None)
+        if role == "tool_call":
+            calls = meta.get("tool_calls") if isinstance(meta, dict) else None
+            if (
+                isinstance(calls, list)
+                and calls
+                and all(isinstance(c, dict) and c.get("id") in visual_call_ids for c in calls)
+            ):
+                continue
+            omitted += 1
+            continue
+        if role == "tool_result":
+            if is_visual_answer_meta(meta):
+                summary = (getattr(message, "content", "") or "").strip() or meta["result"][
+                    "presentation"
+                ].get("summary", "").strip()
+                if summary:
+                    sections.append(
+                        TranscriptSection(
+                            author="Assistant",
+                            body=summary,
+                            meta=_timestamp(getattr(message, "created_at", None)),
+                        )
+                    )
+                continue
+            omitted += 1
+            continue
         if role in MACHINERY_ROLES:
             omitted += 1
             continue
         content = getattr(message, "content", "") or ""
+        if (
+            role == "user"
+            and isinstance(meta, dict)
+            and isinstance(meta.get("ui_display_text"), str)
+            and meta["ui_display_text"].strip()
+        ):
+            content = meta["ui_display_text"]
         if role == "assistant":
-            content = clean_workflow_completion(content, getattr(message, "meta", None))
+            content = clean_workflow_completion(content, meta)
         if not content.strip():
             continue
         sections.append(

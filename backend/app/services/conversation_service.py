@@ -8,7 +8,7 @@ import uuid
 from dataclasses import dataclass
 
 from fastapi import HTTPException
-from sqlalchemy import desc, func, select, update
+from sqlalchemy import and_, desc, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -488,12 +488,17 @@ class ConversationService:
     ) -> Message | None:
         """Set a bookmark atomically, scoped to an owned, non-deleted chat."""
         owned = Conversation.active(user_id).where(Conversation.id == conversation_id)
+        visual_answer = and_(
+            Message.role == "tool_result",
+            Message.meta["tool_name"].as_string() == "render_ui",
+            Message.meta["result"]["ok"].as_boolean().is_(True),
+        )
         message = await self.db.scalar(
             update(Message)
             .where(
                 Message.id == message_id,
                 Message.conversation_id.in_(owned.with_only_columns(Conversation.id)),
-                Message.role.in_(("user", "assistant")),
+                or_(Message.role.in_(("user", "assistant")), visual_answer),
             )
             .values(is_starred=is_starred)
             .returning(Message)

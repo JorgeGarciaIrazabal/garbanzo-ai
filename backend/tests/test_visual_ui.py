@@ -16,15 +16,30 @@ from app.models.memory import UserMemory
 from app.models.message import Message
 from app.models.ui_submission import UISubmissionRecord
 from app.schemas.visual_ui import Presentation, UISubmission
-from app.services.visual_ui import UIActionService, validate_values
+from app.services.chat_service import ChatService
+from app.services.conversation_service import ConversationService
+from app.services.llm_provider import ChatChunk
+from app.services.visual_ui import UIActionService, claim_follow_up_stream, validate_values
 
 
 @pytest.mark.parametrize(
     "component",
     [
         {"component": "Callout", "text": "Check the source", "tone": "warning"},
+        {"component": "Callout", "text": "Critical constraint", "tone": "error"},
         {"component": "KeyValue", "items": [{"label": "Size", "value": "Small"}]},
         {"component": "Progress", "label": "Complete", "value": 75},
+        {
+            "component": "Metric",
+            "label": "Revenue",
+            "value": "$124k",
+            "trend": "+14%",
+            "trendDirection": "up",
+        },
+        {
+            "component": "Timeline",
+            "items": [{"title": "Kickoff", "when": "Week 1", "detail": "Align scope"}],
+        },
         {
             "component": "Comparison",
             "items": [
@@ -378,3 +393,125 @@ async def test_prompt_only_submission_preserves_thinking(
     await db_session.refresh(test_conversation)
     assert test_conversation.thinking_level == "high"
     assert test_conversation.system_prompt == "Be concise"
+
+
+@pytest.mark.asyncio
+async def test_choices_display_text_and_live_follow_up_sse_stream(
+    db_session,
+    test_conversation,
+    test_user_email,
+    monkeypatch,
+):
+    async def fake_respond(self, conversation_id: str, user_id: str, message_id: str):
+        yield ChatChunk(content="Great choice!", is_finished=False)
+        yield ChatChunk(content="", is_finished=True)
+
+    monkeypatch.setattr(
+        "app.services.chat_service.ChatService.respond_to_saved_message", fake_respond
+    )
+    args = {
+        "summary": "Pick an option.",
+        "surface_id": "choices",
+        "components": [
+            {
+                "id": "root",
+                "component": "Choices",
+                "action": "pick",
+                "options": [
+                    {"label": "Compare pricing", "value": "pricing"},
+                    {"label": "Compare speed", "value": "speed"},
+                ],
+            }
+        ],
+        "actions": [
+            {"id": "pick", "kind": "follow_up", "prompt": "Focus deeply on the selected axis"}
+        ],
+    }
+    await saved_presentation(db_session, test_conversation, args)
+    result = await UIActionService(db_session).submit(
+        test_conversation.id,
+        test_user_email,
+        submission(surface_id="choices", action_id="pick", values={"choice": "pricing"}),
+    )
+    assert result["result"]["display_text"] == "Compare pricing"
+    message_id = result["result"]["message_id"]
+    user_message = await db_session.get(Message, message_id)
+    assert user_message.meta["ui_display_text"] == "Compare pricing"
+    assert "Focus deeply on the selected axis" in user_message.content
+
+    stream_url = (
+        f"/api/v1/chat/conversations/{test_conversation.id}"
+        f"/ui-actions/follow-up/{message_id}/stream"
+    )
+    app.dependency_overrides[get_current_user] = lambda: {"email": test_user_email}
+    try:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            resp = await client.post(stream_url, json={})
+            assert resp.status_code == 200
+            assert "Great choice!" in resp.text
+            # Claiming a second time returns 404 (single consumer).
+            second = await client.post(stream_url, json={})
+            assert second.status_code == 404
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)
+        claim_follow_up_stream(test_conversation.id, test_user_email, message_id)
+
+
+@pytest.mark.asyncio
+async def test_visual_answer_supports_star_and_regenerate(
+    db_session,
+    test_conversation,
+    test_user_email,
+    monkeypatch,
+):
+    user_msg = Message(
+        id=str(uuid.uuid4()),
+        conversation_id=test_conversation.id,
+        role="user",
+        content="Show me a summary card",
+        seq=1,
+    )
+    call_msg = Message(
+        id=str(uuid.uuid4()),
+        conversation_id=test_conversation.id,
+        role="tool_call",
+        content="render_ui",
+        seq=2,
+        meta={"tool_calls": [{"id": "visual-call", "name": "render_ui", "arguments": {}}]},
+    )
+    db_session.add_all([user_msg, call_msg])
+    await db_session.commit()
+    visual_msg = await saved_presentation(db_session, test_conversation)
+
+    conv_service = ConversationService(db_session)
+    starred = await conv_service.set_message_star(
+        test_conversation.id, visual_msg.id, test_user_email, is_starred=True
+    )
+    assert starred is not None and starred.is_starred is True
+    # Ordinary tool_call remains non-bookmarkable.
+    assert (
+        await conv_service.set_message_star(
+            test_conversation.id, call_msg.id, test_user_email, is_starred=True
+        )
+        is None
+    )
+
+    async def fake_turn(self, conversation, **kwargs):
+        yield ChatChunk(content="Fresh text reply", is_finished=False)
+        yield ChatChunk(content="", is_finished=True)
+
+    monkeypatch.setattr(ChatService, "_stream_assistant_turn", fake_turn)
+    chunks = [
+        c
+        async for c in ChatService(db_session).regenerate_message(
+            test_conversation.id, test_user_email, visual_msg.id
+        )
+    ]
+    assert any(c.content == "Fresh text reply" for c in chunks)
+    remaining = (
+        await db_session.scalars(
+            select(Message).where(Message.conversation_id == test_conversation.id)
+        )
+    ).all()
+    # Both the old visual tool_result AND its preceding render_ui tool_call were removed.
+    assert [m.id for m in remaining] == [user_msg.id]

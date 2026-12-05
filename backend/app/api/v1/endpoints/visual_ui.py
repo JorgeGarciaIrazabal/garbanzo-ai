@@ -2,13 +2,15 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.v1.endpoints.chat import _SSE_HEADERS, _make_push_callback, _sse_stream
 from app.core.security import get_current_user
 from app.db.session import get_db
 from app.schemas.visual_ui import UISubmission
-from app.services.visual_ui import UIActionService
+from app.services.visual_ui import UIActionService, claim_follow_up_stream
 
 router = APIRouter()
 
@@ -30,4 +32,25 @@ async def submit_ui_action(
     current_user: Annotated[dict[str, Any], Depends(get_current_user)],
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> dict:
-    return await UIActionService(db).submit(conversation_id, current_user["email"], data)
+    return await UIActionService(db, make_push_callback=_make_push_callback).submit(
+        conversation_id, current_user["email"], data
+    )
+
+
+@router.post(
+    "/conversations/{conversation_id}/ui-actions/follow-up/{message_id}/stream",
+    response_class=StreamingResponse,
+)
+async def stream_ui_follow_up(
+    conversation_id: str,
+    message_id: str,
+    current_user: Annotated[dict[str, Any], Depends(get_current_user)],
+) -> StreamingResponse:
+    stream = claim_follow_up_stream(conversation_id, current_user["email"], message_id)
+    if stream is None:
+        raise HTTPException(status_code=404, detail="Follow-up stream is no longer active")
+    return StreamingResponse(
+        _sse_stream(stream),
+        media_type="text/event-stream",
+        headers=_SSE_HEADERS,
+    )

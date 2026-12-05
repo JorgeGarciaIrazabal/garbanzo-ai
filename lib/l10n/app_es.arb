@@ -3086,5 +3086,15 @@
   "jumpToLatestMessage": "Ir al último mensaje",
   "dropFilesSupportedFormats": "Imágenes, PDF, CSV y archivos de texto",
   "manageSavedMemories": "Gestionar recuerdos guardados",
-  "searchTopicsHint": "Buscar temas..."
+  "searchTopicsHint": "Buscar temas...",
+  "visualPreparing": "Preparando respuesta visual…",
+  "visualViewText": "Ver como texto",
+  "visualViewVisual": "Ver vista visual",
+  "visualCopyCsv": "Copiar CSV",
+  "visualCsvCopied": "Tabla copiada como CSV",
+  "visualExpandTable": "Ampliar tabla",
+  "visualPickDate": "Seleccionar fecha",
+  "visualOpenResult": "Abrir",
+  "visualChecklistProgress": "{done} de {total} completados",
+  "visualShowingRows": "{shown} de {total} filas"
 }

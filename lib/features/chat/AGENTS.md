@@ -50,8 +50,18 @@ and delegates specialized concerns to focused controllers:
    - `chat_page.dart` — route↔provider URL sync, shell layout, and room host
      (`/rooms/:roomId` swaps the center pane to `RoomChatView`).
    - `chat_transcript_view.dart` — transcript list, tool-group folding
-     (excluding `actionProposal` and `visualPresentation` messages), and empty
-     states.
+     (excluding `actionProposal`, `visualPresentation`, and in-flight
+     `render_ui` calls which render `VisualSkeletonCard`), and empty states.
+   - `visual_answers/` — GenUI (`render_ui`) renderer split into
+     `visual_answer.dart` (SDK controller, action hydration, live follow-up
+     handoff via `ChatProvider.streamVisualFollowUp` with automatic
+     `followServerResponse` fallback), `visual_answer_chrome.dart` (first-class
+     turn chrome: reasoning, KB chips, Star/Regenerate/Branch/View-as-text/
+     Metadata), `visual_layout.dart` (depth-aware `VisualSurfaceScope`,
+     `VisualPanel`, `VisualGrid`, `VisualSkeletonCard`), `visual_components.dart`,
+     `visual_chart.dart`, `visual_form.dart`, `visual_table.dart`, and
+     `visual_details.dart`. Never wrap `VisualGrid` in `IntrinsicHeight`
+     (descendant `LayoutBuilder`s throw on intrinsic dimension queries).
    - `chat_drop_zone.dart` — desktop OS `DropTarget`, in-app `DragTarget`, and
      `ResizableMicroAppPane`.
    - `styles/` — decomposed style picker (`style_picker_panel.dart`,

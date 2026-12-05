@@ -58,7 +58,9 @@ class MessageStarController {
         isSending ||
         message == null ||
         messageId.startsWith('temp-') ||
-        (!message.isUser && !message.isAssistant)) {
+        (!message.isUser &&
+            !message.isAssistant &&
+            message.visualPresentation == null)) {
       return false;
     }
     final key = (conversationId: conversation.id, messageId: messageId);
@@ -138,7 +140,10 @@ List<ChatMessage> buildTempToolCallMessages(List<ToolCall> calls) => [
     ),
 ];
 
-ChatMessage? buildTempToolResultMessage(ToolResult? result) {
+ChatMessage? buildTempToolResultMessage(
+  ToolResult? result, {
+  String? pendingThinking,
+}) {
   if (result == null) return null;
   return ChatMessage(
     id: 'temp-tool-result-${result.toolCallId}',
@@ -146,6 +151,8 @@ ChatMessage? buildTempToolResultMessage(ToolResult? result) {
     content: result.toolName,
     createdAt: DateTime.now(),
     metadata: {
+      if (pendingThinking != null && pendingThinking.isNotEmpty)
+        'thinking': pendingThinking,
       'tool_result': {
         'tool_call_id': result.toolCallId,
         'tool_name': result.toolName,
@@ -154,6 +161,37 @@ ChatMessage? buildTempToolResultMessage(ToolResult? result) {
     },
   );
 }
+
+({String messageId, List<ChatMessage> remainingMessages})?
+findRegeneratableTurnSlice(List<ChatMessage> messages) {
+  final targetIdx = messages.lastIndexWhere(
+    (m) =>
+        (m.isAssistant || m.visualPresentation != null) &&
+        !m.id.startsWith('temp-'),
+  );
+  if (targetIdx < 0) return null;
+  var deleteStart = targetIdx;
+  while (deleteStart > 0 &&
+      (messages[deleteStart - 1].isToolCall ||
+          messages[deleteStart - 1].isToolResult)) {
+    deleteStart--;
+  }
+  return (
+    messageId: messages[targetIdx].id,
+    remainingMessages: messages.sublist(0, deleteStart),
+  );
+}
+
+ChatMessage buildOptimisticUiFollowUpMessage(
+  String messageId,
+  String displayText,
+) => ChatMessage(
+  id: messageId,
+  role: 'user',
+  content: displayText,
+  createdAt: DateTime.now(),
+  metadata: {'ui_display_text': displayText, 'ui_submission_id': messageId},
+);
 
 ChatMessage buildStreamingAssistantMessage(
   String id,
@@ -248,3 +286,62 @@ TopicNode topicNodeFromSwitched(
   contextStatus: contextStatus,
   combinedTopics: switched.combinedTopics,
 );
+
+Conversation conversationAfterTopicSwitch(
+  Conversation current,
+  TopicSwitchResponse response,
+) {
+  final switched = response.topic;
+  return current.copyWith(
+    title: switched?.label ?? current.title,
+    messageCount: 0,
+    messages: const [],
+    hasMoreMessages: false,
+    contextSummary: null,
+    activeTopicId: switched?.id,
+    activeTopic: switched == null
+        ? null
+        : topicNodeFromSwitched(
+            switched,
+            contextStatus: response.contextStatus,
+          ),
+    topicIsPinned: switched?.pinned ?? false,
+    contextVersion: response.contextVersion,
+    sessionEpoch: response.sessionEpoch,
+  );
+}
+
+Conversation conversationAfterTopicCombine(
+  Conversation current,
+  TopicSwitchResponse response,
+) {
+  final combined = response.topic!;
+  return current.copyWith(
+    title: combined.label,
+    activeTopicId: combined.id,
+    activeTopic: topicNodeFromSwitched(
+      combined,
+      contextStatus: response.contextStatus,
+    ),
+    topicIsPinned: combined.pinned,
+    contextVersion: response.contextVersion,
+    sessionEpoch: response.sessionEpoch,
+  );
+}
+
+List<ChatMessage>? applyToolExecutionToMessages(
+  List<ChatMessage> messages,
+  Map<String, dynamic>? execution,
+) {
+  final callId = execution?['tool_call_id'];
+  if (execution == null || callId == null) return null;
+  final idx = messages.indexWhere((m) => m.id == 'temp-tool-call-$callId');
+  if (idx < 0) return null;
+  final message = messages[idx];
+  return upsertMessageInList(
+    messages,
+    message.copyWith(
+      metadata: {...?message.metadata, 'tool_execution': execution},
+    ),
+  );
+}

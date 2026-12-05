@@ -1,8 +1,10 @@
 """Server-authoritative UI submissions using the existing chat tool dispatch."""
 
+import asyncio
 import json
 import math
 import uuid
+from collections.abc import Awaitable, Callable
 from datetime import date
 
 from fastapi import HTTPException
@@ -20,6 +22,22 @@ from app.services.detached_chat_stream import DetachedChatStream
 from app.services.room_service import RoomService
 from app.services.workflow_service import WorkflowService
 from app.topics.topic_ingestion_service import enqueue_message_event
+
+PushCallbackFactory = Callable[[str, str], Callable[[str], Awaitable[None]]]
+_FOLLOW_UP_GRACE_SECONDS = 5.0
+_FOLLOW_UP_STREAMS: dict[tuple[str, str, str], tuple[DetachedChatStream, asyncio.TimerHandle]] = {}
+
+
+def claim_follow_up_stream(
+    conversation_id: str, user_id: str, message_id: str
+) -> DetachedChatStream | None:
+    """Attach an SSE consumer to a freshly launched visual follow-up turn."""
+    entry = _FOLLOW_UP_STREAMS.pop((conversation_id, user_id, message_id), None)
+    if entry is None:
+        return None
+    stream, timer = entry
+    timer.cancel()
+    return stream
 
 
 def validate_values(component: dict, values: dict) -> dict:
@@ -76,9 +94,15 @@ def submission_out(record: UISubmissionRecord) -> dict:
 
 
 class UIActionService:
-    def __init__(self, db: AsyncSession):
+    def __init__(
+        self,
+        db: AsyncSession,
+        *,
+        make_push_callback: PushCallbackFactory | None = None,
+    ):
         self.db = db
         self.chat = ChatService(db)
+        self._make_push_callback = make_push_callback
 
     async def source(self, conversation_id: str, user_id: str, tool_call_id: str):
         conversation = await self.chat.conversations.get(
@@ -210,19 +234,24 @@ class UIActionService:
                         and o["value"] == values["choice"]
                     )
                     details = f"{option['label']}: {option['value']}"
+                    display_text = str(option["label"])
                 else:
                     details = "\n".join(
                         f"{field['label']}: {values[field['name']]}"
                         for field in component["fields"]
                         if field["name"] in values
                     )
+                    display_text = details or str(component["submitLabel"])
                 message = Message(
                     id=str(uuid.uuid4()),
                     conversation_id=conversation_id,
                     role="user",
                     content=action.prompt + "\n\n" + details,
                     session_epoch=conversation.session_epoch,
-                    meta={"ui_submission_id": data.submission_id},
+                    meta={
+                        "ui_submission_id": data.submission_id,
+                        "ui_display_text": display_text,
+                    },
                 )
                 self.db.add(message)
                 conversation.updated_at = func.now()
@@ -232,6 +261,7 @@ class UIActionService:
                     "ok": True,
                     "message_id": message.id,
                     "conversation_id": conversation_id,
+                    "display_text": display_text,
                 }
             else:
                 result = await self.chat._execute_tool_call(
@@ -264,10 +294,26 @@ class UIActionService:
         stream = DetachedChatStream(
             lambda service: service.respond_to_saved_message(conversation_id, user_id, message_id),
             provider_name=self.chat.provider_name,
+            on_disconnected=(
+                self._make_push_callback(user_id, conversation_id)
+                if self._make_push_callback is not None
+                else None
+            ),
         )
-        # The existing detached producer owns its session and persists results.
-        # No HTTP consumer or unbounded queue is needed for this submission.
-        stream.mark_disconnected()
+        key = (conversation_id, user_id, message_id)
+
+        def _detach_if_unclaimed() -> None:
+            entry = _FOLLOW_UP_STREAMS.pop(key, None)
+            if entry is not None:
+                entry[0].mark_disconnected()
+
+        # Hold the queue briefly so an active chat client can attach over SSE
+        # and stream tokens/tool progress live; if unclaimed, detach cleanly so
+        # no unbounded queue remains and background push notifications still run.
+        timer = asyncio.get_running_loop().call_later(
+            _FOLLOW_UP_GRACE_SECONDS, _detach_if_unclaimed
+        )
+        _FOLLOW_UP_STREAMS[key] = (stream, timer)
 
     async def apply_proposal(self, proposal, conversation, user_id, tool_call_id) -> dict:
         """The form submission supplies the confirmation for existing proposal tools."""

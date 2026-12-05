@@ -6632,6 +6632,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search topics...'**
   String get searchTopicsHint;
+
+  /// Skeleton placeholder status while a generated visual answer is being prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Building visual answer…'**
+  String get visualPreparing;
+
+  /// Action button tooltip/label to view the prose summary of a visual answer
+  ///
+  /// In en, this message translates to:
+  /// **'View as text'**
+  String get visualViewText;
+
+  /// Action button tooltip/label to switch back to the interactive visual answer
+  ///
+  /// In en, this message translates to:
+  /// **'View visual'**
+  String get visualViewVisual;
+
+  /// Tooltip on table button that copies filtered/sorted table rows as CSV
+  ///
+  /// In en, this message translates to:
+  /// **'Copy CSV'**
+  String get visualCopyCsv;
+
+  /// Snackbar confirmation after copying a visual table as CSV
+  ///
+  /// In en, this message translates to:
+  /// **'Table copied as CSV'**
+  String get visualCsvCopied;
+
+  /// Tooltip on table button that opens the table in a wide dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Expand table'**
+  String get visualExpandTable;
+
+  /// Tooltip on calendar button in generated visual date inputs
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get visualPickDate;
+
+  /// Action button opening the route created by a submitted visual form
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get visualOpenResult;
+
+  /// Progress caption above an interactive visual checklist
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} completed'**
+  String visualChecklistProgress(int done, int total);
+
+  /// Compact row counter in visual tables
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} rows'**
+  String visualShowingRows(int shown, int total);
 }
 
 class _AppLocalizationsDelegate

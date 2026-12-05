@@ -25,6 +25,7 @@ class _ScriptedProvider:
     def __init__(self, scripts: list[list[ChatChunk]]):
         self._scripts = scripts
         self._call = 0
+        self.calls: list[dict] = []
 
     @property
     def name(self) -> str:
@@ -33,6 +34,7 @@ class _ScriptedProvider:
     async def stream_chat(
         self, messages, model, options=None, cancel_event=None, tools=None
     ) -> AsyncIterator[ChatChunk]:
+        self.calls.append({"messages": list(messages), "tools": tools})
         script = self._scripts[self._call]
         self._call += 1
         for chunk in script:
@@ -592,6 +594,256 @@ async def test_agent_turn_discards_leaked_thinking_when_think_off(monkeypatch):
 
     assert sink.persisted == [("Clara is daughter", {"context_length": 4096})]
     assert sink.committed is True
+
+
+async def test_capped_turn_keeps_render_ui_callable_and_completes_visual(monkeypatch):
+    monkeypatch.setattr(
+        "app.services.agent_turn.resolve_context_length",
+        lambda provider, model: _async_return(4096),
+    )
+    search_tool = {"type": "function", "function": {"name": "web_search"}}
+    render_ui_tool = {"type": "function", "function": {"name": "render_ui"}}
+    provider = _ScriptedProvider(
+        [
+            [ChatChunk(content="", tool_calls=[{"id": "s1", "name": "web_search"}])],
+            [ChatChunk(content="", tool_calls=[{"id": "s2", "name": "web_search"}])],
+            [
+                ChatChunk(content="", tool_calls=[{"id": "v1", "name": "render_ui"}]),
+                ChatChunk(content="", is_finished=True),
+            ],
+        ]
+    )
+    executed = []
+
+    async def execute_tool(call, emit):
+        executed.append(call["name"])
+        if call["name"] == "render_ui":
+            return {"ok": True, "presentation": {"summary": "Visual digest summary"}}
+        return {"ok": True, "content": "Search result"}
+
+    sink = AsyncMock(spec=_NoopSink)
+    result = TurnResult()
+    chunks = [
+        c
+        async for c in run_agent_turn(
+            provider=provider,
+            model="fake",
+            llm_messages=[LLMMessage(role="user", content="Daily radar")],
+            sink=sink,
+            tools=[search_tool, render_ui_tool],
+            execute_tool=execute_tool,
+            max_tool_iterations=2,
+            result=result,
+        )
+    ]
+
+    assert result.completed and not result.error
+    assert result.content == "Visual digest summary"
+    assert executed == ["web_search", "web_search", "render_ui"]
+    assert [t["function"]["name"] for t in provider.calls[-1]["tools"]] == ["render_ui"]
+    assert "only `render_ui` remains callable" in provider.calls[-1]["messages"][-1].content
+    finish = [c for c in chunks if c.is_finished][-1]
+    assert finish.metadata["visual_answer"] is True
+    assert finish.metadata["tool_iteration_cap"] is True
+
+
+@pytest.mark.parametrize("repair_succeeds", [True, False])
+async def test_capped_render_ui_repair_and_plain_text_fallback(monkeypatch, repair_succeeds):
+    monkeypatch.setattr(
+        "app.services.agent_turn.resolve_context_length",
+        lambda provider, model: _async_return(4096),
+    )
+    search_tool = {"type": "function", "function": {"name": "web_search"}}
+    render_ui_tool = {"type": "function", "function": {"name": "render_ui"}}
+    scripts = [
+        [ChatChunk(content="", tool_calls=[{"id": "s1", "name": "web_search"}])],
+        [ChatChunk(content="", tool_calls=[{"id": "v1", "name": "render_ui"}])],
+        [ChatChunk(content="", tool_calls=[{"id": "v2", "name": "render_ui"}])],
+    ]
+    if not repair_succeeds:
+        scripts.append(
+            [ChatChunk(content="Plain text fallback"), ChatChunk(content="", is_finished=True)]
+        )
+    provider = _ScriptedProvider(scripts)
+    render_attempts = 0
+
+    async def execute_tool(call, emit):
+        nonlocal render_attempts
+        if call["name"] == "render_ui":
+            render_attempts += 1
+            if render_attempts == 2 and repair_succeeds:
+                return {"ok": True, "presentation": {"summary": "Repaired visual"}}
+            return {"ok": False, "error": "Invalid presentation"}
+        return {"ok": True, "content": "Evidence"}
+
+    sink = AsyncMock(spec=_NoopSink)
+    result = TurnResult()
+    chunks = [
+        c
+        async for c in run_agent_turn(
+            provider=provider,
+            model="fake",
+            llm_messages=[LLMMessage(role="user", content="Compare")],
+            sink=sink,
+            tools=[search_tool, render_ui_tool],
+            execute_tool=execute_tool,
+            max_tool_iterations=1,
+            result=result,
+        )
+    ]
+
+    assert result.completed and not result.error
+    assert render_attempts == 2
+    assert [t["function"]["name"] for t in provider.calls[2]["tools"]] == ["render_ui"]
+    if repair_succeeds:
+        assert provider._call == 3
+        assert result.content == "Repaired visual"
+        assert [c for c in chunks if c.is_finished][-1].metadata["visual_answer"] is True
+    else:
+        assert provider._call == 4
+        assert provider.calls[3]["tools"] is None
+        assert result.content == "Plain text fallback"
+        assert [c for c in chunks if c.is_finished][-1].metadata["tool_iteration_cap"] is True
+
+
+@pytest.mark.parametrize("has_render_ui", [False, True])
+async def test_capped_pass_drops_disallowed_tools_and_recovers_with_explicit_feedback(
+    monkeypatch, has_render_ui
+):
+    monkeypatch.setattr(
+        "app.services.agent_turn.resolve_context_length",
+        lambda provider, model: _async_return(4096),
+    )
+    search_tool = {"type": "function", "function": {"name": "web_search"}}
+    render_ui_tool = {"type": "function", "function": {"name": "render_ui"}}
+    tools = [search_tool, render_ui_tool] if has_render_ui else [search_tool]
+    stray_name = "web_search" if has_render_ui else "render_ui"
+    provider = _ScriptedProvider(
+        [
+            [ChatChunk(content="", tool_calls=[{"id": "s1", "name": "web_search"}])],
+            [
+                ChatChunk(content="", tool_calls=[{"id": "stray", "name": stray_name}]),
+                ChatChunk(content="", is_finished=True),
+            ],
+            [ChatChunk(content="Recovered answer"), ChatChunk(content="", is_finished=True)],
+        ]
+    )
+    execute_tool = AsyncMock(return_value={"ok": True, "content": "Evidence"})
+    sink = AsyncMock(spec=_NoopSink)
+    result = TurnResult()
+    chunks = [
+        c
+        async for c in run_agent_turn(
+            provider=provider,
+            model="fake",
+            llm_messages=[LLMMessage(role="user", content="Research")],
+            sink=sink,
+            tools=tools,
+            execute_tool=execute_tool,
+            max_tool_iterations=1,
+            result=result,
+        )
+    ]
+
+    assert result.completed and not result.error
+    assert result.content == "Recovered answer"
+    execute_tool.assert_awaited_once()
+    assert provider.calls[-1]["tools"] is None
+    assert stray_name in provider.calls[-1]["messages"][-1].content
+    assert "Do NOT invoke or output any tool calls" in provider.calls[-1]["messages"][-1].content
+    assert [c for c in chunks if c.is_finished][-1].metadata["tool_iteration_cap"] is True
+
+
+async def test_mixed_batch_on_capped_pass_executes_only_render_ui(monkeypatch):
+    monkeypatch.setattr(
+        "app.services.agent_turn.resolve_context_length",
+        lambda provider, model: _async_return(4096),
+    )
+    search_tool = {"type": "function", "function": {"name": "web_search"}}
+    render_ui_tool = {"type": "function", "function": {"name": "render_ui"}}
+    provider = _ScriptedProvider(
+        [
+            [ChatChunk(content="", tool_calls=[{"id": "s1", "name": "web_search"}])],
+            [
+                ChatChunk(
+                    content="",
+                    tool_calls=[
+                        {"id": "stray", "name": "web_search"},
+                        {"id": "v1", "name": "render_ui"},
+                    ],
+                ),
+                ChatChunk(content="", is_finished=True),
+            ],
+        ]
+    )
+    executed = []
+
+    async def execute_tool(call, emit):
+        executed.append(call["name"])
+        return {"ok": True, "presentation": {"summary": "Only visual ran"}}
+
+    sink = AsyncMock(spec=_NoopSink)
+    result = TurnResult()
+    chunks = [
+        c
+        async for c in run_agent_turn(
+            provider=provider,
+            model="fake",
+            llm_messages=[LLMMessage(role="user", content="Research")],
+            sink=sink,
+            tools=[search_tool, render_ui_tool],
+            execute_tool=execute_tool,
+            max_tool_iterations=1,
+            result=result,
+        )
+    ]
+
+    assert result.completed and not result.error
+    assert executed == ["web_search", "render_ui"]
+    emitted_tool_calls = [tc["name"] for c in chunks if c.tool_calls for tc in c.tool_calls]
+    assert emitted_tool_calls == ["web_search", "render_ui"]
+
+
+async def test_empty_response_after_research_before_cap_recovers(monkeypatch):
+    monkeypatch.setattr(
+        "app.services.agent_turn.resolve_context_length",
+        lambda provider, model: _async_return(4096),
+    )
+    search_tool = {"type": "function", "function": {"name": "web_search"}}
+    render_ui_tool = {"type": "function", "function": {"name": "render_ui"}}
+    provider = _ScriptedProvider(
+        [
+            [ChatChunk(content="", tool_calls=[{"id": "s1", "name": "web_search"}])],
+            [
+                ChatChunk(content="Thinking only", is_thinking=True),
+                ChatChunk(content="", is_finished=True),
+            ],
+            [ChatChunk(content="Final answer"), ChatChunk(content="", is_finished=True)],
+        ]
+    )
+    execute_tool = AsyncMock(return_value={"ok": True, "content": "Evidence"})
+    sink = AsyncMock(spec=_NoopSink)
+    result = TurnResult()
+    chunks = [
+        c
+        async for c in run_agent_turn(
+            provider=provider,
+            model="fake",
+            llm_messages=[LLMMessage(role="user", content="Research")],
+            sink=sink,
+            tools=[search_tool, render_ui_tool],
+            execute_tool=execute_tool,
+            max_tool_iterations=5,
+            result=result,
+        )
+    ]
+
+    assert result.completed and not result.error
+    assert result.content == "Final answer"
+    assert provider._call == 3
+    assert provider.calls[-1]["tools"] is None
+    finish = [c for c in chunks if c.is_finished][-1]
+    assert "tool_iteration_cap" not in (finish.metadata or {})
 
 
 async def _async_return(value):

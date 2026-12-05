@@ -303,6 +303,17 @@ class ChatService {
     );
   }
 
+  /// Attach to the live SSE stream of a visual UI follow-up submission.
+  Stream<ChatResponseChunk> streamVisualFollowUp(
+    String conversationId,
+    String messageId,
+  ) {
+    return _sseStream(
+      '/api/v1/chat/conversations/$conversationId/ui-actions/follow-up/$messageId/stream',
+      const {},
+    );
+  }
+
   /// Edit a user message and re-run the conversation from that point.
   Stream<ChatResponseChunk> editMessage(
     String conversationId,

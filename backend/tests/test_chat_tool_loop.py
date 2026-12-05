@@ -194,8 +194,9 @@ async def test_iteration_cap_forces_final_no_tools_answer(db_session, test_user_
 
     # Capped iterations plus the final forced-answer pass.
     assert provider.iteration == MAX_TOOL_ITERATIONS + 1
-    # The final pass must not be offered tools.
-    assert provider.calls[-1]["tools"] is None
+    # The final pass must not offer research/action tools; only render_ui stays callable.
+    final_tools = provider.calls[-1]["tools"] or []
+    assert [t["function"]["name"] for t in final_tools] == ["render_ui"]
     final_messages = provider.calls[-1]["messages"]
     assert any(m.role == "tool" and "ok" in m.content for m in final_messages)
     assert "Finish the user's original request now" in final_messages[-1].content

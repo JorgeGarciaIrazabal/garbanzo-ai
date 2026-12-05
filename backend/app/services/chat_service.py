@@ -21,6 +21,7 @@ from app.schemas.visual_ui import (
     RENDER_UI_TOOL,
     VISUAL_UI_NUDGE,
     Presentation,
+    is_visual_answer_meta,
 )
 from app.services.agent_turn import (
     ProgressEmit,
@@ -424,13 +425,21 @@ class ChatService:
         if not target:
             yield _error_chunk("Message not found", "not_found")
             return
-        if target.role != "assistant":
+        is_visual_target = target.role == "tool_result" and is_visual_answer_meta(target.meta)
+        if target.role != "assistant" and not is_visual_target:
             yield _error_chunk("Can only regenerate assistant messages", "invalid_role")
             return
 
-        # Delete the target message and everything after it.
+        # Delete the target message (plus its preceding tool_call/tool_result
+        # chain within this turn) and everything after it.
         target_index = next(i for i, m in enumerate(messages) if m.id == message_id)
-        ids_to_delete = [m.id for m in messages[target_index:]]
+        delete_start = target_index
+        while delete_start > 0 and messages[delete_start - 1].role in (
+            "tool_call",
+            "tool_result",
+        ):
+            delete_start -= 1
+        ids_to_delete = [m.id for m in messages[delete_start:]]
         await self._delete_messages_by_ids(conversation, ids_to_delete)
         await self.db.flush()
         await self.db.refresh(conversation, attribute_names=["messages"])

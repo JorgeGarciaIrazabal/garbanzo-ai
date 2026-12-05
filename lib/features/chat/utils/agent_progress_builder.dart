@@ -254,6 +254,7 @@ class AgentProgressBuilder {
         return AgentProgressPhase.searching;
       case 'task':
       case 'micro_app':
+      case 'render_ui':
         return AgentProgressPhase.building;
       case 'todowrite':
       case 'todoread':

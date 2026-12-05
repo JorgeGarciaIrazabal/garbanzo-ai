@@ -14,6 +14,26 @@ RENDER_UI_TOOL = "render_ui"
 MAX_PRESENTATION_BYTES = 96_000
 
 
+def is_visual_answer_meta(meta: Any) -> bool:
+    """True when a tool_result message's metadata holds a valid visual answer."""
+    if not isinstance(meta, dict) or meta.get("tool_name") != RENDER_UI_TOOL:
+        return False
+    result = meta.get("result")
+    return (
+        isinstance(result, dict)
+        and result.get("ok") is True
+        and isinstance(result.get("presentation"), dict)
+    )
+
+
+def visual_answer_summary(meta: Any) -> str | None:
+    """Return the accessible summary from a valid ``render_ui`` tool_result meta."""
+    if not is_visual_answer_meta(meta):
+        return None
+    summary = meta["result"]["presentation"].get("summary")
+    return summary if isinstance(summary, str) else None
+
+
 class UIAction(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -80,8 +100,12 @@ class Presentation(BaseModel):
                             raise ValueError("Number defaults must be numbers")
                         if kind == "checkbox" and not isinstance(value, bool):
                             raise ValueError("Checkbox defaults must be booleans")
-                        if kind in ("text", "date", "select") and not isinstance(value, str):
-                            raise ValueError("Text, date and select defaults must be strings")
+                        if kind in ("text", "textarea", "date", "select") and not isinstance(
+                            value, str
+                        ):
+                            raise ValueError(
+                                "Text, textarea, date and select defaults must be strings"
+                            )
                     if kind == "select":
                         options = field["options"]
                         if len(set(options)) != len(options):
@@ -181,10 +205,12 @@ RENDER_UI_DESCRIPTOR = {
 VISUAL_UI_NUDGE = (
     "Choose the answer format before writing. Prefer render_ui for structured answers: "
     "Comparison for alternatives with trade-offs; Table for row/column data; Chart for "
-    "known numerical trends; Row of Metric for key figures; Timeline for ordered plans; "
+    "known numerical trends; Row of Metric (with optional trend/trendDirection) for key figures; "
+    "Timeline (with optional when labels) for ordered plans; "
     "Checklist for tasks; KeyValue for facts or specifications; Progress for known completion; "
-    "Callout for a recommendation or caveat; Accordion for optional details; Choices for "
-    "next-step exploration; Form to collect inputs for an enabled action. Compose these "
+    "Callout (info/success/warning/error) for a recommendation or caveat; Accordion for optional "
+    "details; Choices for next-step exploration; Form (text/textarea/number/date/select/checkbox) "
+    "to collect inputs for an enabled action. Compose these "
     "with Column, Row and Card, using short headings and concise content. Use visuals "
     "without waiting to be asked when they help scanning, comparing or acting. Simple "
     "questions, prose, code and explicitly text-only requests should stay text. Base visuals "

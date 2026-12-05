@@ -35,6 +35,19 @@ abstract class ChatMessage with _$ChatMessage {
   bool get isToolCall => role == 'tool_call';
   bool get isToolResult => role == 'tool_result';
 
+  /// True when this user turn was created by an interactive UI submission.
+  bool get isUiFollowUp => isUser && metadata?['ui_submission_id'] is String;
+
+  /// User-facing bubble text: hides internal prompt instructions wrapped around
+  /// visual follow-up choices/forms while preserving [content] on the server.
+  String get displayContent {
+    if (isUser) {
+      final label = metadata?['ui_display_text'];
+      if (label is String && label.trim().isNotEmpty) return label.trim();
+    }
+    return content;
+  }
+
   /// The `{tool_call_id, tool_name, result, …}` block of a tool_result
   /// message, in either shape the app produces.
   ///

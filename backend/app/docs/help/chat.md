@@ -50,22 +50,27 @@ contains the answer, including its conclusion, without repeating it underneath. 
 for a visual comparison, a chart of uploaded data, or an interactive plan.
 
 Cards and forms adapt to the available space on phones and desktops, including
-larger text sizes. Tables turn into labeled records on smaller screens. Filter
-or sort them, or use **Show more rows** for longer results. Show or hide chart
-series, scroll dense charts sideways, expand chart data or supporting details,
-or check items in a plan without sending another message. These local interactions
-and unsubmitted form edits are not saved across devices or reloads.
+larger text sizes. Tables turn into labeled records on smaller screens; you can
+filter, sort, **Copy CSV**, **Expand table** on wider screens, or use **Show
+more rows** for longer results. Show or hide chart series, scroll dense charts
+sideways, expand chart data or supporting details, pick dates with the calendar
+selector in forms, or check items in a plan without sending another message.
+Checklist progress stays intact while you browse the chat, though local
+interactions and unsubmitted form edits are not synced across devices.
 
 A form's labeled Submit button applies the stated action immediately, without
-another confirmation. Each action can be submitted once. Completed results
-remain visible when you reopen the conversation. Choices can send a contextual
-follow-up to the assistant. Older answers stay readable, but after a new request
-their forms cannot apply further changes; ask for an updated form instead.
+another confirmation. Each action can be submitted once. Completed results (and
+links to any newly created room or item) remain visible when you reopen the
+conversation. Choices send a contextual follow-up and stream the assistant's
+reply live; unclicked follow-up choices on earlier turns step aside once the
+conversation moves on, while older unsubmitted forms stay visible in read-only
+mode.
 
 If a connection fails during submission, use **Check submission status** to
 inspect the saved outcome. Pending or failed submissions do not run again
-automatically. Copy, Listen, automatic read-aloud and Talk Mode use the visual
-answer's readable summary.
+automatically. Visual answers support **Star message**, **Regenerate**,
+**Branch**, **View as text** / **View visual**, Copy, Listen, automatic
+read-aloud, and Talk Mode using the visual answer's readable summary.
 
 ## How do I attach images or files?
 Use the paperclip (**Attach photos or files**) next to the input bar, or paste
@@ -79,7 +84,7 @@ text extracted and included with your message. You can send an attachment by
 itself or add instructions in the message field first.
 New chats use the vision-capable GLM 5.3 Flash model by default. If you switch
 to a text-only model, the app opens a warning with enabled **Vision** choices:
-**GLM 5.3 Flash** for faster, lower-cost responses or **Kimi K3** for smarter,
+**GLM 5.3 Flash** for faster, lower-cost responses or **Kimi K3.1 Pro** for smarter,
 higher-cost responses. Choosing one switches and retries automatically. Only
 the current conversation's model changes: your selected style and its prompt
 and settings, tools, and original attachment stay in place. If neither preferred
@@ -194,8 +199,9 @@ then pick a format:
 - **Markdown (.md)** — plain text, for pasting into a note or wiki.
 
 The download always contains the thread's **full** history, not just the part
-scrolled into view, and it names the file after the thread title. Tool calls
-and tool results are left out of the transcript (a closing line says how many
+scrolled into view, and it names the file after the thread title. Visual
+answers are included via their readable summary, while internal tool calls and
+raw tool results are left out of the transcript (a closing line says how many
 were skipped). On desktop you get a Save As dialog; on web and Android, the
 share sheet.
 

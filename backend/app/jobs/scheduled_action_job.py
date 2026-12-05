@@ -6,6 +6,7 @@ import logging
 
 from app.core.config import get_settings
 from app.db.session import async_session_maker
+from app.schemas.visual_ui import visual_answer_summary
 from app.services.chat_service import ChatService
 from app.services.conversation_service import ConversationService
 from app.services.fcm_service import send_to_user
@@ -77,6 +78,8 @@ async def run_scheduled_action(action_id: str) -> None:
             ):
                 if chunk.content and not chunk.is_thinking:
                     last_assistant_excerpt += chunk.content
+                if summary := visual_answer_summary((chunk.metadata or {}).get("tool_result")):
+                    last_assistant_excerpt += ("\n\n" if last_assistant_excerpt else "") + summary
                 if chunk.is_finished and chunk.metadata and chunk.metadata.get("error"):
                     status_label = "error"
         except Exception:

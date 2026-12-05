@@ -147,6 +147,18 @@
         "detail": {
           "type": "string",
           "maxLength": 2000
+        },
+        "trend": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "trendDirection": {
+          "enum": [
+            "up",
+            "down",
+            "neutral"
+          ]
         }
       },
       "required": [
@@ -298,6 +310,11 @@
               "detail": {
                 "type": "string",
                 "maxLength": 2000
+              },
+              "when": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
               }
             },
             "required": [
@@ -388,6 +405,7 @@
               "type": {
                 "enum": [
                   "text",
+                  "textarea",
                   "number",
                   "date",
                   "select",
@@ -524,7 +542,8 @@
           "enum": [
             "info",
             "success",
-            "warning"
+            "warning",
+            "error"
           ]
         }
       },
