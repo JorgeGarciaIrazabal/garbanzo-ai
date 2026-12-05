@@ -4,6 +4,10 @@ Release notes for Garbanzo AI. Each entry is generated automatically on
 `just deploy` — Codex writes it from the release's commits and
 the user reports it addressed. See `scripts/changelog-instructions.md`.
 
+## v1.0.47 — 2026-12-05
+
+- Visual answers are clearer and more polished, with improved live follow-ups.
+
 ## v1.0.46 — 2026-11-06
 
 - Updated the available model catalog and clarified room prompt wording.
