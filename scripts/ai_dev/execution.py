@@ -8,6 +8,7 @@ import json
 import os
 import resource
 import shlex
+import shutil
 import subprocess
 import time
 from collections.abc import Sequence
@@ -44,16 +45,20 @@ VERIFICATION_RECIPES = frozenset(
         "ai-lint",
         "ai-test",
         "be-lint",
+        "be-lint-arch",
         "be-lint-imports",
         "be-test",
         "check",
+        "check-changed",
+        "check-ci",
         "fe-lint",
+        "fe-lint-arch",
         "fe-test",
         "test",
     }
 )
 VERIFICATION_RECIPES_WITH_ARGUMENTS = frozenset({"ai-test", "be-test", "fe-test"})
-DIRECT_VERIFICATION_RECIPES = frozenset({"ai-lint", "ai-test", "check"})
+DIRECT_VERIFICATION_RECIPES = frozenset({"ai-lint", "ai-test", "check", "check-ci"})
 DIRECT_PATH_PREFIXES = ("scripts/ai_dev/",)
 DIRECT_PATHS = frozenset({"docs/ai-development.md", "docs/ai-workflow-guide.md"})
 DIRECT_TRUST_PREFIXES = (".agents/skills/",)
@@ -63,8 +68,6 @@ DIRECT_TRUST_PATHS = frozenset(
         "AGENTS.md",
         "analysis_options.yaml",
         "backend/.python-version",
-        "backend/.pylint-allowlist",
-        "backend/.pylintrc",
         "backend/pyproject.toml",
         "backend/uv.lock",
         "build.yaml",
@@ -73,6 +76,8 @@ DIRECT_TRUST_PATHS = frozenset(
         "pubspec.lock",
         "pubspec.yaml",
         "scripts/__init__.py",
+        "scripts/be_lint_arch.py",
+        "scripts/fe_lint_arch.py",
         "scripts/ai_dev/__init__.py",
         "scripts/ai_dev/__main__.py",
         "scripts/ai_dev/app_server.py",
@@ -89,6 +94,8 @@ WORKER_RECIPE_REQUIREMENTS = {
     "be-lint-imports": ("backend/.venv/bin/python",),
     "be-test": ("backend/.venv/bin/python",),
     "check": ("backend/.venv/bin/python", ".dart_tool/package_config.json"),
+    "check-changed": ("backend/.venv/bin/python", ".dart_tool/package_config.json"),
+    "check-ci": ("backend/.venv/bin/python", ".dart_tool/package_config.json"),
     "fe-lint": (".dart_tool/package_config.json",),
     "fe-test": (".dart_tool/package_config.json",),
     "test": ("backend/.venv/bin/python", ".dart_tool/package_config.json"),
@@ -963,17 +970,105 @@ def _handle_batch(args) -> dict[str, Any]:
     return execute_batch(args.root, args.task_ids, timeout=args.timeout)
 
 
+def _beads_status_map(root: Path) -> dict[str, str]:
+    try:
+        rows = beads.issues(root)
+    except (WorkflowError, RuntimeError, ValueError, OSError):
+        return {}
+    return {
+        str(row["id"]): str(row.get("status", "unknown"))
+        for row in rows
+        if isinstance(row, dict) and "id" in row
+    }
+
+
 def _handle_status(args) -> dict[str, Any]:
+    beads_statuses = _beads_status_map(args.root)
     if args.task_id is None:
         workers = local_dir(args.root) / "workers"
         assignments = []
         for path in sorted(workers.glob("*/.assignment.json")) if workers.exists() else []:
-            assignments.append(read_json(path, {}))
+            item = dict(read_json(path, {}) or {})
+            task_id = str(item.get("task_id") or path.parent.name)
+            b_status = beads_statuses.get(task_id)
+            if b_status is not None:
+                item["beads_status"] = b_status
+            item["stale"] = bool(
+                item.get("status") == "integrated" or b_status in {"closed", "done", "completed"}
+            )
+            assignments.append(item)
         return {"assignments": assignments}
+    assignment = dict(assignment_state(args.root, args.task_id))
+    b_status = beads_statuses.get(args.task_id)
+    if b_status is not None:
+        assignment["beads_status"] = b_status
+    assignment["stale"] = bool(
+        assignment.get("status") == "integrated" or b_status in {"closed", "done", "completed"}
+    )
     return {
         "session": session_status(args.root, args.task_id),
-        "assignment": assignment_state(args.root, args.task_id),
+        "assignment": assignment,
     }
+
+
+def gc_local_state(root: Path, *, dry_run: bool = False) -> dict[str, Any]:
+    """Prune integrated or closed worker snapshots and stale atomic-write tempfiles."""
+    local = local_dir(root)
+    beads_statuses = _beads_status_map(root)
+    workers_dir = local / "workers"
+    sessions_dir = local / "sessions"
+    pruned_workers: list[dict[str, str]] = []
+    kept_workers: list[str] = []
+
+    if workers_dir.exists():
+        for workspace in sorted(p for p in workers_dir.iterdir() if p.is_dir()):
+            task_id = workspace.name
+            try:
+                sess = session_status(root, task_id)
+            except CoordinationError:
+                sess = {"running": False}
+            if sess.get("running"):
+                kept_workers.append(task_id)
+                continue
+            manifest = read_json(workspace / ".assignment.json", {}) or {}
+            a_status = str(manifest.get("status") or "")
+            b_status = beads_statuses.get(task_id, "")
+            reason = ""
+            if a_status == "integrated":
+                reason = "integrated"
+            elif b_status in {"closed", "done", "completed"}:
+                reason = f"beads_{b_status}"
+            if not reason:
+                kept_workers.append(task_id)
+                continue
+            pruned_workers.append({"task_id": task_id, "reason": reason})
+            if not dry_run:
+                shutil.rmtree(workspace, ignore_errors=True)
+                if sessions_dir.exists():
+                    for artifact in sessions_dir.glob(f"{task_id}.*"):
+                        artifact.unlink(missing_ok=True)
+
+    cutoff = time.time() - 3600
+    pruned_tempfiles: list[str] = []
+    for temp_path in sorted(local.rglob(".write-*")):
+        try:
+            if temp_path.is_file() and temp_path.stat().st_mtime < cutoff:
+                pruned_tempfiles.append(temp_path.relative_to(local).as_posix())
+                if not dry_run:
+                    temp_path.unlink(missing_ok=True)
+        except OSError:
+            continue
+
+    return {
+        "status": "dry_run" if dry_run else "cleaned",
+        "pruned_workers": pruned_workers,
+        "kept_workers": kept_workers,
+        "pruned_tempfiles": pruned_tempfiles,
+    }
+
+
+def _handle_gc(args) -> dict[str, Any]:
+    return gc_local_state(args.root, dry_run=bool(args.dry_run))
 
 
 def _handle_preview(args) -> dict[str, Any]:
@@ -1141,3 +1236,8 @@ def register(subparsers) -> None:
     preview.add_argument("--launch-command")
     preview.add_argument("--timeout", type=int, default=120)
     preview.set_defaults(func=_handle_preview)
+    gc_parser = subparsers.add_parser(
+        "gc", help="Prune closed or integrated worker snapshots and stale temp files"
+    )
+    gc_parser.add_argument("--dry-run", action="store_true")
+    gc_parser.set_defaults(func=_handle_gc)

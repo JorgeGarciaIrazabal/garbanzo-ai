@@ -90,10 +90,6 @@ class RoomMemberAdd(BaseModel):
     role: MemberRole = "member"
 
 
-class RoomMemberUpdate(BaseModel):
-    role: MemberRole
-
-
 class RoomMemberOut(BaseModel):
     room_id: str
     user_id: str

@@ -237,6 +237,63 @@ class BeadsSummaryTests(unittest.TestCase):
                 ["dependency-completed"],
             )
 
+    def test_summary_never_recommends_in_progress_titles_even_when_ready(self):
+        rows = [
+            {
+                "id": "legacy-in-progress",
+                "title": "Legacy task (in progress)",
+                "status": "open",
+                "priority": 1,
+                "updated_at": "2026-09-10T10:00:00Z",
+                "dependency_count": 0,
+            },
+            {
+                "id": "actionable-feature",
+                "title": "Actionable feature",
+                "status": "open",
+                "priority": 2,
+                "updated_at": "2026-09-09T10:00:00Z",
+                "dependency_count": 0,
+            },
+        ]
+        result = beads.summarize(rows, ready_ids={"legacy-in-progress", "actionable-feature"})
+        self.assertEqual(result["by_group"]["in_progress"], 1)
+        self.assertEqual(
+            [task["id"] for task in result["recommended_tasks"]],
+            ["actionable-feature"],
+        )
+
+    def test_update_passes_explicit_priority_and_auto_exports(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            args = SimpleNamespace(
+                root=root,
+                action="update",
+                id="garbanzo-42",
+                description="Updated desc",
+                acceptance="Updated acc",
+                priority=1,
+            )
+            with (
+                mock.patch.object(beads, "call", return_value={"id": "garbanzo-42"}) as call,
+                mock.patch.object(beads, "export", return_value={"status": "exported"}) as export,
+            ):
+                result = beads.handle(args)
+
+            call.assert_called_once_with(
+                root,
+                "update",
+                "garbanzo-42",
+                "--description",
+                "Updated desc",
+                "--acceptance",
+                "Updated acc",
+                "--priority",
+                "1",
+            )
+            export.assert_called_once_with(root)
+            self.assertEqual(result, {"id": "garbanzo-42"})
+
 
 if __name__ == "__main__":
     unittest.main()

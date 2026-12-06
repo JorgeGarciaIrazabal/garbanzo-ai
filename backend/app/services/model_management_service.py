@@ -101,8 +101,3 @@ class ModelManagementService:
             select(AvailableModel.model_id).where(AvailableModel.is_enabled.is_(False))
         )
         return {r for r in result.scalars().all()}
-
-    async def has_any_rows(self) -> bool:
-        """Check if any model rows exist in the DB."""
-        result = await self._db.execute(select(AvailableModel.model_id).limit(1))
-        return result.scalars().first() is not None

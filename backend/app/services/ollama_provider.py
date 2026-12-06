@@ -4,6 +4,7 @@ import asyncio
 import contextlib
 import logging
 import traceback
+import uuid
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -240,8 +241,6 @@ class OllamaProvider(LLMProvider):
         cancel_event: asyncio.Event | None = None,
         tools: list[dict[str, Any]] | None = None,
     ) -> AsyncIterator[ChatChunk]:
-        import uuid
-
         client = self._get_client()
         opts = options or ChatOptions()
         ollama_messages = _to_ollama_messages(messages)

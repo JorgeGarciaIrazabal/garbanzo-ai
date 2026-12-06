@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'package:garbanzo_ai/core/l10n_extension.dart';
 import 'package:garbanzo_ai/features/chat/providers/chat_provider.dart';
 import 'package:garbanzo_ai/features/topics/models/topic_node.dart';
 import 'package:garbanzo_ai/features/topics/providers/topic_discovery_provider.dart';
-import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
 
 /// A slim, pinned banner shown at the top of the primary chat column when a
 /// topic is active. It surfaces the current topic label and preparation
@@ -24,9 +24,7 @@ class TopicBanner extends StatelessWidget {
 
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final l10n =
-        AppLocalizations.of(context) ??
-        lookupAppLocalizations(const Locale('en'));
+    final l10n = context.l10n;
     final preparing = selected.contextStatus == TopicContextStatus.preparing;
     final limited = selected.contextStatus == TopicContextStatus.limited;
 

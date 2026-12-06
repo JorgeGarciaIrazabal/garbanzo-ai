@@ -12,7 +12,7 @@ it for procedures. This file is the agent quick reference.
 - `just deploy-status` — compose ps + local & enabled public health checks
 - `just deploy-tunnel-up cloudflared` — start the Cloudflare connector beside ngrok
 - `just deploy-tunnel-apply` — apply both CORS origins to backend, recreating it
-- `just deploy-logs [backend|postgres|ngrok|cloudflared]` — tail prod logs
+- `just deploy-logs [backend|postgres|ollama|read-aloud|ngrok|cloudflared]` — tail prod logs
 - `just deploy-restart` — restart services (keeps data); `just deploy-down` — stop (keeps volumes)
 
 ## Routine release execution
@@ -27,7 +27,8 @@ output; expand investigation only for failures or explicit acceptance criteria.
 ## Layout
 
 - `docker-compose.yml` — services: **postgres** (pgvector), **backend** (image
-  built by `just deploy`, `127.0.0.1:8001`), **ollama** (containerized, own
+  built by `just deploy`, `127.0.0.1:8001`), **read-aloud** (private Pocket int8
+  TTS worker on `:8021`, 6 GiB limit), **ollama** (containerized, own
   volume), **ngrok** and **cloudflared** (selectable public connectors to `backend:8000`).
 - `scripts/prod-config.sh` selects ngrok, Cloudflare, or both and validates the primary URL.
   `PUBLIC_APP_URL` is baked into release builds; both enabled origins enter CORS.

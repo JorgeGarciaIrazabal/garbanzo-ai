@@ -1,5 +1,6 @@
 from collections.abc import AsyncGenerator
 
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.core.config import get_settings
@@ -25,9 +26,8 @@ async_session_maker = async_sessionmaker(
 
 
 async def init_db() -> None:
-    from sqlalchemy import text
-
-    from app.db.migrations import run_migrations
+    import app.models  # noqa: F401, PLC0415
+    from app.db.migrations import run_migrations  # noqa: PLC0415
 
     async with engine.begin() as conn:
         # Enable pgvector before create_all so tables with vector columns can be created.

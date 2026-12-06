@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
+from app.db import session as db_session
 from app.models.system_prompt import SystemPromptTemplate
 from app.models.user import User
 from app.schemas.chat import ChatOptions
@@ -451,9 +452,7 @@ User's feedback:
 
 async def seed_builtin_templates_task() -> None:
     """Run at startup to ensure builtin templates exist."""
-    from app.db.session import async_session_maker
-
-    async with async_session_maker() as db:
+    async with db_session.async_session_maker() as db:
         svc = SystemPromptService(db)
         try:
             await svc.seed_builtin_templates()

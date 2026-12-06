@@ -94,19 +94,6 @@ class ContextMutationResponse(BaseModel):
     context_version: int
 
 
-class ContextConflict(BaseModel):
-    detail: str = "context_version_conflict"
-    current_context_version: int
-
-
-class ContextUpdateEvent(BaseModel):
-    context_version: int
-    active_topic: ActiveContextTopic | None = None
-    pinned_count: int = 0
-    dynamic_count: int = 0
-    excluded_count: int = 0
-
-
 class ContextSourceLocator(BaseModel):
     source_type: ContextSourceType
     source_id: str

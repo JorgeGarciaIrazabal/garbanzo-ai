@@ -16,6 +16,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import StreamingResponse
 
+from app.api.chat_sse import SSE_HEADERS
 from app.core.config import get_settings
 from app.core.security import create_microapps_panel_token, get_current_user
 from app.schemas.chat import ChatResponseChunk
@@ -43,12 +44,6 @@ from app.services.microapp_workspace import (
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
-
-_SSE_HEADERS = {
-    "Cache-Control": "no-cache",
-    "Connection": "keep-alive",
-    "X-Accel-Buffering": "no",
-}
 
 
 def require_feature() -> None:
@@ -175,7 +170,7 @@ async def agent_chat(
     return StreamingResponse(
         _sse(agent.stream_instruction(workspace, data.instruction, data.session_id)),
         media_type="text/event-stream",
-        headers=_SSE_HEADERS,
+        headers=SSE_HEADERS,
     )
 
 

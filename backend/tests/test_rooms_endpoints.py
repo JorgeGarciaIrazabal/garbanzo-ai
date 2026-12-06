@@ -390,9 +390,10 @@ async def test_export_markdown_contains_transcript(db_session):
         body = resp.text
         assert "# Export room" in body
         assert "A test room" in body
-        assert f"**{OWNER}**" in body
+        assert f"## {OWNER}" in body
         assert "first message" in body
         assert "second message" in body
+        assert resp.headers["content-disposition"] == 'attachment; filename="room-export-room.md"'
     finally:
         _clear_overrides()
 

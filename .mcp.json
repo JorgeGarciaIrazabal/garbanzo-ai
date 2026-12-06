@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "serena": {
+      "command": "just",
+      "args": ["ai-serena"]
+    },
+    "qmd": {
+      "command": "just",
+      "args": ["ai-qmd-mcp"]
+    },
+    "dart-mcp-server": {
+      "command": "dart",
+      "args": ["mcp-server"]
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    },
+    "marionette": {
+      "command": "bash",
+      "args": ["scripts/marionette_mcp.sh"]
+    },
+    "websearch": {
+      "command": "uv",
+      "args": ["run", "backend/app/mcp_stdio_servers/web_search.py"]
+    }
+  }
+}

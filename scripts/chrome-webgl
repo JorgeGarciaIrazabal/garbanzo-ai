@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Chrome wrapper with WebGL/GPU flags for WSL2
-# Usage: CHROME_EXECUTABLE=$(pwd)/scripts/chrome-webgl just fe-run
+# Usage: CHROME_EXECUTABLE=$(pwd)/scripts/chrome-webgl just fe-run-chrome
 exec /usr/bin/google-chrome-stable \
   --ignore-gpu-blocklist \
   --ignore-gpu-blacklist \

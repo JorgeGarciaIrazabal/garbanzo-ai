@@ -12,7 +12,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import app.services.llm_provider as llm_provider
-from app.api.v1.endpoints.chat import _sse_stream
+from app.api.chat_sse import chat_sse_stream as _sse_stream
 from app.models.conversation import Conversation
 from app.models.message import Message
 from app.schemas.chat import ChatOptions

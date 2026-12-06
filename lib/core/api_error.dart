@@ -22,6 +22,9 @@ String? _detailValue(Object? value) {
     final text = value.trim();
     return text.isEmpty ? null : text;
   }
+  if (value is Map) {
+    return _detailValue(value['message'] ?? value['msg'] ?? value['detail']);
+  }
   if (value is List) {
     for (final item in value) {
       if (item is Map) {

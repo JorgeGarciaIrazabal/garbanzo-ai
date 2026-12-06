@@ -2,8 +2,11 @@ from datetime import datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field, model_validator
+from sqlalchemy import inspect as sa_inspect
+from sqlalchemy.orm import InstanceState
 
 from app.core.config import get_settings
+from app.topics.topic_description_helper import get_topic_high_level_description
 
 ThinkingLevel = Literal["off", "low", "medium", "high"]  # shared; see 017 migration
 
@@ -219,14 +222,10 @@ class ConversationUpdate(BaseModel):
 
 def _active_topic_dict(conv: Any) -> dict[str, Any] | None:
     try:
-        from sqlalchemy import inspect as sa_inspect
-
         state = sa_inspect(conv)
         if "active_topic" not in state.unloaded and conv.active_topic is not None:
             topic = conv.active_topic
             parent = getattr(topic, "parent", None)
-            from app.topics.topic_description_helper import get_topic_high_level_description
-
             desc = get_topic_high_level_description(topic, parent)
             return {
                 "id": topic.id,
@@ -304,9 +303,6 @@ class ConversationOut(BaseModel):
 
     @classmethod
     def from_model(cls, conv: Any) -> "ConversationOut":
-        from sqlalchemy import inspect as sa_inspect
-        from sqlalchemy.orm import InstanceState
-
         message_count = 0
         try:
             state: InstanceState = sa_inspect(conv)
@@ -440,20 +436,3 @@ class ModelList(BaseModel):
     default_model: str = Field(
         default_factory=lambda: get_settings().default_model, description="Server default model"
     )
-
-
-# Message metadata
-
-
-class MessageMetadata(BaseModel):
-    """Structured schema for JSONB Message.meta."""
-
-    tokens_generated: int | None = Field(None, ge=0, description="Tokens in response")
-    tokens_prompt: int | None = Field(None, ge=0, description="Tokens in prompt")
-    total_duration_ns: int | None = Field(None, ge=0, description="Total duration ns")
-    thinking: str | None = Field(None, description="Thinking content")
-    error: bool | None = Field(None, description="Whether error")
-    error_type: str | None = Field(None, description="Error type")
-    status_code: int | None = Field(None, description="HTTP status for errors")
-    cancelled: bool | None = Field(None, description="Whether stream cancelled")
-    attachments: list[dict[str, Any]] | None = Field(None, description="File attachment metadata")

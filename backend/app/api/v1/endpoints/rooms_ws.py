@@ -32,7 +32,7 @@ from pydantic import ValidationError
 
 from app.core.config import Settings, get_settings
 from app.core.security import decode_token
-from app.db.session import async_session_maker
+from app.db import session as db_session
 from app.schemas.room import (
     RoomErrorEvent,
     RoomPostCommand,
@@ -75,7 +75,7 @@ async def room_websocket(
     user_id = payload["sub"]
 
     # Verify membership before accepting
-    async with async_session_maker() as db:
+    async with db_session.async_session_maker() as db:
         svc = RoomService(db)
         room = await svc.get(room_id, viewer_id=user_id)
         if room is None:
@@ -108,7 +108,7 @@ async def room_websocket(
                 content = command.content.strip()
                 if not content and not command.attachments:
                     continue
-                async with async_session_maker() as db:
+                async with db_session.async_session_maker() as db:
                     # Membership was checked at connect time, but a user can
                     # be removed (or the room deleted/privatized) while the
                     # socket stays open — re-validate before every post.

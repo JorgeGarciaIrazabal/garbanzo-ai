@@ -1,19 +1,21 @@
-# Flutter build output
+# Generated / build / cache / secret paths excluded from context indexing
 build/
+.dart_tool/
+coverage/
+dist/
 
-# Flutter platform targets (not the web source in backend/)
-android/
-ios/
-linux/
-macos/
-windows/
-web/
+# Local & private AI controller state
+.ai/local/
+.ai/tools/
+.qmd/
+.serena/cache/
+.serena/memories/
+.beads/embeddeddolt/
 
-# Lock files
-pubspec.lock
-
-# Python / backend
+# Python caches & virtualenvs
 backend/.venv/
+backend/web/
+backend/data/
 backend/**/__pycache__/
 backend/**/*.pyc
 backend/**/*.pyo
@@ -21,4 +23,11 @@ backend/.mypy_cache/
 backend/.ruff_cache/
 backend/.pytest_cache/
 backend/**/*.egg-info/
-backend/uv.lock
+
+# Local secrets
+.env
+backend/.env
+deploy/.env
+android/key.properties
+android/app/google-services.json
+backend/firebase-service-account.json

@@ -8,7 +8,7 @@ import 'package:garbanzo_ai/features/admin/models/mcp_server.dart';
 import 'package:garbanzo_ai/features/admin/services/admin_service.dart';
 
 /// ChangeNotifier managing admin state: users + MCP servers.
-class AdminProvider extends ChangeNotifier {
+class AdminProvider extends ChangeNotifier with DisposableNotifierMixin {
   AdminProvider({AdminService? service})
     : _service = service ?? AdminService.instance;
 
@@ -315,12 +315,5 @@ class AdminProvider extends ChangeNotifier {
       logDebug(_modelsError!);
       notifyListeners();
     }
-  }
-
-  void clearErrors() {
-    _usersError = null;
-    _serversError = null;
-    _modelsError = null;
-    notifyListeners();
   }
 }

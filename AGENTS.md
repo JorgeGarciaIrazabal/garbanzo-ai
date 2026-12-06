@@ -39,7 +39,9 @@ workspace, and hands-free Talk Mode.
 ## Essential commands
 
 ```bash
-just check           # format + lint both stacks — run before committing
+just check           # format + lint + arch gates on both stacks — run before committing
+just check-changed   # fast git-diff lint + arch gate while iterating
+just ai-impact       # map changed/target files → scoped AGENTS.md, doc syncs & focused tests
 just dev             # Docker + backend + frontend on Linux desktop
                      # (variants: dev-web → Chrome, dev-apk → Android)
 just be-dev          # backend only, hot reload (port 8000)

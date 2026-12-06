@@ -7,11 +7,11 @@ import logging
 import uuid
 from dataclasses import dataclass
 
-from sqlalchemy import delete, desc, select
+from sqlalchemy import Float, cast, delete, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
-from app.db.session import async_session_maker
+from app.db import session as db_session
 from app.models.knowledge_base import KnowledgeChunk, KnowledgeDocument
 from app.services.document_text import extract_text, looks_like_text
 from app.services.embedding_provider import EmbeddingProvider, get_embedding_provider
@@ -250,8 +250,6 @@ class KnowledgeBaseService:
         """Fused semantic + lexical retrieval. Returns None when the database
         can't run it (no pgvector / no full-text support), so the caller can
         fall back."""
-        from sqlalchemy import Float, cast, func
-
         weight = self._settings.kb_semantic_weight
         try:
             semantic = 1.0 - KnowledgeChunk.embedding.cosine_distance(query_vector)
@@ -325,7 +323,7 @@ class KnowledgeBaseService:
         off.
         """
         try:
-            async with async_session_maker() as session:
+            async with db_session.async_session_maker() as session:
                 doc = await session.get(KnowledgeDocument, document_id)
                 if not doc:
                     return
@@ -369,7 +367,7 @@ class KnowledgeBaseService:
         except Exception:
             logger.exception("KB: background embedding task crashed for doc %s", document_id)
             try:
-                async with async_session_maker() as session:
+                async with db_session.async_session_maker() as session:
                     doc = await session.get(KnowledgeDocument, document_id)
                     if doc:
                         doc.status = "failed"
@@ -377,18 +375,3 @@ class KnowledgeBaseService:
                         await session.commit()
             except Exception:
                 logger.exception("KB: failed to mark doc %s as failed", document_id)
-
-    # ----- Maintenance -----
-
-    async def purge_orphan_chunks(self, user_id: str) -> int:
-        """Remove chunks whose document row is missing (defensive cleanup)."""
-        result = await self.db.execute(
-            delete(KnowledgeChunk).where(
-                KnowledgeChunk.user_id == user_id,
-                ~select(KnowledgeDocument.id)
-                .where(KnowledgeDocument.id == KnowledgeChunk.document_id)
-                .exists(),
-            )
-        )
-        await self.db.commit()
-        return result.rowcount or 0

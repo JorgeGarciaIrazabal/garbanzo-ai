@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -13,7 +11,9 @@ import 'package:garbanzo_ai/features/chat/models/thinking_level.dart';
 import 'package:garbanzo_ai/features/chat/providers/agent_liveness_controller.dart';
 import 'package:garbanzo_ai/features/chat/providers/chat_message_list_helpers.dart';
 import 'package:garbanzo_ai/features/chat/providers/chat_response_recovery.dart';
+import 'package:garbanzo_ai/features/chat/providers/chat_session_actions.dart';
 import 'package:garbanzo_ai/features/chat/providers/chat_stream_controller.dart';
+import 'package:garbanzo_ai/features/chat/providers/chat_turn_stream_binder.dart';
 import 'package:garbanzo_ai/features/chat/providers/client_folder_controller.dart';
 import 'package:garbanzo_ai/features/chat/providers/conversation_list_controller.dart';
 import 'package:garbanzo_ai/features/chat/services/chat_service.dart';
@@ -65,6 +65,7 @@ class ChatProvider extends ChangeNotifier {
   final MessageStarController _stars = MessageStarController();
   final ChatStreamController _stream = ChatStreamController();
   final AgentLivenessController _liveness = AgentLivenessController();
+  final ChatTitleRefreshController _titleRefresh = ChatTitleRefreshController();
   final MicroappPanelController panel = MicroappPanelController();
 
   String? _selectedModelIdValue;
@@ -238,66 +239,51 @@ class ChatProvider extends ChangeNotifier {
   Future<void> _openConversation(
     String conversationId, {
     bool adoptPendingFolder = false,
-  }) async {
+  }) {
     final navigation = _detachStreamForNavigation();
-    final actionEpoch = _actionEpoch;
-    _isOpeningConversation = true;
-    _clearError();
-    _notifySafely();
-    final starEpoch = _stars.epoch;
-    try {
-      await navigation;
-      final conversation = await _chatService.getConversation(
-        conversationId,
-        messageLimit: _messageWindow,
-      );
-      if (actionEpoch != _actionEpoch || _disposed) return;
-      _messages = [
-        for (final msg in hydrateMessageAttachments(
-          conversation.messages ?? [],
-        ))
-          _stars.mergeConfirmed(conversationId, msg, starEpoch),
-      ];
-      _currentConversation = conversation.copyWith(messages: _messages);
-      _setErrorContext();
-      if (adoptPendingFolder) {
-        await _folders.adoptPending(conversationId);
-      } else {
-        unawaited(_folders.clear(null));
-      }
-    } catch (e) {
-      if (actionEpoch != _actionEpoch) return;
-      _setError('Failed to load conversation: $e');
-    } finally {
-      if (actionEpoch == _actionEpoch) _isOpeningConversation = false;
-      _notifySafely();
-    }
+    return openConversationSession(
+      chatService: _chatService,
+      starController: _stars,
+      folderController: _folders,
+      navigation: navigation,
+      conversationId: conversationId,
+      adoptPendingFolder: adoptPendingFolder,
+      actionEpoch: _actionEpoch,
+      currentActionEpoch: () => _actionEpoch,
+      isDisposed: () => _disposed,
+      messageWindow: _messageWindow,
+      setIsOpeningConversation: (opening) => _isOpeningConversation = opening,
+      clearError: _clearError,
+      setError: _setError,
+      onOpened: (opened, hydrated) {
+        _messages = hydrated;
+        _currentConversation = opened;
+        _setErrorContext();
+      },
+      notifySafely: _notifySafely,
+    );
   }
 
-  Future<void> applyTopicSwitch(TopicSwitchResponse response) async {
-    final current = _currentConversation;
-    if (current?.id != response.conversationId) {
-      await _openConversation(
-        response.conversationId,
-        adoptPendingFolder: true,
+  Future<void> applyTopicSwitch(TopicSwitchResponse response) =>
+      applyTopicSwitchSession(
+        response: response,
+        currentConversation: _currentConversation,
+        latestConversation: () => _currentConversation,
+        latestError: () => _error,
+        isStreamActive: _stream.isActive,
+        stopStreaming: stopStreaming,
+        openWithPendingFolder: (id) =>
+            _openConversation(id, adoptPendingFolder: true),
+        conversationList: conversationList,
+        bumpActionEpoch: () => _actionEpoch++,
+        onResetInPlace: (updated) {
+          _messages = [];
+          _currentConversation = updated;
+          _clearError();
+          _updateConversationInList();
+        },
+        notifySafely: _notifySafely,
       );
-      final opened = _currentConversation;
-      if (opened?.id != response.conversationId || _error != null) {
-        throw StateError(_error ?? 'Could not open the topic conversation');
-      }
-      conversationList.prepend(opened!);
-      _notifySafely();
-      return;
-    }
-    if (current == null) return;
-    if (_stream.isActive) await stopStreaming();
-    _actionEpoch++;
-    _messages = [];
-    _currentConversation = conversationAfterTopicSwitch(current, response);
-    _clearError();
-    _updateConversationInList();
-    _notifySafely();
-  }
 
   void applyTopicCombine(TopicSwitchResponse response) {
     final current = _currentConversation;
@@ -319,37 +305,28 @@ class ChatProvider extends ChangeNotifier {
     return _primaryEnsureFuture ??= _ensurePrimaryConversation();
   }
 
-  Future<void> _ensurePrimaryConversation() async {
+  Future<void> _ensurePrimaryConversation() {
     final navigation = _detachStreamForNavigation();
-    final actionEpoch = _actionEpoch;
-    _isOpeningConversation = true;
-    _error = null;
-    _notifySafely();
-    try {
-      await navigation;
-      final conversation = await _chatService.getOrCreatePrimary(
-        model: _selectedModelId() ?? 'deepseek-v4.1-flash:cloud',
-        systemPrompt: _pendingSystemPromptValue,
-        thinkingLevel: _pendingThinkingLevelValue,
-      );
-      final detailed = await _chatService.getConversation(
-        conversation.id,
-        messageLimit: _messageWindow,
-        silent: true,
-      );
-      if (actionEpoch != _actionEpoch) return;
-      _currentConversation = detailed;
-      _messages = hydrateMessageAttachments(detailed.messages ?? const []);
-      _setErrorContext();
-    } catch (error) {
-      if (actionEpoch != _actionEpoch) return;
-      _error = 'Failed to open your primary chat: $error';
-      logDebug(_error!);
-    } finally {
-      _primaryEnsureFuture = null;
-      if (actionEpoch == _actionEpoch) _isOpeningConversation = false;
-      _notifySafely();
-    }
+    return ensurePrimaryConversationSession(
+      chatService: _chatService,
+      navigation: navigation,
+      actionEpoch: _actionEpoch,
+      currentActionEpoch: () => _actionEpoch,
+      messageWindow: _messageWindow,
+      selectedModel: _selectedModelId() ?? 'deepseek-v4.1-flash:cloud',
+      systemPrompt: _pendingSystemPromptValue,
+      thinkingLevel: _pendingThinkingLevelValue,
+      setIsOpeningConversation: (opening) => _isOpeningConversation = opening,
+      clearError: () => _error = null,
+      setRawError: (msg) => _error = msg,
+      onActivated: (detailed, hydrated) {
+        _currentConversation = detailed;
+        _messages = hydrated;
+        _setErrorContext();
+      },
+      clearEnsureFuture: () => _primaryEnsureFuture = null,
+      notifySafely: _notifySafely,
+    );
   }
 
   Future<void> loadOlderMessages() async {
@@ -360,26 +337,19 @@ class ChatProvider extends ChangeNotifier {
         _messages.isEmpty) {
       return;
     }
-
-    _loadingOlderMessages = true;
-    _notifySafely();
-
-    final oldestId = _messages.first.id;
-    try {
-      final (older, hasMore) = await _chatService.getOlderMessages(
-        conversation.id,
-        oldestId,
-      );
-      if (_currentConversation?.id == conversation.id) {
-        _messages = [...hydrateMessageAttachments(older), ..._messages];
-        _currentConversation = conversation.copyWith(hasMoreMessages: hasMore);
-      }
-    } catch (e) {
-      logDebug('Failed to load older messages: $e');
-    } finally {
-      _loadingOlderMessages = false;
-      _notifySafely();
-    }
+    await fetchOlderMessagesWindow(
+      chatService: _chatService,
+      conversation: conversation,
+      oldestId: _messages.first.id,
+      currentConversation: () => _currentConversation,
+      getMessages: () => _messages,
+      onPrepended: (updated, merged) {
+        _currentConversation = updated;
+        _messages = merged;
+      },
+      setLoading: (loading) => _loadingOlderMessages = loading,
+      notifySafely: _notifySafely,
+    );
   }
 
   Future<Conversation?> createConversation({
@@ -390,72 +360,36 @@ class ChatProvider extends ChangeNotifier {
     ThinkingLevel? thinkingLevel,
     String? activeTopicId,
     List<ChatAttachment> initialAttachments = const [],
-  }) async {
+  }) {
     final navigation = _detachStreamForNavigation();
-    final actionEpoch = _actionEpoch;
-    _isOpeningConversation = true;
-    _clearError();
-    _notifySafely();
-
-    try {
-      await navigation;
-      final selectedModel =
-          model ?? _selectedModelId() ?? 'deepseek-v4.1-flash:cloud';
-      final derivedTitle =
-          title ??
-          (initialMessage != null && initialMessage.isNotEmpty
-              ? initialMessage.substring(
-                  0,
-                  initialMessage.length > 50 ? 50 : initialMessage.length,
-                )
-              : null);
-      final conversation = await _chatService.createConversation(
-        title: derivedTitle,
-        model: selectedModel,
-        systemPrompt: systemPrompt ?? _pendingSystemPromptValue,
-        thinkingLevel: thinkingLevel ?? _pendingThinkingLevelValue,
-        activeTopicId: activeTopicId,
-      );
-
-      final detailed = await _chatService.getConversation(
-        conversation.id,
-        messageLimit: _messageWindow,
-      );
-      if (actionEpoch != _actionEpoch) return null;
-
-      _currentConversation = detailed;
-      _messages = hydrateMessageAttachments(detailed.messages ?? []);
-      _setErrorContext();
-
-      await _folders.adoptPending(conversation.id);
-      if (actionEpoch != _actionEpoch || _disposed) return null;
-      _isOpeningConversation = false;
-
-      conversationList.prepend(detailed);
-      _notifySafely();
-
-      if ((initialMessage?.isNotEmpty ?? false) ||
-          initialAttachments.isNotEmpty) {
-        await sendMessage(
-          initialMessage ?? '',
-          attachments: initialAttachments,
-        );
-      } else {
-        _notifySafely();
-      }
-
-      await conversationList.load();
-      return detailed;
-    } catch (e) {
-      if (actionEpoch != _actionEpoch) return null;
-      _setError('Failed to create conversation: $e');
-      _isSending = false;
-      logDebug(_error!);
-      _notifySafely();
-      return null;
-    } finally {
-      if (actionEpoch == _actionEpoch) _isOpeningConversation = false;
-    }
+    return createConversationSession(
+      chatService: _chatService,
+      conversationList: conversationList,
+      folderController: _folders,
+      navigation: navigation,
+      actionEpoch: _actionEpoch,
+      currentActionEpoch: () => _actionEpoch,
+      isDisposed: () => _disposed,
+      messageWindow: _messageWindow,
+      selectedModel: model ?? _selectedModelId() ?? 'deepseek-v4.1-flash:cloud',
+      title: title,
+      initialMessage: initialMessage,
+      systemPrompt: systemPrompt ?? _pendingSystemPromptValue,
+      thinkingLevel: thinkingLevel ?? _pendingThinkingLevelValue,
+      activeTopicId: activeTopicId,
+      initialAttachments: initialAttachments,
+      setIsOpeningConversation: (opening) => _isOpeningConversation = opening,
+      setIsSending: (sending) => _isSending = sending,
+      clearError: _clearError,
+      setError: _setError,
+      onActivated: (detailed, hydrated) {
+        _currentConversation = detailed;
+        _messages = hydrated;
+        _setErrorContext();
+      },
+      sendInitialMessage: sendMessage,
+      notifySafely: _notifySafely,
+    );
   }
 
   Future<void> updateConversation({
@@ -471,72 +405,50 @@ class ChatProvider extends ChangeNotifier {
     ThinkingLevel? thinkingLevel,
     bool setThinkingLevel = false,
   }) async {
-    if (_currentConversation == null) return;
-
-    _clearError();
-    _notifySafely();
-
-    try {
-      final updated = await _chatService.updateConversation(
-        _currentConversation!.id,
-        title: title,
-        model: model,
-        useMemory: useMemory,
-        useKnowledgeBase: useKnowledgeBase,
-        systemPrompt: systemPrompt,
-        clearSystemPrompt: clearSystemPrompt,
-        enabledTools: enabledTools,
-        clearEnabledTools: clearEnabledTools,
-        isPinned: isPinned,
-        thinkingLevel: thinkingLevel,
-        setThinkingLevel: setThinkingLevel,
-      );
-      _currentConversation = updated;
-      await conversationList.load();
-    } catch (e) {
-      _setError('Failed to update conversation: $e');
-      _notifySafely();
-    }
+    final current = _currentConversation;
+    if (current == null) return;
+    await patchConversationSettings(
+      chatService: _chatService,
+      conversationList: conversationList,
+      conversationId: current.id,
+      title: title,
+      model: model,
+      useMemory: useMemory,
+      useKnowledgeBase: useKnowledgeBase,
+      systemPrompt: systemPrompt,
+      clearSystemPrompt: clearSystemPrompt,
+      enabledTools: enabledTools,
+      clearEnabledTools: clearEnabledTools,
+      isPinned: isPinned,
+      thinkingLevel: thinkingLevel,
+      setThinkingLevel: setThinkingLevel,
+      clearError: _clearError,
+      setCurrentConversation: (updated) => _currentConversation = updated,
+      setError: _setError,
+      notifySafely: _notifySafely,
+    );
   }
 
-  Future<bool> switchModelAndRetryLastTurn(String modelId) async {
+  Future<bool> switchModelAndRetryLastTurn(String modelId) {
     final conversation = _currentConversation;
-    if (conversation == null || isSending) return false;
-
-    _clearError();
-    _isSending = true;
-    _notifySafely();
-
-    try {
-      await _stream.cancel();
-      _syncStreamingIntoList();
-      _stream.clear();
-
-      await _chatService.updateConversation(conversation.id, model: modelId);
-      final refreshed = await _chatService.getConversation(
-        conversation.id,
-        messageLimit: _messageWindow,
-      );
-      _currentConversation = refreshed;
-      _messages = hydrateMessageAttachments(refreshed.messages ?? []);
-
-      final userIndex = _messages.lastIndexWhere((message) => message.isUser);
-      if (userIndex < 0) {
-        throw StateError('No user message is available to retry');
-      }
-      final userMessage = _messages[userIndex];
-      _isSending = false;
-      await editUserMessage(
-        userMessage.id,
-        stripAttachedFileMarker(userMessage.content),
-      );
-      return true;
-    } catch (e) {
-      _isSending = false;
-      _setError('Failed to switch models and retry: $e');
-      _notifySafely();
-      return false;
-    }
+    if (conversation == null || isSending) return Future.value(false);
+    return retryConversationTurnWithModel(
+      chatService: _chatService,
+      streamController: _stream,
+      conversation: conversation,
+      modelId: modelId,
+      messageWindow: _messageWindow,
+      clearError: _clearError,
+      setIsSending: (sending) => _isSending = sending,
+      syncStreamingIntoList: _syncStreamingIntoList,
+      onHydrated: (refreshed, hydrated) {
+        _currentConversation = refreshed;
+        _messages = hydrated;
+      },
+      editUserMessage: editUserMessage,
+      setError: _setError,
+      notifySafely: _notifySafely,
+    );
   }
 
   Future<void> togglePin(String conversationId) async {
@@ -581,16 +493,6 @@ class ChatProvider extends ChangeNotifier {
 
   void undoDeleteConversation(String conversationId) =>
       conversationList.undoDelete(conversationId);
-
-  void clearCurrentConversation() {
-    unawaited(_detachStreamForNavigation());
-    _isOpeningConversation = false;
-    _currentConversation = null;
-    _messages = [];
-    _recovery.cancel();
-    _clearError();
-    _notifySafely();
-  }
 
   bool get hasActiveConversation => _currentConversation != null;
 
@@ -663,22 +565,16 @@ class ChatProvider extends ChangeNotifier {
       _updateConversationInList();
     }
     _notifySafely();
-
-    try {
-      final stream = _chatService.streamChatResponse(
+    _startTurnStream(
+      () => _chatService.streamChatResponse(
         _currentConversation!.id,
         content,
         attachments: attachments,
         hasClientFolder: _folders.hasFolder(_currentConversation!.id),
         clientFolderLabel: clientFolderNameFor(_currentConversation!.id),
         talkModeInstruction: talkModeInstruction,
-      );
-      _consumeAssistantStream(stream);
-    } catch (e) {
-      _setError(friendlyStreamError(e));
-      _isSending = false;
-      _notifySafely();
-    }
+      ),
+    );
   }
 
   Future<void> regenerateLastAssistant() async {
@@ -686,23 +582,13 @@ class ChatProvider extends ChangeNotifier {
     final slice = findRegeneratableTurnSlice(_messages);
     if (slice == null) return;
 
-    _clearError();
-    _actionEpoch++;
-    _isSending = true;
-    _messages = slice.remainingMessages;
-    _notifySafely();
-
-    try {
-      final stream = _chatService.regenerateMessage(
+    _beginLocalTurnMutation(slice.remainingMessages);
+    _startTurnStream(
+      () => _chatService.regenerateMessage(
         _currentConversation!.id,
         slice.messageId,
-      );
-      _consumeAssistantStream(stream);
-    } catch (e) {
-      _setError(friendlyStreamError(e));
-      _isSending = false;
-      _notifySafely();
-    }
+      ),
+    );
   }
 
   Future<void> editUserMessage(String messageId, String newContent) async {
@@ -710,25 +596,32 @@ class ChatProvider extends ChangeNotifier {
     if (newContent.trim().isEmpty) return;
 
     final idx = _messages.indexWhere((m) => m.id == messageId);
-    if (idx < 0) return;
-    final target = _messages[idx];
-    if (!target.isUser) return;
+    if (idx < 0 || !_messages[idx].isUser) return;
 
-    _clearError();
-    _actionEpoch++;
-    _isSending = true;
-
-    final edited = target.copyWith(content: newContent);
-    _messages = [..._messages.sublist(0, idx), edited];
-    _notifySafely();
-
-    try {
-      final stream = _chatService.editMessage(
+    _beginLocalTurnMutation([
+      ..._messages.sublist(0, idx),
+      _messages[idx].copyWith(content: newContent),
+    ]);
+    _startTurnStream(
+      () => _chatService.editMessage(
         _currentConversation!.id,
         messageId,
         newContent,
-      );
-      _consumeAssistantStream(stream);
+      ),
+    );
+  }
+
+  void _beginLocalTurnMutation(List<ChatMessage> nextMessages) {
+    _clearError();
+    _actionEpoch++;
+    _isSending = true;
+    _messages = nextMessages;
+    _notifySafely();
+  }
+
+  void _startTurnStream(Stream<ChatResponseChunk> Function() openStream) {
+    try {
+      _consumeAssistantStream(openStream());
     } catch (e) {
       _setError(friendlyStreamError(e));
       _isSending = false;
@@ -736,184 +629,62 @@ class ChatProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> branchFromMessage(String messageId) async {
-    if (_currentConversation == null) return;
-
-    _clearError();
-    _notifySafely();
-
-    try {
-      final newConv = await _chatService.branchConversation(
-        _currentConversation!.id,
-        messageId,
-      );
-      conversationList.prepend(newConv);
-      await loadConversation(newConv.id);
-    } catch (e) {
-      _setError('Failed to branch conversation: $e');
-      _notifySafely();
-    }
+  Future<void> branchFromMessage(String messageId) {
+    final current = _currentConversation;
+    if (current == null) return Future.value();
+    return branchConversationFromMessage(
+      chatService: _chatService,
+      conversationList: conversationList,
+      conversationId: current.id,
+      messageId: messageId,
+      loadConversation: loadConversation,
+      clearError: _clearError,
+      setError: _setError,
+      notifySafely: _notifySafely,
+    );
   }
 
   void _consumeAssistantStream(
     Stream<ChatResponseChunk> stream, {
     bool fallbackToRecoveryOnError = false,
   }) {
-    final assistantMessageId = 'temp-${_uuid.v4()}';
-    final streamConversationId = _currentConversation?.id;
-    final streamActionEpoch = _actionEpoch;
-    bool ownsCurrentState() =>
-        streamActionEpoch == _actionEpoch &&
-        streamConversationId == _currentConversation?.id;
-    ErrorReporter.instance.setContext(
-      conversationId: streamConversationId,
-      context: {'surface': 'chat'},
-    );
-    var accumulatedContent = '';
-    var accumulatedThinking = '';
-
-    ChatMessage current([Map<String, dynamic>? doneMetadata]) =>
-        buildStreamingAssistantMessage(
-          assistantMessageId,
-          accumulatedContent,
-          accumulatedThinking,
-          doneMetadata,
-        );
-
-    _upsertIntoList(current());
-    _stream.push(current(), force: true);
-    _notifySafely();
-
-    _stream.listen(
-      stream,
-      messageId: assistantMessageId,
-      onChunk: (chunk) {
-        if (chunk.isClientToolRequest) {
-          final request = chunk.clientToolRequest;
-          if (!_disposed && streamConversationId != null && request != null) {
-            unawaited(_folders.serveToolRequest(streamConversationId, request));
-          }
-          return;
-        }
-        if (!ownsCurrentState()) return;
-        if (chunk.type == 'topic_update') {
-          onTopicUpdate?.call(extractDynamicEventPayload(chunk));
-        } else if (chunk.type == 'context_preparing') {
-          onContextPreparing?.call(extractDynamicEventPayload(chunk));
-        } else if (chunk.type == 'context_update') {
-          onContextUpdate?.call({
-            ...extractDynamicEventPayload(chunk),
-            'conversation_id': streamConversationId,
-          });
-        } else if (chunk.type == 'topic_drift') {
-          onTopicDrift?.call(extractDynamicEventPayload(chunk));
-        } else if (chunk.isThinking && chunk.content != null) {
-          accumulatedThinking += chunk.content!;
-          _stream.push(current());
-        } else if (chunk.isChunk && chunk.content != null) {
-          accumulatedContent += chunk.content!;
-          _stream.push(current());
-        } else if (chunk.isToolCall) {
-          _syncStreamingIntoList();
-          _messages = insertMessagesBeforeAnchor(
-            _messages,
-            assistantMessageId,
-            buildTempToolCallMessages(chunk.toolCalls ?? const []),
-          );
-          _notifySafely();
-        } else if (chunk.isToolResult) {
-          _syncStreamingIntoList();
-          final tr = chunk.toolResult;
-          final isVisual = tr?.toolName == 'render_ui';
-          final resultMsg = buildTempToolResultMessage(
-            tr,
-            pendingThinking: isVisual ? accumulatedThinking : null,
-          );
-          if (isVisual) accumulatedThinking = '';
-          if (resultMsg != null) {
-            _messages = insertMessagesBeforeAnchor(
-              _messages,
-              assistantMessageId,
-              [resultMsg],
-            );
-          }
-          if (tr != null) {
-            panel.openFromToolResult(tr.toolName, tr.result);
-          }
-          _notifySafely();
-        } else if (chunk.isToolExecution) {
-          _applyToolExecution(chunk.toolExecution);
-        } else if (chunk.isHeartbeat) {
-          _liveness.applyHeartbeat(chunk.heartbeat);
-        } else if (chunk.isDone) {
-          // Emitted per LLM iteration (tool-call iteration + final answer).
-          // Commit iteration metadata without ending the SSE stream.
-          if (accumulatedContent.isNotEmpty || accumulatedThinking.isNotEmpty) {
-            final committed = current(chunk.metadata);
-            _upsertIntoList(committed);
-            _stream.push(committed, force: true);
-            _notifySafely();
-          }
-        } else if (chunk.isError) {
-          _syncStreamingIntoList();
-          _setError(chunk.error ?? 'An error occurred', meta: chunk.metadata);
-          _isSending = false;
-          _notifySafely();
-        }
-      },
-      onError: (e) {
-        if (!ownsCurrentState()) return;
-        _syncStreamingIntoList();
-        _isSending = false;
-        logDebug('Stream error: $e');
-        _stream.clear();
-        _liveness.reset();
-        final connErr = isStreamConnectionError(e);
-        if (connErr || fallbackToRecoveryOnError) {
-          if (accumulatedContent.isEmpty && accumulatedThinking.isEmpty) {
-            _messages = _messages
-                .where((m) => m.id != assistantMessageId)
-                .toList();
-          }
-          _clearError();
-          final id = _currentConversation?.id;
-          if (id != null) {
-            _recovery.begin(
-              conversationId: id,
-              currentMessages: _messages,
-              initialState: fallbackToRecoveryOnError && !connErr
-                  ? ChatResponseRecoveryState.syncing
-                  : ChatResponseRecoveryState.waitingForConnection,
-            );
-          }
-          _notifySafely();
-        } else {
-          _setError(friendlyStreamError(e));
-          _notifySafely();
-          _reloadCurrentConversation();
-        }
-      },
-      onDone: () {
-        if (!ownsCurrentState()) return;
-        _isSending = false;
-        _syncStreamingIntoList();
-        _stream.clear();
-        _liveness.reset();
-        if (accumulatedContent.isEmpty && accumulatedThinking.isEmpty) {
-          _messages = _messages
-              .where((m) => m.id != assistantMessageId)
-              .toList();
-        }
+    bindAssistantTurnStream(
+      stream: stream,
+      assistantMessageId: 'temp-${_uuid.v4()}',
+      streamConversationId: _currentConversation?.id,
+      streamActionEpoch: _actionEpoch,
+      fallbackToRecoveryOnError: fallbackToRecoveryOnError,
+      currentActionEpoch: () => _actionEpoch,
+      currentConversation: () => _currentConversation,
+      isDisposed: () => _disposed,
+      getMessages: () => _messages,
+      setMessages: (next) => _messages = next,
+      setIsSending: (sending) => _isSending = sending,
+      streamController: _stream,
+      livenessController: _liveness,
+      folderController: _folders,
+      recoveryController: _recovery,
+      panelController: panel,
+      syncStreamingIntoList: _syncStreamingIntoList,
+      upsertIntoList: _upsertIntoList,
+      applyToolExecution: _applyToolExecution,
+      setError: _setError,
+      clearError: _clearError,
+      notifySafely: _notifySafely,
+      updateConversationMessageCount: () {
         if (_currentConversation != null) {
           _currentConversation = _currentConversation!.copyWith(
             messageCount: _messages.length,
           );
           _updateConversationInList();
         }
-        _notifySafely();
-        _reloadCurrentConversation();
-        _scheduleTitleRefresh();
       },
+      reloadCurrentConversation: _reloadCurrentConversation,
+      scheduleTitleRefresh: _scheduleTitleRefresh,
+      onTopicUpdate: onTopicUpdate,
+      onContextPreparing: onContextPreparing,
+      onContextUpdate: onContextUpdate,
+      onTopicDrift: onTopicDrift,
     );
   }
 
@@ -934,28 +705,18 @@ class ChatProvider extends ChangeNotifier {
     return Future.value();
   }
 
-  Future<void> stopStreaming() async {
-    if (_isOpeningConversation) return;
-    unawaited(_stream.cancel());
-    _isSending = false;
-    _recovery.cancel();
-    _actionEpoch++;
-    final pending = streamingMessage.value;
-    if (pending != null && pending.id == streamingMessageId) {
-      _upsertIntoList(
-        pending.copyWith(metadata: {...?pending.metadata, 'stopped': true}),
-      );
-    }
-    _stream.clear();
-    _notifySafely();
-
-    if (_currentConversation != null) {
-      try {
-        await _chatService.stopStreaming(_currentConversation!.id);
-      } catch (e) {
-        logDebug('Failed to stop streaming on backend: $e');
-      }
-    }
+  Future<void> stopStreaming() {
+    if (_isOpeningConversation) return Future.value();
+    return stopConversationStream(
+      chatService: _chatService,
+      streamController: _stream,
+      recoveryController: _recovery,
+      conversationId: _currentConversation?.id,
+      setIsSending: (sending) => _isSending = sending,
+      bumpActionEpoch: () => _actionEpoch++,
+      upsertIntoList: _upsertIntoList,
+      notifySafely: _notifySafely,
+    );
   }
 
   void _upsertIntoList(ChatMessage message) {
@@ -976,57 +737,37 @@ class ChatProvider extends ChangeNotifier {
   Future<bool> reloadCurrentConversationForTest() =>
       _reloadCurrentConversation();
 
-  Future<bool> _reloadCurrentConversation() async {
+  Future<bool> _reloadCurrentConversation() {
     final id = _currentConversation?.id;
-    if (id == null) return false;
-    if (_stars.hasPendingFor(id)) return false;
-    final epoch = _actionEpoch;
-    final starEpoch = _stars.epoch;
-    try {
-      final needed = _messages.length < _messageWindow
-          ? _messageWindow
-          : _messages.length;
-      final conversation = await _chatService.getConversation(
-        id,
-        messageLimit: needed > _maxMessageLimit ? null : needed,
-        silent: true,
-      );
-      if (epoch != _actionEpoch ||
-          starEpoch != _stars.epoch ||
-          _currentConversation?.id != id) {
-        return false;
-      }
-      _currentConversation = conversation;
-      _messages = hydrateMessageAttachments(conversation.messages ?? []);
-      _recovery.completeIfArrived(_messages);
+    if (id == null) return Future.value(false);
+    return reloadConversationWindow(
+      chatService: _chatService,
+      starController: _stars,
+      recoveryController: _recovery,
+      conversationId: id,
+      epoch: _actionEpoch,
+      currentActionEpoch: () => _actionEpoch,
+      currentConversationId: () => _currentConversation?.id,
+      currentMessageCount: _messages.length,
+      messageWindow: _messageWindow,
+      maxMessageLimit: _maxMessageLimit,
+      onReloaded: (conversation, hydrated) {
+        _currentConversation = conversation;
+        _messages = hydrated;
+      },
+      notifySafely: _notifySafely,
+    );
+  }
+
+  void _scheduleTitleRefresh() => _titleRefresh.schedule(
+    shouldSkip: () => _disposed || _isSending,
+    conversationList: conversationList,
+    currentConversation: () => _currentConversation,
+    onTitleChanged: (updated) {
+      _currentConversation = updated;
       _notifySafely();
-      return true;
-    } catch (e) {
-      logDebug('Failed to reload conversation: $e');
-      return false;
-    }
-  }
-
-  Timer? _titleRefreshTimer;
-
-  void _scheduleTitleRefresh() {
-    _titleRefreshTimer?.cancel();
-    _titleRefreshTimer = Timer(const Duration(seconds: 4), () async {
-      if (_disposed || _isSending) return;
-      await conversationList.load();
-      if (_disposed) return;
-      final id = _currentConversation?.id;
-      if (id == null) return;
-      final list = conversationList.conversations;
-      final idx = list.indexWhere((c) => c.id == id);
-      if (idx >= 0 && list[idx].title != _currentConversation!.title) {
-        _currentConversation = _currentConversation!.copyWith(
-          title: list[idx].title,
-        );
-        _notifySafely();
-      }
-    });
-  }
+    },
+  );
 
   void clearError() {
     _clearError();
@@ -1042,7 +783,7 @@ class ChatProvider extends ChangeNotifier {
     _stream.dispose();
     _recovery.dispose();
     _liveness.dispose();
-    _titleRefreshTimer?.cancel();
+    _titleRefresh.dispose();
     panel.dispose();
     conversationList.dispose();
     super.dispose();

@@ -9,17 +9,19 @@ Scoped guide for `lib/features/rooms/`. Read alongside `lib/AGENTS.md`.
    content pane to `RoomChatView` (`widgets/room_chat_view.dart`). While
    `roomId != null`, `ChatPage` suspends conversation→URL auto-sync so background
    chat updates never yank the route away from `/rooms/:roomId`.
-2. **WebSocket + Per-Agent Stream Coalescing (`RoomProvider`):**
+2. **WebSocket + Coalesced Stream Channel (`RoomProvider`):**
    - `RoomProvider` (`providers/room_provider.dart`) connects via
-     `RoomSocketService` (`services/room_socket_service.dart`) and mixes in
-     `GuardedStateMixin` for REST room/member/agent CRUD (`RoomService`).
-   - Multiple agents can stream concurrently in a room. Each active agent turn
-     allocates its own `ThrottledMessageNotifier<RoomMessage>` in
-     `_streamingNotifiers[messageId]` (80ms coalescing window) exposed via
-     `streamingNotifierFor(messageId)` so token chunks repaint only that agent's
-     bubble (`RoomMessageBubble`), not the room transcript.
-   - Always call `_disposeStreamingNotifiers()` when switching rooms, leaving a
-     room, or disposing `RoomProvider`.
+     `RoomSocketService` (`services/room_socket_service.dart`), translates REST
+     failures through `describeFailure`, and guards post-`await` notifications
+     with `_disposed`.
+   - Active agent streaming uses `_streamChannel`
+     (`ThrottledMessageNotifier<RoomMessage>`, 80ms coalescing window) exposed
+     as `streamingMessage` / `streamingMessageId` and subscribed by
+     `RoomChatView._buildMessageList` so token chunks repaint only the active
+     agent bubble rather than the full transcript; secondary concurrent agent
+     turns fall back to `_upsertMessage` + `notifyListeners()`.
+   - Always reset `_streamChannel` when switching rooms, leaving a room, or
+     disposing `RoomProvider`.
 3. **Shared Chat Primitives:** `RoomChatView` and `RoomMessageBubble` intentionally
    reuse composer and message building blocks from `features/chat/widgets/input/`
    and `features/chat/widgets/message/` (explicitly allowlisted in

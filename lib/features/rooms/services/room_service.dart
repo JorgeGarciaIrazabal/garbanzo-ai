@@ -53,27 +53,6 @@ class RoomService {
     return Room.fromJson(resp.data as Map<String, dynamic>);
   }
 
-  Future<Room> updateRoom(
-    String roomId, {
-    String? name,
-    String? description,
-    bool? isPublic,
-    int? maxAgentTurnDepth,
-    String? ownerId,
-  }) async {
-    final payload = <String, dynamic>{};
-    if (name != null) payload['name'] = name;
-    if (description != null) payload['description'] = description;
-    if (isPublic != null) payload['is_public'] = isPublic;
-    if (maxAgentTurnDepth != null) {
-      payload['max_agent_turn_depth'] = maxAgentTurnDepth;
-    }
-    if (ownerId != null) payload['owner_id'] = ownerId;
-    final resp = await _api.patch('/api/v1/rooms/$roomId', data: payload);
-    expectStatus(resp, const {200}, operation: 'Failed to update room');
-    return Room.fromJson(resp.data as Map<String, dynamic>);
-  }
-
   Future<void> deleteRoom(String roomId) async {
     final resp = await _api.delete('/api/v1/rooms/$roomId');
     expectStatus(resp, const {204}, operation: 'Failed to delete room');
@@ -200,15 +179,6 @@ class RoomService {
       throw apiResponseError(response, operation: 'Failed to load audio note');
     }
     return Uint8List.fromList(response.data!);
-  }
-
-  Future<String> exportMarkdown(String roomId) async {
-    final resp = await _api.get(
-      '/api/v1/rooms/$roomId/export',
-      queryParameters: {'format': 'markdown'},
-    );
-    expectStatus(resp, const {200}, operation: 'Failed to export');
-    return resp.data.toString();
   }
 
   Future<List<Room>> search(

@@ -26,10 +26,12 @@ args = ["mcp-server"]
 [mcp_servers.chrome-devtools]
 command = "npx"
 args = ["-y", "chrome-devtools-mcp@latest"]
+enabled = false
 
 [mcp_servers.marionette]
 command = "bash"
 args = ["scripts/marionette_mcp.sh"]
+enabled = false
 
 [mcp_servers.websearch]
 command = "uv"

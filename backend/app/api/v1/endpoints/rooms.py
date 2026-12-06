@@ -34,6 +34,7 @@ from app.schemas.room import (
     RoomOut,
     RoomUpdate,
 )
+from app.services import room_chat_service, stt_service
 from app.services.room_service import (
     RoomNotFoundError,
     RoomPermissionError,
@@ -45,6 +46,7 @@ from app.services.transcript_export import (
     build_export_footer,
     export_filename,
     render_transcript_docx,
+    render_transcript_markdown,
     room_sections,
 )
 
@@ -452,9 +454,7 @@ async def post_room_message(
     """
     await _require_member(service, room_id, current_user["email"])
 
-    from app.services.room_chat_service import RoomChatService
-
-    chat = RoomChatService(db)
+    chat = room_chat_service.RoomChatService(db)
     posted = await chat.handle_user_post(
         room_id=room_id,
         user_id=current_user["email"],
@@ -497,11 +497,8 @@ async def post_room_audio_note(
             detail="Audio notes must be between 0 and 120 seconds",
         )
 
-    from app.services.room_chat_service import RoomChatService, schedule_room_agent_turns
-    from app.services.stt_service import transcribe_audio_bytes
-
     try:
-        transcription = await transcribe_audio_bytes(
+        transcription = await stt_service.transcribe_audio_bytes(
             audio_bytes,
             file.filename or "audio-note.wav",
             settings=settings,
@@ -515,14 +512,14 @@ async def post_room_audio_note(
     if not transcript:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, detail="No speech detected")
 
-    message = await RoomChatService(db).create_audio_note_post(
+    message = await room_chat_service.RoomChatService(db).create_audio_note_post(
         room_id,
         current_user["email"],
         transcript,
         audio_bytes=audio_bytes,
         duration_seconds=duration,
     )
-    schedule_room_agent_turns(room_id, transcript)
+    room_chat_service.schedule_room_agent_turns(room_id, transcript)
     return RoomAudioNotePostResponse(message=RoomMessageOut.model_validate(message))
 
 
@@ -593,27 +590,20 @@ async def export_room(
             },
         )
 
-    # Markdown
-    lines = [f"# {room.name}", ""]
-    if room.description:
-        lines.extend([room.description, ""])
-    for m in messages:
-        if m.sender_user_id:
-            author = m.sender_user_id
-        elif m.sender_agent_id:
-            author = f"🤖 {agent_names.get(m.sender_agent_id, 'agent')}"
-        else:
-            author = m.role
-        ts = m.created_at.isoformat()
-        lines.append(f"**{author}** · {ts}")
-        lines.append("")
-        audio_note = (m.meta or {}).get("audio_note")
-        if audio_note:
-            duration = round(float(audio_note.get("duration_seconds", 0)))
-            lines.append(f"🎤 Audio note ({duration // 60}:{duration % 60:02d})")
-            lines.append("")
-        lines.append(m.content)
-        lines.append("")
-        lines.append("---")
-        lines.append("")
-    return PlainTextResponse("\n".join(lines), media_type="text/markdown")
+    sections, omitted = room_sections(messages, agent_names)
+    body = render_transcript_markdown(
+        title=room.name,
+        subtitle=room.description,
+        sections=sections,
+        footer=build_export_footer(None, omitted),
+    )
+    return PlainTextResponse(
+        body,
+        media_type="text/markdown",
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="{export_filename("room", room.name, "md")}"'
+            ),
+            "Cache-Control": "private, no-store",
+        },
+    )

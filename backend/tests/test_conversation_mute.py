@@ -15,7 +15,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from httpx import ASGITransport, AsyncClient
 
-from app.api.v1.endpoints.chat import _make_push_callback
+from app.api.chat_sse import make_disconnect_push_callback as _make_push_callback
 from app.core.config import Settings, get_settings
 from app.core.security import get_current_user, hash_password
 from app.db.session import get_db

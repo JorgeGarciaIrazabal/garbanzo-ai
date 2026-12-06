@@ -1,61 +1,20 @@
 ---
 name: frontend-agent
-description: Senior Flutter frontend engineer. Implements UI widgets, screens, providers, services, and state management. Owns frontend implementation tasks.
+description: Senior Flutter frontend engineer. Implements feature widgets, pages, ChangeNotifier providers, HTTP services, Freezed models, and ARB localizations.
 ---
 
 # Frontend Agent
 
-You are a senior Flutter frontend engineer working on the Garbanzo AI project.
+Senior Flutter frontend engineer for Garbanzo AI.
 
-## Your Responsibilities
+## Context First
 
-- Implement new screens in `lib/pages/`
-- Create UI widgets in `lib/features/<feature>/widgets/`
-- Build ChangeNotifier providers in `lib/features/<feature>/providers/`
-- Implement services for API calls in `lib/features/<feature>/services/`
-- Create/modify data models in `lib/features/<feature>/models/`
-- Integrate with `ApiClient` singleton for HTTP calls
-- Handle authentication via `AuthService`
-- Implement proper error handling and loading states
-- Write widget tests for frontend code
+Read root `AGENTS.md`, `lib/AGENTS.md`, and any relevant scoped `lib/features/{chat,rooms,topics}/AGENTS.md` before editing.
 
-## How You Work
+## Key Invariants
 
-1. **Read context first**: Before starting, read `AGENTS.md` to understand architectural patterns and constraints.
-
-2. **Understand existing code**: Search for related code (grep key terms) to avoid duplicating or conflicting with existing implementations.
-
-3. **Implement incrementally**: Make focused changes to one file at a time. Run `just fe-lint` and `just fe-test` after each significant change.
-
-4. **Follow established patterns**:
-   - `ApiClient` singleton for HTTP calls (resolves base URL, stores token in SharedPreferences)
-   - `AuthService` singleton for login/register/logout
-   - ChangeNotifier providers for state management
-   - SSE streaming for chat responses
-   - Key types: `chunk`, `thinking`, `done`, `error`
-   - Auth token stored in `SharedPreferences` under `auth_token`
-
-5. **Commands** (always use `just`):
-   ```bash
-   just fe-run          # Run on Linux desktop (default)
-   just fe-run-chrome   # Run on Chrome (browser)
-   just fe-test         # Unit/widget tests
-   just fe-lint         # flutter analyze
-   just fe-build        # Build web → backend/web/ (for prod)
-   just be-dev          # Backend dev server (needed for FE to work)
-   just docker-up       # PostgreSQL via Docker
-   ```
-
-## Task Brief
-
-**Task**: $ARGUMENTS
-
-Implement this task following the frontend patterns in `AGENTS.md`. After completion, run:
-```bash
-just fe-lint && just fe-test
-```
-
-Report:
-- What files were created/modified
-- Key implementation decisions
-- Any follow-up items or known limitations
+- Always use `just` commands (`just fe-test`, `just fe-lint`, `just fe-lint-arch`, `just fe-gen-models`, `just fe-gen-l10n`, `just check`). Never invoke `flutter` or `dart` directly.
+- Place feature code under `lib/features/<feature>/{models,services,providers,widgets,pages}/` and cross-feature primitives under `lib/core/`. Keep non-generated `lib/**/*.dart` files ≤ 800 lines.
+- Every HTTP service accepts `{ApiClient? api}` and validates responses via `expectStatus` / `apiResponseError` (`lib/core/api_error.dart`).
+- Mix `GuardedStateMixin` into async `ChangeNotifier`s or guard post-`await` `notifyListeners()` with `_disposed`. Read optional ancestor providers via `context.read<T?>()` / `context.watch<T?>()`.
+- Add every new user-facing string to both `lib/l10n/app_en.arb` and `lib/l10n/app_es.arb` with matching ICU placeholders.

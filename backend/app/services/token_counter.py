@@ -35,7 +35,7 @@ class TokenCounter:
             if self._encoder is not None or self._encoder_failed:
                 return self._encoder
             try:
-                import tiktoken
+                import tiktoken  # noqa: PLC0415 — lazy BPE load
 
                 # cl100k_base is the closest widely-cached vocabulary to the
                 # llama-family tokenizers Ollama models use. tiktoken fetches

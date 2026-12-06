@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:garbanzo_ai/core/l10n_extension.dart';
 import 'package:garbanzo_ai/features/topics/models/topic_node.dart';
-import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
 
 class TopicBreadcrumbs extends StatelessWidget {
   const TopicBreadcrumbs({
@@ -16,9 +16,7 @@ class TopicBreadcrumbs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (path.isEmpty) return const SizedBox.shrink();
-    final l10n =
-        AppLocalizations.of(context) ??
-        lookupAppLocalizations(const Locale('en'));
+    final l10n = context.l10n;
     return Center(
       child: Wrap(
         key: const ValueKey('topic_breadcrumbs'),

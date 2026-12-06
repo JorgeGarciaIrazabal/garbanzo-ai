@@ -294,9 +294,9 @@ class MCPService:
     @contextlib.asynccontextmanager
     async def _open_session(self, server: MCPServer):
         """Open a short-lived ``ClientSession`` over the right transport."""
-        from mcp import ClientSession, StdioServerParameters
-        from mcp.client.sse import sse_client
-        from mcp.client.stdio import get_default_environment, stdio_client
+        from mcp import ClientSession, StdioServerParameters  # noqa: PLC0415
+        from mcp.client.sse import sse_client  # noqa: PLC0415
+        from mcp.client.stdio import get_default_environment, stdio_client  # noqa: PLC0415
 
         if server.transport in ("http", "sse"):
             if not server.url:

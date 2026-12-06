@@ -1,12 +1,14 @@
 import 'package:flutter/foundation.dart';
 
+import 'package:garbanzo_ai/core/guarded_state.dart';
 import 'package:garbanzo_ai/core/log.dart';
 import 'package:garbanzo_ai/features/topics/models/active_context.dart';
 import 'package:garbanzo_ai/features/topics/models/topic_node.dart';
 import 'package:garbanzo_ai/features/topics/services/active_context_service.dart';
 import 'package:garbanzo_ai/features/topics/services/topic_service.dart';
 
-class ActiveContextProvider extends ChangeNotifier {
+class ActiveContextProvider extends ChangeNotifier
+    with DisposableNotifierMixin {
   ActiveContextProvider({
     ActiveContextService? service,
     TopicService? topicService,
@@ -98,16 +100,6 @@ class ActiveContextProvider extends ChangeNotifier {
       _context = incoming;
       notifyListeners();
     }
-  }
-
-  /// Resets the context to a fresh state after a topic switch.
-  /// Replace local state with the server's authoritative context snapshot.
-  void resetFromServer(ActiveContext newContext) {
-    _conversationId = newContext.conversationId;
-    _requestEpoch++;
-    _context = newContext;
-    _error = null;
-    notifyListeners();
   }
 
   Future<void> setItemState(String itemId, ActiveContextItemState state) async {

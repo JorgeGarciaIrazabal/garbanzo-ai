@@ -149,6 +149,8 @@ def summarize(
     candidates = []
     for row in open_rows:
         group = task_group(row)
+        if group == "in_progress":
+            continue
         if group == "production_report" and not include_reports:
             continue
         if group == "dependency_finding" and not include_findings:
@@ -241,32 +243,46 @@ def handle(args):
     if args.action == "show":
         return call(args.root, "show", args.id)
     if args.action == "create":
-        return call(
-            args.root,
-            "create",
-            "--title",
-            args.title,
-            "--description",
-            args.description,
-            "--acceptance",
-            args.acceptance,
-            "--priority",
-            str(args.priority),
-        )
+        with lock(args.root):
+            created = call(
+                args.root,
+                "create",
+                "--title",
+                args.title,
+                "--description",
+                args.description,
+                "--acceptance",
+                args.acceptance,
+                "--priority",
+                str(args.priority),
+            )
+            export(args.root)
+            return created
     if args.action == "update":
-        return call(
-            args.root,
+        update_args = [
             "update",
             args.id,
             "--description",
             args.description,
             "--acceptance",
             args.acceptance,
-        )
+        ]
+        if getattr(args, "priority", None) is not None:
+            update_args.extend(["--priority", str(args.priority)])
+        with lock(args.root):
+            updated = call(args.root, *update_args)
+            export(args.root)
+            return updated
     if args.action in {"close", "reopen"}:
-        return call(args.root, args.action, args.id, "--reason", args.reason)
+        with lock(args.root):
+            changed = call(args.root, args.action, args.id, "--reason", args.reason)
+            export(args.root)
+            return changed
     if args.action == "depend":
-        return call(args.root, "dep", "add", args.id, args.depends_on)
+        with lock(args.root):
+            dep_result = call(args.root, "dep", "add", args.id, args.depends_on)
+            export(args.root)
+            return dep_result
     return issues(args.root)
 
 
@@ -287,7 +303,12 @@ def register(subparsers):
         edit.add_argument("title" if name == "create" else "id")
         edit.add_argument("--description", required=True)
         edit.add_argument("--acceptance", required=True)
-        edit.add_argument("--priority", type=int, choices=range(5), default=2)
+        edit.add_argument(
+            "--priority",
+            type=int,
+            choices=range(5),
+            default=2 if name == "create" else None,
+        )
     for name in ("close", "reopen"):
         lifecycle = actions.add_parser(name)
         lifecycle.add_argument("id")

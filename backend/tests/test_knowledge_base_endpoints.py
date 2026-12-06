@@ -123,7 +123,9 @@ async def test_upload_rejects_unextractable_file(db_session):
 
 
 async def test_list_documents(db_session):
-    service = KnowledgeBaseService(db_session, embedding_provider=_FakeEmbeddingProvider())
+    service = KnowledgeBaseService(
+        db_session, embedding_provider=_FakeEmbeddingProvider(), settings=_TEST_SETTINGS
+    )
     await service.create_document(
         user_id="test@example.com",
         filename="a.txt",
@@ -154,7 +156,9 @@ async def test_get_document_404_for_other_user(db_session):
     # Seed a second user with one doc.
     db_session.add(User(email="other@example.com", hashed_password=hash_password("x")))
     await db_session.commit()
-    service = KnowledgeBaseService(db_session, embedding_provider=_FakeEmbeddingProvider())
+    service = KnowledgeBaseService(
+        db_session, embedding_provider=_FakeEmbeddingProvider(), settings=_TEST_SETTINGS
+    )
     other_doc = await service.create_document(
         user_id="other@example.com",
         filename="secret.txt",
@@ -173,7 +177,9 @@ async def test_get_document_404_for_other_user(db_session):
 
 
 async def test_delete_document(db_session):
-    service = KnowledgeBaseService(db_session, embedding_provider=_FakeEmbeddingProvider())
+    service = KnowledgeBaseService(
+        db_session, embedding_provider=_FakeEmbeddingProvider(), settings=_TEST_SETTINGS
+    )
     doc = await service.create_document(
         user_id="test@example.com",
         filename="tmp.txt",
@@ -196,7 +202,9 @@ async def test_delete_document(db_session):
 async def test_delete_refuses_other_users_document(db_session):
     db_session.add(User(email="other@example.com", hashed_password=hash_password("x")))
     await db_session.commit()
-    service = KnowledgeBaseService(db_session, embedding_provider=_FakeEmbeddingProvider())
+    service = KnowledgeBaseService(
+        db_session, embedding_provider=_FakeEmbeddingProvider(), settings=_TEST_SETTINGS
+    )
     other_doc = await service.create_document(
         user_id="other@example.com",
         filename="secret.txt",

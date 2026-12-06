@@ -23,8 +23,9 @@ class ReleaseTests(unittest.TestCase):
             output.write_text("- Luna-authored release note")
             return subprocess.CompletedProcess(argv, 0, "", "")
 
-        with patch.dict(os.environ, {"CHANGELOG_CODEX_MODEL": "gpt-6-luna"}), patch.object(
-            releases.subprocess, "run", side_effect=codex
+        with (
+            patch.dict(os.environ, {"CHANGELOG_CODEX_MODEL": "gpt-6-luna"}),
+            patch.object(releases.subprocess, "run", side_effect=codex),
         ):
             result = releases.changelog(self.root, "1.2.3", self.source)
 
@@ -34,9 +35,11 @@ class ReleaseTests(unittest.TestCase):
     def test_changelog_rejects_conflicting_model_override(self):
         path = self.root / "CHANGELOG.md"
         path.write_text("# Changelog\n")
-        with patch.dict(os.environ, {"CHANGELOG_CODEX_MODEL": "gpt-6.1-sol"}):
-            with self.assertRaisesRegex(ValueError, "pinned to gpt-6-luna"):
-                releases.changelog(self.root, "1.2.3", self.source)
+        with (
+            patch.dict(os.environ, {"CHANGELOG_CODEX_MODEL": "gpt-6.1-sol"}),
+            self.assertRaisesRegex(ValueError, "pinned to gpt-6-luna"),
+        ):
+            releases.changelog(self.root, "1.2.3", self.source)
         self.assertEqual(path.read_text(), "# Changelog\n")
 
     def test_deploy_builds_android_before_replacing_production(self):

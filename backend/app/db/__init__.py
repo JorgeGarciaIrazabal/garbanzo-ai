@@ -1,5 +1,6 @@
-from app.db.base import Base
-from app.db.session import get_db, init_db
-from app.models.user import User
+"""Database base metadata and async session package.
 
-__all__ = ["Base", "get_db", "init_db", "User"]
+Import symbols from their owning modules (``app.db.base``, ``app.db.session``,
+``app.db.migrations``) rather than re-exporting them here so importing a model
+never triggers a package-init cycle.
+"""

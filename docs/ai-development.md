@@ -104,6 +104,8 @@ just ai-run integrate <task-id>
 just ai-run direct <task-id> --owned scripts/ai_dev/example.py --command 'just ai-test' --command 'just ai-lint' --command 'just check'
 just ai-batch <task-one> <task-two>
 just ai-status
+just ai-gc --dry-run
+just ai-impact
 just ai-stop <task-id>
 just ai-resume <task-id>
 just ai-preview <name> --revision <commit>

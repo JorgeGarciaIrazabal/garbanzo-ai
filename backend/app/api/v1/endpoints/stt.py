@@ -8,7 +8,7 @@ from app.core.config import Settings, get_settings
 from app.core.rate_limit import rate_limit
 from app.core.security import get_current_user
 from app.schemas.audio import TranscriptionResponse
-from app.services.stt_service import transcribe_audio_bytes
+from app.services import stt_service
 
 router = APIRouter()
 
@@ -37,7 +37,7 @@ async def transcribe_audio(
     if not audio_bytes:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Empty audio file")
     try:
-        return await transcribe_audio_bytes(
+        return await stt_service.transcribe_audio_bytes(
             audio_bytes,
             file.filename or "audio.wav",
             language=language or settings.stt_language,
@@ -59,14 +59,10 @@ async def health_check(
 ) -> dict[str, str]:
     try:
         if settings.stt_mode == "remote":
-            from app.services.stt_service import RemoteSTTService
-
-            service = RemoteSTTService(base_url=settings.faster_whisper_url)
+            service = stt_service.RemoteSTTService(base_url=settings.faster_whisper_url)
             healthy = await service.health_check()
         else:
-            from app.services.stt_service import STTService
-
-            await STTService.get_instance()
+            await stt_service.STTService.get_instance()
             healthy = True
     except Exception:
         healthy = False

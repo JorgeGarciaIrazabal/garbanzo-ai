@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 
 from app.core.config import get_settings
-from app.db.session import async_session_maker
+from app.db import session as db_session
 from app.schemas.visual_ui import visual_answer_summary
 from app.services.chat_service import ChatService
 from app.services.conversation_service import ConversationService
@@ -26,7 +26,7 @@ async def run_scheduled_action(action_id: str) -> None:
     the assistant reply, notifies the user, and records the run result.
     """
     logger.info("Running scheduled action %s", action_id)
-    async with async_session_maker() as db:
+    async with db_session.async_session_maker() as db:
         actions_svc = ScheduledActionService(db)
         action = await actions_svc.get_any(action_id)
         if action is None:

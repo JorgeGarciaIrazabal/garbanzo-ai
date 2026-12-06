@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'package:garbanzo_ai/core/l10n_extension.dart';
 import 'package:garbanzo_ai/features/topics/models/topic_switch.dart';
 import 'package:garbanzo_ai/features/topics/providers/topic_discovery_provider.dart';
-import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
-
-AppLocalizations _l10n(BuildContext c) =>
-    AppLocalizations.of(c) ?? lookupAppLocalizations(const Locale('en'));
 
 class TopicArchivesDialog extends StatelessWidget {
   const TopicArchivesDialog({super.key, required this.topicId});
@@ -15,7 +12,7 @@ class TopicArchivesDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
     final provider = context.watch<TopicDiscoveryProvider>();
     final archives = provider.topicArchives[topicId] ?? const <TopicArchive>[];
     final conversations = provider.topicConversations(topicId);
@@ -172,7 +169,7 @@ class _TopicArchiveMessagesDialogState
 
   @override
   Widget build(BuildContext context) {
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
     final provider = context.watch<TopicDiscoveryProvider>();
     final archive = widget.archive;
     final topicId = widget.topicId;

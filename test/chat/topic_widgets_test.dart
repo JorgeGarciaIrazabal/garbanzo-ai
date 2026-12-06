@@ -40,7 +40,6 @@ import 'package:garbanzo_ai/features/topics/widgets/topic_field.dart';
 import 'package:garbanzo_ai/features/topics/widgets/topic_greeting_card.dart';
 import 'package:garbanzo_ai/features/topics/widgets/topic_landing.dart';
 import 'package:garbanzo_ai/features/topics/widgets/topic_starter_card.dart';
-import 'package:garbanzo_ai/features/topics/widgets/topic_switch_dialog.dart';
 import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -773,79 +772,6 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(service.addedSourceId, 'message-to-pin');
-    },
-  );
-
-  testWidgets(
-    'TopicSwitchConfirmationDialog renders pinned-source retention option and confirm button',
-    (tester) async {
-      final targetTopic = TopicNode(
-        id: 'target-topic',
-        label: 'Target Project',
-        origin: TopicOrigin.personal,
-      );
-
-      await tester.pumpWidget(
-        _wrapWithApp(
-          TopicSwitchConfirmationDialog(
-            conversationId: 'c1',
-            targetTopic: targetTopic,
-          ),
-          topicProvider: TopicDiscoveryProvider(service: _FakeTopicService([])),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const ValueKey('topic_switch_dialog')), findsOneWidget);
-      expect(find.text('Target Project'), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('topic_switch_retain_pinned_checkbox')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey('topic_switch_confirm_button')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey('topic_switch_combine_button')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey('topic_switch_cancel_button')),
-        findsOneWidget,
-      );
-    },
-  );
-
-  testWidgets(
-    'TopicSwitchConfirmationDialog combine button triggers combine action',
-    (tester) async {
-      const targetTopic = TopicNode(
-        id: 'target-topic',
-        label: 'Target Project',
-        origin: TopicOrigin.personal,
-      );
-
-      final fakeService = _FakeTopicService([]);
-      final topicProvider = TopicDiscoveryProvider(service: fakeService);
-
-      await tester.pumpWidget(
-        _wrapWithApp(
-          TopicSwitchConfirmationDialog(
-            conversationId: 'c1',
-            targetTopic: targetTopic,
-          ),
-          topicProvider: topicProvider,
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      await tester.tap(
-        find.byKey(const ValueKey('topic_switch_combine_button')),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const ValueKey('topic_switch_dialog')), findsNothing);
     },
   );
 

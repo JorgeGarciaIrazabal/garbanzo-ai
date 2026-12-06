@@ -18,6 +18,7 @@ disposed at teardown.
 """
 
 import socket
+import uuid
 from collections.abc import AsyncGenerator
 
 import pytest
@@ -28,37 +29,14 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import StaticPool
 
+import app.models  # noqa: F401 — register all ORM models on Base.metadata
+import app.topics.models  # noqa: F401 — register topic ORM models on Base.metadata
 from app.core.config import Settings
+from app.core.security import hash_password
 from app.db import session as db_session_module
 from app.db.base import Base
-from app.models.available_model import AvailableModel  # noqa: F401 — register model
-from app.models.conversation import Conversation  # noqa: F401 — register model
-from app.models.device_token import DeviceToken  # noqa: F401 — register model
-from app.models.friendship import Friendship  # noqa: F401 — register model
-from app.models.knowledge_base import (  # noqa: F401 — register models
-    KnowledgeChunk,
-    KnowledgeDocument,
-)
-from app.models.mcp_server import MCPServer  # noqa: F401 — register model
-from app.models.memory import UserMemory  # noqa: F401 — register model
-from app.models.message import Message  # noqa: F401 — register model
-from app.models.notification import (  # noqa: F401 — register models
-    Notification,
-    NotificationPreferences,
-)
-from app.models.report import Report  # noqa: F401 — register model
-from app.models.room import (  # noqa: F401 — register models
-    Room,
-    RoomAgent,
-    RoomAudioNote,
-    RoomMember,
-    RoomMessage,
-)
-from app.models.scheduled_action import ScheduledAction  # noqa: F401 — register model
-from app.models.shared_item import SharedItem  # noqa: F401 — register model
-from app.models.style import Style  # noqa: F401 — register model
-from app.models.system_prompt import SystemPromptTemplate  # noqa: F401 — register model
-from app.models.user import User  # noqa: F401 — register model
+from app.models.conversation import Conversation
+from app.models.user import User
 
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 JSONB_TO_JSON = {JSONB: JSON}
@@ -186,8 +164,6 @@ async def db_session() -> AsyncGenerator[AsyncSession]:
     db_session_module.async_session_maker = session_maker
 
     async with session_maker() as session:
-        from app.core.security import hash_password
-
         user = User(
             email="test@example.com",
             hashed_password=hash_password("password123"),
@@ -212,8 +188,6 @@ async def test_user_email(db_session: AsyncSession) -> str:
 @pytest_asyncio.fixture()
 async def test_conversation(db_session: AsyncSession, test_user_email: str):
     """Create and return a test conversation."""
-    import uuid
-
     conv = Conversation(
         id=str(uuid.uuid4()),
         user_id=test_user_email,

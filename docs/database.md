@@ -68,7 +68,7 @@ half-migrated schema.
   component tree remains in `Message.meta.result.presentation`; no separate
   surface table or duplicated chat history exists.
 
-- `User` uses `email` as the primary key. Fields: `email`, `hashed_password`, `full_name`, `is_admin`, `is_disabled`, `default_system_prompt`, `default_model`, `profile_picture_b64`, `timezone`, `locale`, `created_at`.
+- `User` uses `email` as the primary key. Fields: `email`, `hashed_password`, `full_name`, `is_admin`, `is_disabled`, `default_system_prompt`, `default_model`, `default_style_id`, `profile_picture_b64`, `timezone`, `locale`, `location`, `created_at`.
 - `User.timezone` (nullable IANA zone name) / `User.locale` (nullable BCP 47
   tag) are reported by the client via `PATCH /auth/me` and feed the dynamic
   `<context>` block (`chat_context.build_dynamic_context_block`) injected
@@ -117,11 +117,11 @@ half-migrated schema.
 - `Conversation.is_primary`/`active_topic_id`/`topic_is_pinned`/`context_version`/`session_epoch` — single legacy primary per user (partial unique index); ordinary topic threads also carry a pinned topic and monotonic context version. `context_summary` is rolling summary to save window. `session_epoch` (migration 043) isolates active messages across topic switches without deleting historical rows.
 - `Conversation.enabled_tools` (JSONB): `null`=all, `[]`=none, `["srv:tool"]`=subset; garbo key `"__garbo__:<tool>"`.
 - `Message.meta` JSONB (tokens/timing/thinking), `role` in `user|assistant|system|tool_call|tool_result`, `seq` is `time.time_ns()` monotonic for pagination (`created_at` shares txn time, `seq DESC` with NOT NULL), `session_epoch` matches owning conversation epoch for primary isolation.
-- `Message.is_starred` (048) is an owner bookmark, default false. It persists independently of `meta`, memory, and Active Context pins. Only saved user/assistant messages in an owned, non-deleted conversation can be starred; setting the desired boolean is idempotent. A newly branched copy starts unstarred.
+- `Message.is_starred` (048) is an owner bookmark, default false. It persists independently of `meta`, memory, and Active Context pins. Only saved user/assistant messages and valid `render_ui` visual answers (`tool_result`) in an owned, non-deleted conversation can be starred; setting the desired boolean is idempotent. A newly branched copy starts unstarred.
 - `UserMemory`/`KnowledgeDocument`/`KnowledgeChunk` — memories + RAG docs/embeddings.
-- Topics: `Topic`/`TopicAlias` graph, `TopicRelation` (044) cross-topic graph edges (`id`,`user_id`,`source_topic_id`,`target_topic_id`,`relation_type`,`confidence`,`metadata`), `Topic.centroid_embedding` vector(768) (044) for semantic topic routing, `MessageTopic` membership, `TopicAssertion`+`Evidence` claims (with vector cosine index on assertions and centroids), `TopicExclusion` suppression, `TopicContextVersion` immutable pack. The curator uses one payload-bounded call per user, fairly allocates evidence across topics from a bounded candidate scan, canonicalizes labels, builds a 3-level hierarchy, merges duplicates, and synthesizes concise grounded assertions. It promotes the resulting packs atomically.
+- Topics: `Topic`/`TopicAlias` graph, `TopicRelation` (044) cross-topic graph edges (`id`,`user_id`,`source_topic_id`,`target_topic_id`,`relation_type`,`confidence`,`metadata`), `Topic.centroid_embedding` vector(768) (044) for semantic topic routing, `MessageTopic` membership, `TopicAssertion` + `TopicAssertionEvidence` claims (with vector cosine index on assertions and centroids), `TopicExclusion` suppression, `TopicContextVersion` immutable pack. The curator uses one payload-bounded call per user, fairly allocates evidence across topics from a bounded candidate scan, canonicalizes labels, builds a 3-level hierarchy, merges duplicates, and synthesizes concise grounded assertions. It promotes the resulting packs atomically.
 - Assertions `uncertain|active|rejected` with `valid_from`/`valid_until`; exclusions filter before ranking.
-- `TopicIngestionEvent`/`State` — idempotent queue + watermarks/lease; `ActiveContextItem` stores pinned and dynamic sources. Switching materializes the target topic's bounded baseline dynamic set inside the switch's existing context-version boundary; the first turn may rerank it.
+- `TopicIngestionEvent`/`TopicIngestionState` — idempotent queue + watermarks/lease; `ActiveContextItem` stores pinned and dynamic sources. Switching materializes the target topic's bounded baseline dynamic set inside the switch's existing context-version boundary; the first turn may rerank it.
 - `TopicArchive` (042) — small index of a preserved switch boundary (`id`,`user_id`,`topic_id`,`from_topic_id`,`conversation_id`,`message_count`,`payload{topic_label,conversation_title,session_epoch}`,`short_summary`,`created_at`). Original `Message` rows remain authoritative. An explicit resume moves a closed epoch into a non-primary conversation with the same epoch and message IDs; `payload.resumed_conversation_id` durably maps retries and old archive links to that thread. No bulk startup migration or transcript copies are used. Completed workflow and message-ingestion conversation references follow the moved rows.
 - `TopicSwitchOperation` (046) — committed idempotency result keyed by `(conversation_id,idempotency_key)`, with a request fingerprint and response JSON. The locked source conversation row serializes competing operations. For `mode:start`, the response JSON identifies the new topic thread while the record stays keyed to the source; fingerprints include operation mode and supplied setting overrides.
 - Migration 041 backfills non-deleted messages as `backfill` events; legacy titles provisional until curation.
@@ -138,7 +138,7 @@ half-migrated schema.
   always the blocker (only they see it in `GET /friends` `blocked` and only
   they can unblock — the blocked side never learns a block exists). Rooms
   respect blocks: a blocked pair can't be put in a room together by either
-  party (`RoomService._blocked_pair_exists`, generic 403). A unique index on
+  party (`FriendshipService.is_blocked`, generic 403). A unique index on
   the
   (requester, addressee) pair plus service-level reverse-direction handling
   (a request answering an existing reverse pending accepts it) keep at most

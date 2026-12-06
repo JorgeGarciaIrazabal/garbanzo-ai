@@ -13,6 +13,7 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [x] **garbanzo-07x** P2 [closed] **Hourly consolidation**
 - [x] **garbanzo-0cyj** P2 [closed] pip-audit finding 9764e0abc48194dbb0fe31c5
 - [x] **garbanzo-0fk3** P2 [closed] pip-audit finding 885e5b36b7a4c3161683ac19
+- [ ] **garbanzo-0g7f** P2 [open] Production report f3cac547-1866-471e-9baf-13b373fe3505
 - [x] **garbanzo-0h3l** P2 [closed] pip-audit finding 368735c48f7d880fb9196e0d
 - [x] **garbanzo-0lc** P2 [closed] **Drag-and-drop upload** — Drag files directly onto the chat window
 - [x] **garbanzo-0mq** P2 [closed] **Room agent slots** — `RoomAgent` table: room_id, agent_name, system_prompt, model, provider, turn_order, is_active
@@ -28,17 +29,20 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [x] **garbanzo-21eg** P2 [closed] pip-audit finding 877743bb4951de5b32dead50
 - [ ] **garbanzo-282n** P2 [open] Evaluate read-aloud replacement before Android rebuild
 - [x] **garbanzo-2gv1** P2 [closed] pip-audit finding deb849e3f36d27d75c0d71bc
+- [ ] **garbanzo-2q2d** P2 [open] Unify Flutter service HTTP error contract, ApiClient DI seams, GuardedStateMixin disposal, and hotspot splits
 - [ ] **garbanzo-2qj** P2 [open] Production report e59fe65f-d273-4e65-901d-4c60412a91ac
 - [x] **garbanzo-2xz** P2 [closed] **WebSocket support** — Replace or extend SSE with WebSocket connections so multiple users receive messages in real time
 - [x] **garbanzo-2ynp** P2 [closed] pip-audit finding 3edfcca21c72b74aa46c93de
 - [ ] **garbanzo-31c** P2 [open] Production report 6d187bfc-a545-44be-b509-3a7cc9aa25de
 - [x] **garbanzo-38n** P2 [closed] **Room DB model** — `Room` table: id, name, description, owner_id, created_at; `RoomMember` table: room_id, user_id, role (owner/member), joined_at
+- [ ] **garbanzo-39b0** P2 [open] Production report 8d8d7e90-0101-46db-bf0e-8896abe4e4f0
 - [x] **garbanzo-3a0** P2 [closed] **Room member management** — Add/remove members, assign roles, transfer ownership
 - [ ] **garbanzo-3dq** P2 [open] **Composer controls** (in progress)
 - [x] **garbanzo-3kfj** P2 [closed] pip-audit finding 3237b8acd9904a4460d491f0
 - [ ] **garbanzo-3lgc** P2 [open] Default new-topic composer style and medium thinking
 - [ ] **garbanzo-3nu** P2 [open] Production report d61e1b18-6087-413b-95c4-c732f8415017
 - [x] **garbanzo-3ox2** P2 [closed] pip-audit finding dff69e12deb5ac72a98bbbdc
+- [ ] **garbanzo-3rde** P2 [open] Honor preset thinking on topic changes
 - [x] **garbanzo-3ro** P2 [closed] **STT: faster-whisper service** — Dockerized `faster-whisper-server` (MIT) exposing `POST /v1/audio/transcriptions`; defaults to `large-v3`; swap for Parakeet TDT 0.6B v3 if an NVIDIA GPU is present
 - [x] **garbanzo-3w7** P2 [closed] **Pinned conversations** — Pin important conversations to the top of the sidebar
 - [x] **garbanzo-40n** P2 [closed] **Conversation search** — Full-text search across all conversations and messages
@@ -57,12 +61,14 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [ ] **garbanzo-4rg** P2 [open] Production report 1a8c627a-19b5-4e5d-bba4-226511c0b365
 - [ ] **garbanzo-4sq** P2 [open] Production report ac2647df-e10d-49d9-89c0-acf8731ecc56
 - [ ] **garbanzo-5bg** P2 [open] Production report 25873364-43ce-428c-9688-44df4f8c5b7f
+- [ ] **garbanzo-5d48** P2 [open] Add AI instruction generation to the custom style form
 - [x] **garbanzo-5ioo** P2 [closed] pip-audit finding 9b97ecf31dd0fbb3f60fd595
 - [x] **garbanzo-5kob** P2 [closed] pip-audit finding ad97ab8404f6889e06669eb1
 - [x] **garbanzo-5lvb** P2 [closed] pip-audit finding d2509c345ab068245d090e09
 - [ ] **garbanzo-5m88** P2 [open] Production report 7ebe5951-4b26-442e-b7c5-e0334ee268d7
 - [x] **garbanzo-5we** P2 [closed] **Message metadata** — Toggle to show/hide message metadata (tokens, time for response, etc.)
 - [x] **garbanzo-5wp** P2 [closed] **Memory toggle per conversation** — Option to disable memory for a specific conversation
+- [x] **garbanzo-636s** P2 [closed] Automatic visual chat answers with Flutter GenUI
 - [ ] **garbanzo-64wh** P2 [open] Rebuild Talk Mode as a streaming Android voice session
 - [x] **garbanzo-6ac9** P2 [closed] pip-audit finding 370fbc79a8a17e91d24a2f16
 - [x] **garbanzo-6dc** P2 [closed] **TTS: Auto-play mode** — Setting to auto-play TTS for every new assistant message as it finishes streaming
@@ -74,9 +80,11 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [ ] **garbanzo-6qa** P2 [open] Production report 94869f1f-d4da-491b-ba36-a37cdf975840
 - [x] **garbanzo-6uv** P2 [closed] **Profile editing** — Update name and email; change password
 - [x] **garbanzo-6xba** P2 [closed] Archive junk topics without deleting evidence
+- [ ] **garbanzo-71jv** P2 [open] Organize repository packages and complete developer tool setup
 - [ ] **garbanzo-76o** P2 [open] Production report 301cebcc-74e7-454e-a2d6-3d622b25b72f
 - [ ] **garbanzo-7gk** P2 [open] Production report 4a3a1119-829d-456a-a7e1-3f0c450cb889
 - [x] **garbanzo-7mc** P2 [closed] **File size/type validation** — Clear UX errors with limits per type
+- [ ] **garbanzo-7ojm** P2 [open] Read XLSM workbooks through shared spreadsheet extraction
 - [ ] **garbanzo-7prl** P2 [open] Production report 3313e70a-9f34-4e43-a2e9-62ee00e13082
 - [x] **garbanzo-7qg** P2 [closed] **RAG injection** — Retrieve relevant chunks and inject into context before each request
 - [x] **garbanzo-7qn** P2 [closed] **Spreadsheet/CSV support** — Parse and summarize tabular data in attachments
@@ -107,9 +115,11 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [ ] **garbanzo-aakl** P2 [open] Production report 500633a5-48bc-4169-a885-9b006fce71a9
 - [ ] **garbanzo-abx** P2 [open] Production report 4409163c-c155-4d32-b45b-ce00e2e0b7c0
 - [ ] **garbanzo-agv** P2 [open] Production report 148e2af4-7a9c-4a7c-b145-6f0354e6ed37
+- [ ] **garbanzo-aj35** P2 [open] Deduplicate SettingsPage and SettingsDrawer UX and close silent catches/i18n leaks
 - [ ] **garbanzo-aq8** P2 [open] **TTS: Chatterbox Turbo voice cloning** — Optional: allow users to upload a 5-second voice sample; backend forwards to a Chatterbox Turbo service for personalized TTS output (MIT license)
 - [x] **garbanzo-aqk** P2 [closed] **Android Push notifications (FCM)** — Firebase Cloud Messaging setup; notify when a long-running response completes while app is in background
 - [ ] **garbanzo-arg** P2 [open] Production report 7fae4f44-ced6-4f00-9311-6896685b7d3c
+- [ ] **garbanzo-at2t** P2 [open] Simplify custom style creation into one form
 - [x] **garbanzo-at4m** P2 [closed] pip-audit finding ab094f251e9d23c2d127d0df
 - [x] **garbanzo-atx** P2 [closed] **Conversation summary view** — Collapsible "Summary of earlier messages" block in thread
 - [x] **garbanzo-ay9w** P2 [closed] Measure avoidable AI workflow overhead
@@ -120,9 +130,10 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [ ] **garbanzo-bw4i** P2 [open] Simplify conversation navigation to Threads and Rooms
 - [ ] **garbanzo-c2d** P2 [open] Production report e7821fd7-331a-41e7-a936-889fca98ec04
 - [x] **garbanzo-c5r4** P2 [closed] Make controller workflow paths match their environments
-- [ ] **garbanzo-ccm2** P2 [open] Production report 5eaba487-a07b-46d6-b58c-e2c4b2fc237a
+- [x] **garbanzo-ccm2** P2 [closed] Production report 5eaba487-a07b-46d6-b58c-e2c4b2fc237a
 - [x] **garbanzo-clx** P2 [closed] **MCP server configuration UI** — Add/remove/toggle MCP server connections (URL, auth, description)
 - [x] **garbanzo-cmq** P2 [closed] **Per-conversation tool selection** — Toggle which tools are enabled for a conversation
+- [ ] **garbanzo-crge** P2 [open] Use Clef for room auto-reply and advisory topic/context decisions
 - [x] **garbanzo-ctv** P2 [closed] **Per-conversation system prompt** — Editable in conversation settings panel
 - [ ] **garbanzo-d8p** P2 [open] Production report b2e0ef3f-d45b-42d4-ab58-8eff497ecff2
 - [x] **garbanzo-d9m** P2 [closed] **Message editing** — Edit a sent user message and re-run from that point
@@ -132,6 +143,7 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [ ] **garbanzo-dkw** P2 [open] Production report 6c4905a9-f3f9-453f-982d-7230c5c1df1e
 - [x] **garbanzo-dqc** P2 [closed] **Markdown rendering** — Full CommonMark support (tables, footnotes, task lists)
 - [x] **garbanzo-dqk** P2 [closed] **System prompt visibility** — Option to show/collapse system prompt in the message thread
+- [ ] **garbanzo-dqow** P2 [open] Improve intelligent chat UI selection, responsive widgets and concise answers
 - [x] **garbanzo-drc6** P2 [closed] pip-audit finding b0f513a13be7afbb637a16b5
 - [ ] **garbanzo-dwn** P2 [open] **Docker production compose** — Full production stack with Nginx, SSL, and health checks
 - [x] **garbanzo-dws** P2 [closed] **PDF text extraction** — Use `pypdf` on the backend to extract text from PDFs before sending to LLM
@@ -196,6 +208,7 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [x] **garbanzo-l5s** P2 [closed] **Memory injection** — Prepend relevant memories to system prompt on each request
 - [x] **garbanzo-l914** P2 [closed] pip-audit finding ec750cf0b27ca5c07799d8bf
 - [x] **garbanzo-lebq** P2 [closed] pip-audit finding ffe9be744eb804f3011d61eb
+- [ ] **garbanzo-lw8w** P2 [open] Production report 4966ffd5-39b0-4be8-a4ec-d53804460b45
 - [x] **garbanzo-lx5** P2 [closed] **pgvector integration** — Vector embeddings for semantic retrieval
 - [ ] **garbanzo-m72** P2 [open] Production report 65cfa380-1878-4031-8553-64746b8762e1
 - [x] **garbanzo-m84** P2 [closed] **Moderator agent** — Special agent role that summarizes discussion, breaks deadlocks, or routes questions to the right agent
@@ -215,6 +228,7 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [ ] **garbanzo-o33** P2 [open] Production report 449e8e91-2312-455a-897b-3b500c2f3a71
 - [ ] **garbanzo-o4e** P2 [open] **Artifacts panel** — Side-by-side panel for rendered HTML/code output (like Claude artifacts)
 - [x] **garbanzo-o5hs** P2 [closed] pip-audit finding f34ec01791f8f8dfe0851ddf
+- [ ] **garbanzo-ollb** P2 [open] Production report fb894d84-407e-4461-ab35-d9d0217020a1
 - [x] **garbanzo-ox2r** P2 [closed] pip-audit finding 055b52b27b3045278218d6cd
 - [ ] **garbanzo-oyo** P2 [open] Production report 9c574984-e362-48d3-b79f-21a86209339b
 - [x] **garbanzo-pdid** P2 [closed] pip-audit finding 9d5d632cf15568c6fa78b516
@@ -226,11 +240,13 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [x] **garbanzo-prh** P2 [closed] **Scheduled action DB model** — `ScheduledAction` table: id, user_id, cron_expr, prompt, next_run, is_active
 - [x] **garbanzo-ps6** P2 [closed] **System prompt library** — Save and reuse custom prompts
 - [x] **garbanzo-pu3g** P2 [closed] pip-audit finding b34613f31c1408a183140014
+- [ ] **garbanzo-pzrz** P2 [open] Reduce web tool context, raise chat context ceiling, migrate OpenCode 2
 - [ ] **garbanzo-qbx** P2 [open] Production report 18830357-3289-4228-b2fb-61d98c070a51
 - [ ] **garbanzo-qiue** P2 [open] Production report 4ed52bee-744a-4242-b5d9-805481dd0adc
 - [x] **garbanzo-qot** P2 [closed] **Mermaid diagrams** — Render diagram code blocks as SVG
 - [x] **garbanzo-qst** P2 [closed] **Memory management UI** — `/memory` page to view, edit, and delete memories
 - [x] **garbanzo-qvp4** P2 [closed] pip-audit finding 558b766ea4ed222d7f5f8179
+- [ ] **garbanzo-r8uc** P2 [open] Production report 6f47d460-8974-424e-8110-e151072eda44
 - [x] **garbanzo-r8y** P2 [closed] **Image viewer** — Full-size lightbox when clicking image attachments in messages
 - [ ] **garbanzo-ra8h** P2 [open] Production report 1f32b406-2662-490c-93cd-de53a549e19a
 - [ ] **garbanzo-rbh** P2 [open] Production report 89b954f7-7c70-4183-8767-367d43404aaf
@@ -245,6 +261,7 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [ ] **garbanzo-tjh** P2 [open] Production report 96db15cb-241f-456e-b958-f1d429e92b54
 - [ ] **garbanzo-tm4** P2 [open] Production report 085bc037-f289-4dbe-955b-550daa6ec049
 - [ ] **garbanzo-to9u** P2 [open] Production report f8f664d8-675a-4e61-a87a-612a2888859d
+- [ ] **garbanzo-ttmm** P2 [open] Persistent virtual folders across chat sessions
 - [ ] **garbanzo-u2g** P2 [open] Production report 287e7666-22c5-402b-9846-05a39a3e134d
 - [x] **garbanzo-u4d** P2 [closed] **Message regeneration** — "Regenerate" button to re-run the last assistant response
 - [x] **garbanzo-ucl** P2 [closed] **Memory store DB model** — `UserMemory` table: id, user_id, content, source_conversation_id, created_at, is_active
@@ -267,31 +284,45 @@ Original backlog and notes: [.ai/backlog-source.md](.ai/backlog-source.md).
 - [x] **garbanzo-xh0i** P2 [closed] pip-audit finding 2993cfdd34f30332e0744701
 - [ ] **garbanzo-xiy** P2 [open] **Conversation sharing** — Generate a read-only shareable link
 - [x] **garbanzo-xj1** P2 [closed] **Backend FCM integration** — Store device tokens per user; send push via Firebase Admin SDK when SSE stream completes and client is disconnected
+- [ ] **garbanzo-xlet** P2 [open] Improve GenUI UX, first-class turn parity, follow-up streaming, and visual component polish
 - [x] **garbanzo-xp3** P2 [closed] **Tool execution backend** — Tool call loop: LLM requests tool → backend invokes MCP server → result fed back into context
 - [ ] **garbanzo-xri** P2 [open] **Frontend topic field** (in progress)
 - [ ] **garbanzo-y06k** P2 [in_progress] Production report 41c79409-ac36-4ca8-a823-9f1eb50b26e9
 - [x] **garbanzo-y1nu** P2 [closed] pip-audit finding 32ece94482f543496ac3e975
 - [x] **garbanzo-yfm0** P2 [closed] pip-audit finding 08a3923108488227b18525b6
+- [ ] **garbanzo-ygx7** P2 [open] Improve mobile style picker and editor layout
 - [x] **garbanzo-yhzi** P2 [closed] pip-audit finding 2b0a66b011b0d55cae7864f3
+- [ ] **garbanzo-ynrn** P2 [open] Production report 2732e230-6147-48c0-9582-254120babbd1
+- [ ] **garbanzo-ypn7** P2 [open] Production report 36d96ed2-ffe5-441c-b4c0-29cd546aa77d
 - [ ] **garbanzo-yrp** P2 [open] **Active context** (in progress)
 - [ ] **garbanzo-z7n** P2 [open] **Conversation export** — Download as Markdown, JSON, or PDF
 - [x] **garbanzo-z7o8** P2 [closed] pip-audit finding d0f058114d691793c3691549
 - [ ] **garbanzo-zj1** P2 [open] **Conversation folders / tags** — Organize conversations into named groups
 - [x] **garbanzo-zyez** P2 [closed] pip-audit finding be044b69bfdce794b62c9914
 - [ ] **garbanzo-zyl** P2 [open] Production report a816c472-43a2-4830-8065-ee8c4a09049d
+- [ ] **garbanzo-0054** P3 [open] Decompose backend/app/services/chat_service.py below 800 lines
 - [ ] **garbanzo-3aow** P3 [open] dart-pub finding 2cc423be11672c9da1a98639
+- [ ] **garbanzo-89kd** P3 [open] Decompose backend/app/services/room_chat_service.py below 800 lines
 - [ ] **garbanzo-8oty** P3 [open] dart-pub finding e4646bdf4e2a0ee043a37602
 - [ ] **garbanzo-91wc** P3 [open] dart-pub finding 4f37109954ea68be1b2e1971
+- [ ] **garbanzo-9543** P3 [open] Decompose backend/app/services/native_tools.py below 800 lines
 - [ ] **garbanzo-d479** P3 [open] dart-pub finding 82a9acc2572e88c59c5b518c
 - [ ] **garbanzo-dwq6** P3 [open] pip-audit finding 3034b085491028583101c5db
 - [ ] **garbanzo-f7p5** P3 [open] dart-pub finding a43908278fe1566e0d0bec6e
+- [ ] **garbanzo-jgh5** P3 [open] AR-03: Give strict document extraction a shared owner
+- [ ] **garbanzo-jh7z** P3 [open] Harden Flutter agentic skills, docs, and static architecture gates
 - [ ] **garbanzo-jk5l** P3 [open] pip-audit finding 1e4cbf5ad159aa72a34a51d8
+- [ ] **garbanzo-l12c** P3 [open] Decompose backend/app/topics/topic_context_compiler.py below 800 lines
 - [ ] **garbanzo-n9sz** P3 [open] dart-pub finding f7879b28ff842387a1ff4632
 - [ ] **garbanzo-pe56** P3 [open] dart-pub finding 2826a56b37b9e6eebc732352
 - [ ] **garbanzo-q40n** P3 [open] dart-pub finding efc97ecd87735ddec082e4d5
 - [ ] **garbanzo-raof** P3 [open] dart-pub finding 6b7c382e778193d3b05209e7
+- [ ] **garbanzo-rlc7** P3 [open] Decompose backend/app/topics/topic_ingestion_service.py below 800 lines
 - [ ] **garbanzo-rmfo** P3 [open] dart-pub finding a4abd709e317aacf6a49f5d6
 - [ ] **garbanzo-ro93** P3 [open] dart-pub finding e6a6f86dedc1649f2312ae91
 - [ ] **garbanzo-sb0z** P3 [open] dart-pub finding c25e65f58ee939bb08280909
+- [x] **garbanzo-sb3i** P3 [closed] Add recurring architecture and maintainability review skill
+- [ ] **garbanzo-u49f** P3 [open] AR-02: Centralize required style prompt resolution
 - [ ] **garbanzo-ub30** P3 [open] dart-pub finding 7b280cef9311ba0694c4b185
 - [x] **garbanzo-uz66** P3 [closed] Add compact Beads task summary
+- [ ] **garbanzo-wpr6** P3 [open] AR-01: Keep style default responses read-only

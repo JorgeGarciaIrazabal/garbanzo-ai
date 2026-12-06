@@ -97,22 +97,6 @@ class TopicService {
     data: data,
   );
 
-  Future<TopicSwitchResponse> combineTopics(
-    String conversationId, {
-    String? topicId,
-    String? label,
-    required String idempotencyKey,
-  }) async {
-    return switchTopic(
-      conversationId,
-      topicId: topicId,
-      label: label,
-      archive: false,
-      idempotencyKey: idempotencyKey,
-      mode: 'combine',
-    );
-  }
-
   Future<List<TopicArchive>> listArchives(String topicId) async {
     final response = await _api.get('/api/v1/chat/topics/$topicId/archives');
     if (response.statusCode != 200) {

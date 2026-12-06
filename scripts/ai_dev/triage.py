@@ -189,7 +189,7 @@ def ingest_findings(root: Path, source: str, findings: list[dict[str, Any]]) -> 
 
 
 def handle(args) -> dict[str, Any]:
-    from . import reports
+    from . import reports  # noqa: PLC0415 — breaks reports <-> triage import cycle
 
     if args.command == "incident":
         return production_snapshot(str(args.root))

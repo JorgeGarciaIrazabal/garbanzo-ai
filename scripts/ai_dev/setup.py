@@ -165,7 +165,7 @@ def doctor(args):
     checks.append(
         {
             "name": "production-report-adapter",
-            "ok": (root / ".agents/skills/user-reports/reports.sh").is_file(),
+            "ok": reports.helper_path(root).is_file(),
             "required": True,
         }
     )

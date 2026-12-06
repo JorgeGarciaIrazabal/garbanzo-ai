@@ -15,6 +15,7 @@ CONTROLLER_MODULES = (
     "setup",
     "coordination",
     "execution",
+    "impact",
     "reports",
     "triage",
     "models",
@@ -23,7 +24,7 @@ CONTROLLER_MODULES = (
     "releases",
     "audits",
 )
-EXECUTION_COMMANDS = frozenset({"run", "batch", "status", "stop", "resume"})
+EXECUTION_COMMANDS = frozenset({"run", "batch", "status", "stop", "resume", "gc"})
 
 
 def _controller_modules(argv: list[str]) -> tuple[str, ...]:
@@ -51,9 +52,18 @@ def main():
     args.json = structured
     args.root = Path(__file__).resolve().parents[2]
     os.environ.update(environment(args.root))
+    local_inspect_only = (
+        args.command == "guided"
+        and bool(getattr(args, "inspect", False))
+        and not bool(getattr(args, "full", False))
+    )
     try:
-        if foreground_command(args.command) and not os.environ.get("AI_NIGHTLY_CHILD"):
-            with lock(args.root, "foreground"):
+        if (
+            foreground_command(args.command)
+            and not local_inspect_only
+            and not os.environ.get("AI_NIGHTLY_CHILD")
+        ):
+            with lock(args.root, "foreground", shared=True):
                 result = args.func(args)
         else:
             result = args.func(args)

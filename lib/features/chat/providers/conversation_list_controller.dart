@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import 'package:garbanzo_ai/core/guarded_state.dart';
 import 'package:garbanzo_ai/core/log.dart';
 import 'package:garbanzo_ai/features/chat/models/conversation.dart';
 import 'package:garbanzo_ai/features/chat/services/chat_service.dart';
@@ -13,7 +14,8 @@ import 'package:garbanzo_ai/features/chat/services/chat_service.dart';
 /// Extracted from [ChatProvider], which composes this controller and forwards
 /// its notifications — widgets can keep watching [ChatProvider] alone.
 /// Current-conversation and streaming state stay in [ChatProvider].
-class ConversationListController extends ChangeNotifier {
+class ConversationListController extends ChangeNotifier
+    with DisposableNotifierMixin {
   ConversationListController({ChatService? chatService})
     : _chatService = chatService ?? ChatService.instance;
 

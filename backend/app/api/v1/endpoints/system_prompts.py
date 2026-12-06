@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.chat_sse import SSE_HEADERS
 from app.core.rate_limit import rate_limit
 from app.core.security import get_current_user
 from app.db.session import get_db
@@ -25,13 +26,6 @@ router = APIRouter()
 
 def get_service(db: Annotated[AsyncSession, Depends(get_db)]) -> SystemPromptService:
     return SystemPromptService(db)
-
-
-_SSE_HEADERS = {
-    "Cache-Control": "no-cache",
-    "Connection": "keep-alive",
-    "X-Accel-Buffering": "no",
-}
 
 
 # ---- Templates --------------------------------------------------------------
@@ -210,5 +204,5 @@ async def generate_system_prompt(
     return StreamingResponse(
         _generate_sse_stream(service, data),
         media_type="text/event-stream",
-        headers=_SSE_HEADERS,
+        headers=SSE_HEADERS,
     )

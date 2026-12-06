@@ -32,17 +32,6 @@ class MemoryApiService {
     throw _handleError(response);
   }
 
-  /// Get a specific memory by ID.
-  Future<Memory> getMemory(String memoryId) async {
-    final response = await _api.get('/api/v1/memories/$memoryId');
-
-    if (response.statusCode == 200) {
-      return Memory.fromJson(response.data as Map<String, dynamic>);
-    }
-
-    throw _handleError(response);
-  }
-
   /// Create a new memory.
   Future<Memory> createMemory({
     required String content,

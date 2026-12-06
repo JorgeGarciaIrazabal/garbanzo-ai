@@ -3,10 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:garbanzo_ai/features/chat/services/transcript_export_service.dart';
 import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
 
-/// Callback for "download this transcript in the chosen format".
-typedef TranscriptDownloadCallback =
-    void Function(TranscriptExportFormat format);
-
 /// Asks which format to download a transcript as.
 ///
 /// A menu with a format submenu is awkward on touch, and Pin/Download/Delete

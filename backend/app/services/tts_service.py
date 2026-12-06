@@ -107,7 +107,7 @@ class _AudioEncoder:
     """Encodes raw audio samples to mp3/wav/opus using PyAV."""
 
     def __init__(self, fmt: str = "mp3", sample_rate: int = SAMPLE_RATE):
-        import av
+        import av  # noqa: PLC0415
 
         self.fmt = fmt.lower()
         self.sample_rate = sample_rate
@@ -127,7 +127,7 @@ class _AudioEncoder:
             self._stream.bit_rate = 128_000
 
     def encode_chunk(self, samples: np.ndarray) -> bytes:
-        import av
+        import av  # noqa: PLC0415
 
         if self.fmt == "pcm":
             return samples.tobytes()
@@ -198,8 +198,8 @@ class TTSService:
     @staticmethod
     def _load_sync() -> "TTSService":
         """Synchronous heavy lifting — runs in a worker thread."""
-        import torch
-        from kokoro import KModel
+        import torch  # noqa: PLC0415
+        from kokoro import KModel  # noqa: PLC0415
 
         settings = get_settings()
         device = _select_device(settings.tts_device, cuda_available=torch.cuda.is_available())
@@ -228,7 +228,7 @@ class TTSService:
         return cls._instance
 
     def _get_pipeline(self, lang_code: str):
-        from kokoro import KPipeline
+        from kokoro import KPipeline  # noqa: PLC0415
 
         if lang_code not in self._pipelines:
             self._pipelines[lang_code] = KPipeline(

@@ -204,41 +204,17 @@ opencode:
 # Start Docker, backend, Pocket read-aloud, and frontend on Android
 dev-apk:
     #!/usr/bin/env bash
-    set -e
+    set -euo pipefail
     export ANDROID_HOME="$HOME/Android/Sdk"
     export PATH="$HOME/.local/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-    if lsof -ti:8000 > /dev/null 2>&1; then
-        PIDS=$(lsof -ti:8000 | tr '\n' ' ')
-        printf "Port 8000 is in use by PID(s) %s. Kill? [y/N] " "$PIDS"
-        read -r answer
-        if [[ "$answer" =~ ^[Yy]$ ]]; then
-            lsof -ti:8000 | xargs kill
-            echo "Killed."
-        else
-            echo "Aborting."
-            exit 1
-        fi
-    fi
-    docker compose up -d
-    export READ_ALOUD_WORKER_TOKEN="${READ_ALOUD_WORKER_TOKEN:-$(openssl rand -hex 32)}"
-    export READ_ALOUD_WORKER_URL="${READ_ALOUD_WORKER_URL:-http://127.0.0.1:8021}"
-    (cd scripts/read_aloud_service && uv run --frozen uvicorn app:app --host 127.0.0.1 --port 8021) &
-    WORKER_PID=$!
-    echo "Starting backend on :8000 and Pocket read-aloud worker on :8021..."
-    (cd backend && uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000) &
-    BACKEND_PID=$!
-    trap 'kill "$BACKEND_PID" "$WORKER_PID" 2>/dev/null || true' EXIT INT TERM
-    # Check for a real USB-connected Android device first
-    DEVICES_OUTPUT=$(flutter devices 2>/dev/null)
-    REAL_DEVICE=$(echo "$DEVICES_OUTPUT" | grep "android" | grep -v "emulator" | head -1)
+    DEVICES_OUTPUT=$(flutter devices 2>/dev/null || true)
+    REAL_DEVICE=$(echo "$DEVICES_OUTPUT" | grep "android" | grep -v "emulator" | head -1 || true)
     if [ -n "$REAL_DEVICE" ]; then
         DEVICE_ID=$(echo "$REAL_DEVICE" | sed 's/.*• \([^ ]*\) • android.*/\1/')
         LOCAL_IP=$(ip route get 1 | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1); exit}')
         API_URL="http://${LOCAL_IP}:8000"
-        echo "Real device detected: $DEVICE_ID"
-        echo "Using host IP: $API_URL"
+        echo "Real device detected: $DEVICE_ID ($API_URL)"
     else
-        # Fall back to emulator
         if ! echo "$DEVICES_OUTPUT" | grep -q "emulator"; then
             echo "No Android device found. Launching emulator..."
             flutter emulators --launch Medium_Phone_API_36.1
@@ -251,75 +227,26 @@ dev-apk:
         fi
         DEVICE_ID=$(flutter devices 2>/dev/null | grep "emulator" | head -1 | sed 's/.*• \(emulator-[0-9]*\) .*/\1/')
         API_URL="http://10.0.2.2:8000"
-        echo "Using emulator: $DEVICE_ID"
-        echo "Using host alias: $API_URL"
+        echo "Using emulator: $DEVICE_ID ($API_URL)"
     fi
     if [ -z "$DEVICE_ID" ]; then
         echo "Error: Could not determine Android device ID."
         exit 1
     fi
-    echo "Starting frontend..."
-    flutter run -d "$DEVICE_ID" --dart-define=API_BASE_URL="$API_URL"
+    bash "{{ justfile_directory() }}/scripts/dev-stack.sh" --with-docker -- \
+        flutter run -d "$DEVICE_ID" --dart-define=API_BASE_URL="$API_URL"
 
 # Start Docker, backend, and frontend on Linux desktop — kills port 8000 if busy
 dev:
-    #!/usr/bin/env bash
-    set -e
-    export PATH="$HOME/.local/bin:$PATH"
-    if lsof -ti:8000 > /dev/null 2>&1; then
-        PIDS=$(lsof -ti:8000 | tr '\n' ' ')
-        printf "Port 8000 is in use by PID(s) %s. Kill? [y/N] " "$PIDS"
-        read -r answer
-        if [[ "$answer" =~ ^[Yy]$ ]]; then
-            lsof -ti:8000 | xargs kill
-            echo "Killed."
-        else
-            echo "Aborting."
-            exit 1
-        fi
-    fi
-    docker compose up -d
-    export READ_ALOUD_WORKER_TOKEN="${READ_ALOUD_WORKER_TOKEN:-$(openssl rand -hex 32)}"
-    export READ_ALOUD_WORKER_URL="${READ_ALOUD_WORKER_URL:-http://127.0.0.1:8021}"
-    (cd scripts/read_aloud_service && uv run --frozen uvicorn app:app --host 127.0.0.1 --port 8021) &
-    WORKER_PID=$!
-    echo "Starting backend on :8000 and Pocket read-aloud worker on :8021..."
-    (cd backend && uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000) &
-    BACKEND_PID=$!
-    trap 'kill "$BACKEND_PID" "$WORKER_PID" 2>/dev/null || true' EXIT INT TERM
-    echo "Starting frontend on Linux desktop..."
-    flutter run -d linux --dart-define=API_BASE_URL=http://localhost:8000
+    bash "{{ justfile_directory() }}/scripts/dev-stack.sh" --with-docker -- \
+        flutter run -d linux --dart-define=API_BASE_URL=http://localhost:8000
 
 # Start Docker, backend, and frontend in Chrome for web development — kills port 8000 if busy
 dev-web:
-    #!/usr/bin/env bash
-    set -e
-    export PATH="$HOME/.local/bin:$PATH"
-    if lsof -ti:8000 > /dev/null 2>&1; then
-        PIDS=$(lsof -ti:8000 | tr '\n' ' ')
-        printf "Port 8000 is in use by PID(s) %s. Kill? [y/N] " "$PIDS"
-        read -r answer
-        if [[ "$answer" =~ ^[Yy]$ ]]; then
-            lsof -ti:8000 | xargs kill
-            echo "Killed."
-        else
-            echo "Aborting."
-            exit 1
-        fi
-    fi
-    docker compose up -d
-    export READ_ALOUD_WORKER_TOKEN="${READ_ALOUD_WORKER_TOKEN:-$(openssl rand -hex 32)}"
-    export READ_ALOUD_WORKER_URL="${READ_ALOUD_WORKER_URL:-http://127.0.0.1:8021}"
-    (cd scripts/read_aloud_service && uv run --frozen uvicorn app:app --host 127.0.0.1 --port 8021) &
-    WORKER_PID=$!
-    echo "Starting backend on :8000 and Pocket read-aloud worker on :8021..."
-    (cd backend && uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000) &
-    BACKEND_PID=$!
-    trap 'kill "$BACKEND_PID" "$WORKER_PID" 2>/dev/null || true' EXIT INT TERM
-    echo "Starting frontend on Chrome..."
-    flutter run -d chrome
+    bash "{{ justfile_directory() }}/scripts/dev-stack.sh" --with-docker -- \
+        flutter run -d chrome
 
-# Start all services (PostgreSQL, STT, TTS)
+# Start local Docker services (PostgreSQL + Faster Whisper)
 docker-up:
     docker compose up -d
 
@@ -355,54 +282,31 @@ be-upgrade *packages:
 
 # Start FastAPI dev server with hot reload and separate Pocket read-aloud worker
 be-dev port="8000" worker_port="8021":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    export READ_ALOUD_WORKER_TOKEN="${READ_ALOUD_WORKER_TOKEN:-$(openssl rand -hex 32)}"
-    export READ_ALOUD_WORKER_URL="${READ_ALOUD_WORKER_URL:-http://127.0.0.1:{{worker_port}}}"
-    (cd scripts/read_aloud_service && uv run --frozen uvicorn app:app --host 127.0.0.1 --port {{worker_port}}) &
-    worker_pid=$!
-    trap 'kill "$worker_pid" 2>/dev/null || true' EXIT INT TERM
-    cd backend
-    uv run uvicorn app.main:app --reload --port {{port}}
+    bash "{{ justfile_directory() }}/scripts/dev-stack.sh" --host 127.0.0.1 --port {{port}} --worker-port {{worker_port}}
 
 # Start FastAPI production server
 be-run:
     cd backend; uv run uvicorn app.main:app --port 8000
 
-# Run ruff linter on backend
+# Run ruff linter on backend (includes PLC0415 top-level import check)
 be-lint:
     cd backend; uv run ruff check .
 
-# Enforce no in-function imports (Pylint C0415) — the one rule ruff lacks.
-# Baseline of pre-existing offenders is in `.pylint-allowlist` so the check
-# is green today and fails only on *new* files that add in-function imports.
+# Compatibility alias for top-level import enforcement (now powered by Ruff PLC0415)
 be-lint-imports:
-    #!/usr/bin/env bash
-    cd backend
-    # Build the list of files to lint: all .py under app/ and tests/,
-    # minus the allowlist.
-    allow_re="^($(paste -sd'|' .pylint-allowlist | sed 's/\./\\./g'))$"
-    files=""
-    while IFS= read -r f; do
-        case "$f" in ""|\#*) continue ;; esac
-        files="$files $f"
-    done < <(find app tests -name '*.py' -not -path '*/.venv/*' | sort)
-    # Filter out allowlisted files.
-    lint_files=""
-    for f in $files; do
-        if ! grep -qx "$f" .pylint-allowlist; then
-            lint_files="$lint_files $f"
-        fi
-    done
-    if [ -z "$lint_files" ]; then
-        echo "No files to lint (everything allowlisted)."
-        exit 0
-    fi
-    uv run pylint --rcfile=.pylintrc $lint_files || exit $?
+    cd backend; uv run ruff check --select PLC0415 .
+
+# Enforce backend layer boundaries, isolated worker closures, and module-size ceilings
+be-lint-arch:
+    python3 scripts/be_lint_arch.py
 
 # Run ruff formatter on backend
 be-format:
     cd backend; uv run ruff format .
+
+# Check backend Python formatting without modifying files (used in CI and pre-commit)
+be-format-check:
+    cd backend; uv run ruff format --check .
 
 # Run all backend tests, or pass pytest paths/options for a focused run
 be-test *args:
@@ -511,16 +415,49 @@ fe-clean:
 # End-to-End Testing (requires both dart-mcp-server and chrome-devtools MCPs)
 # ============================================================================
 
-# Format + lint everything (run before committing to satisfy pre-commit hooks)
-check: be-format fe-format be-lint be-lint-imports fe-lint fe-lint-arch
+# Format + lint everything (run before committing)
+check: be-format fe-format be-lint be-lint-arch fe-lint fe-lint-arch
     @echo "All checks passed — ready to commit."
+
+# Non-mutating full format + lint + architecture check (used in CI and pre-commit)
+check-ci: be-format-check fe-format-check be-lint be-lint-arch fe-lint fe-lint-arch
+
+# Fast git-diff-aware lint and architecture gate for inner-loop agent iterations
+check-changed:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mapfile -t changed < <(git status --porcelain -uall | awk '{print $NF}')
+    be_files=()
+    fe_files=()
+    ai_files=()
+    for f in "${changed[@]}"; do
+        [[ -f "$f" ]] || continue
+        case "$f" in
+            backend/*.py) be_files+=("${f#backend/}") ;;
+            lib/*.dart|test/*.dart) fe_files+=("$f") ;;
+            scripts/ai_dev/*.py) ai_files+=("../$f") ;;
+        esac
+    done
+    if (( ${#be_files[@]} )); then
+        (cd backend && uv run ruff format --check "${be_files[@]}" && uv run ruff check "${be_files[@]}")
+    fi
+    if (( ${#ai_files[@]} )); then
+        (cd backend && uv run ruff format --check "${ai_files[@]}" && uv run ruff check "${ai_files[@]}")
+    fi
+    if (( ${#fe_files[@]} )); then
+        dart format --output=none --set-exit-if-changed "${fe_files[@]}"
+        flutter analyze "${fe_files[@]}"
+    fi
+    python3 scripts/be_lint_arch.py
+    python3 scripts/fe_lint_arch.py
+    echo "Changed-files check passed."
 
 # Run all tests (backend + frontend unit tests)
 test: be-test fe-test
 
 # Run Flutter integration tests via a fixed-port web test server
-fe-run-test-server:
-    flutter run -d linux --dart-define=API_BASE_URL=http://localhost:8000
+fe-run-test-server port="8080":
+    flutter run -d web-server --web-port={{port}} --dart-define=API_BASE_URL=http://localhost:8000
 
 # ============================================================================
 # Deployment (prod stack under deploy/ — see deploy/README.md)
@@ -663,6 +600,16 @@ ai-batch *args:
 [positional-arguments]
 ai-status *args:
     @python3 -m scripts.ai_dev status "$@"
+
+# Map changed or target files to scoped AGENTS.md docs, doc-sync reminders, and focused tests
+[positional-arguments]
+ai-impact *args:
+    @python3 -m scripts.ai_dev impact "$@"
+
+# Prune closed or integrated worker snapshots and stale temp files (--dry-run supported)
+[positional-arguments]
+ai-gc *args:
+    @python3 -m scripts.ai_dev gc "$@"
 
 [positional-arguments]
 ai-stop *args:

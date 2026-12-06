@@ -170,12 +170,6 @@ abstract class AppLocalizations {
   /// **'Apply'**
   String get apply;
 
-  /// features/chat/widgets/message/attachment_display.dart:118 (Attached)
-  ///
-  /// In en, this message translates to:
-  /// **'Attached image: {name}'**
-  String attachedImageLabel(String name);
-
   /// pages/login_page.dart:61 (Incorrect)
   ///
   /// In en, this message translates to:
@@ -187,18 +181,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Auto — jump in when relevant (LLM)'**
   String get autoJumpInWhenRelevantLlm;
-
-  /// features/chat/talk/talk_mode_page.dart:251 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'auto'**
-  String get autoLowercase;
-
-  /// features/settings/pages/settings_page.dart:306 (Text); features/settings/pages/settings_page.dart:310 (Text); features/chat/talk/talk_mode_page.dart:251 (Text); and 1 more
-  ///
-  /// In en, this message translates to:
-  /// **'Auto'**
-  String get autoModel;
 
   /// features/friends/pages/friends_page.dart:81 (Text); features/friends/pages/friends_page.dart:355 (Text)
   ///
@@ -260,23 +242,11 @@ abstract class AppLocalizations {
   /// **'Commit and deploy to GitHub Pages.'**
   String get commitAndDeployToGithubPages;
 
-  /// features/chat/widgets/style_picker.dart:772 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Compose a style'**
-  String get composeAStyle;
-
   /// features/chat/widgets/action_proposal_card.dart:241 (Text)
   ///
   /// In en, this message translates to:
   /// **'Confirm'**
   String get confirm;
-
-  /// features/admin/widgets/reports_tab.dart:86 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Could not update: {error}'**
-  String couldNotUpdate(String error);
 
   /// features/memory/pages/memory_page.dart:59 (Text); features/scheduled_actions/pages/scheduled_actions_page.dart:498 (Text); features/rooms/widgets/create_room_dialog.dart:95 (Text); and 2 more
   ///
@@ -295,24 +265,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete agent {name}? This cannot be undone.'**
   String deleteAgentConfirmation(String name);
-
-  /// features/chat/widgets/style_picker.dart:1081 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'delete'**
-  String get deleteLowercase;
-
-  /// features/rooms/widgets/rooms_list_view.dart:98 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Delete \"{name}\"? This cannot be undone.'**
-  String deleteRoomConfirmation(String name);
-
-  /// features/chat/widgets/style_picker.dart:534 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Delete \"{name}\"?'**
-  String deleteStyleTitle(String name);
 
   /// features/chat/widgets/system_prompt_editor_dialog.dart:125 (Text)
   ///
@@ -350,179 +302,11 @@ abstract class AppLocalizations {
   /// **'Edit…'**
   String get editEllipsis;
 
-  /// features/chat/widgets/system_prompt_editor_dialog.dart:159 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Edit \"{name}\"'**
-  String editTemplateTitle(String name);
-
-  /// features/rooms/widgets/rooms_list_view.dart:52 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Error: {error}'**
-  String errorWithDetails(String error);
-
-  /// features/friends/providers/friends_provider.dart:54 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to accept request'**
-  String get failedToAcceptRequest;
-
-  /// features/friends/providers/friends_provider.dart:121 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to accept share'**
-  String get failedToAcceptShare;
-
-  /// features/friends/providers/friends_provider.dart:85 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to block user'**
-  String get failedToBlockUser;
-
-  /// features/memory/providers/memory_provider.dart:50 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to create memory'**
-  String get failedToCreateMemory;
-
-  /// features/scheduled_actions/providers/scheduled_actions_provider.dart:34 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to create scheduled action'**
-  String get failedToCreateScheduledAction;
-
-  /// features/chat/providers/system_prompt_provider.dart:44 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to create template'**
-  String get failedToCreateTemplate;
-
-  /// features/memory/providers/memory_provider.dart:90 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to deactivate memory'**
-  String get failedToDeactivateMemory;
-
-  /// features/friends/providers/friends_provider.dart:63 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to decline request'**
-  String get failedToDeclineRequest;
-
-  /// features/friends/providers/friends_provider.dart:130 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to decline share'**
-  String get failedToDeclineShare;
-
   /// features/rooms/widgets/room_chat_view.dart:785 (Text)
   ///
   /// In en, this message translates to:
   /// **'Failed to delete agent: {error}'**
   String failedToDeleteAgent(String error);
-
-  /// features/knowledge_base/providers/knowledge_base_provider.dart:41 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to delete document'**
-  String get failedToDeleteDocument;
-
-  /// features/chat/widgets/chat_page.dart:376 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to delete room: {error}'**
-  String failedToDeleteRoom(String error);
-
-  /// features/scheduled_actions/providers/scheduled_actions_provider.dart:85 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to delete scheduled action'**
-  String get failedToDeleteScheduledAction;
-
-  /// features/chat/providers/style_provider.dart:188 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to delete style'**
-  String get failedToDeleteStyle;
-
-  /// features/chat/providers/system_prompt_provider.dart:76 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to delete template'**
-  String get failedToDeleteTemplate;
-
-  /// features/chat/providers/chat_provider.dart:520 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to edit message: {error}'**
-  String failedToEditMessage(String error);
-
-  /// features/knowledge_base/providers/knowledge_base_provider.dart:19 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load documents'**
-  String get failedToLoadDocuments;
-
-  /// features/friends/providers/friends_provider.dart:36 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load friends'**
-  String get failedToLoadFriends;
-
-  /// features/memory/providers/memory_provider.dart:36 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load memories'**
-  String get failedToLoadMemories;
-
-  /// features/chat/providers/model_provider.dart:27 (Failed); features/admin/providers/admin_provider.dart:267 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load models'**
-  String get failedToLoadModels;
-
-  /// features/notifications/providers/notification_provider.dart:46 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load notifications'**
-  String get failedToLoadNotifications;
-
-  /// features/scheduled_actions/providers/scheduled_actions_provider.dart:21 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load scheduled actions'**
-  String get failedToLoadScheduledActions;
-
-  /// features/chat/providers/style_provider.dart:71 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load styles'**
-  String get failedToLoadStyles;
-
-  /// features/chat/providers/system_prompt_provider.dart:29 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load system prompts'**
-  String get failedToLoadSystemPrompts;
-
-  /// features/tools/providers/tool_provider.dart:25 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load tools'**
-  String get failedToLoadTools;
-
-  /// features/usage/providers/usage_provider.dart:18 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load usage'**
-  String get failedToLoadUsage;
-
-  /// features/friends/providers/friends_provider.dart:74 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to remove friend'**
-  String get failedToRemoveFriend;
 
   /// features/rooms/widgets/room_chat_view.dart:748 (Text)
   ///
@@ -530,101 +314,11 @@ abstract class AppLocalizations {
   /// **'Failed to remove member: {error}'**
   String failedToRemoveMember(String error);
 
-  /// features/chat/widgets/mermaid_diagram.dart:187 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to render diagram'**
-  String get failedToRenderDiagram;
-
-  /// features/chat/providers/system_prompt_provider.dart:85 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to save default prompt'**
-  String get failedToSaveDefaultPrompt;
-
-  /// features/chat/widgets/remember_this_button.dart:126 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to save memory: {error}'**
-  String failedToSaveMemory(String error);
-
-  /// features/chat/providers/style_provider.dart:128 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to save style'**
-  String get failedToSaveStyle;
-
-  /// features/friends/providers/friends_provider.dart:46 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to send friend request'**
-  String get failedToSendFriendRequest;
-
-  /// features/chat/providers/chat_provider.dart:454 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to send message: {error}'**
-  String failedToSendMessage(String error);
-
-  /// features/friends/providers/friends_provider.dart:108 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to share'**
-  String get failedToShare;
-
-  /// features/friends/providers/friends_provider.dart:94 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to unblock user'**
-  String get failedToUnblockUser;
-
-  /// features/memory/providers/memory_provider.dart:69 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to update memory'**
-  String get failedToUpdateMemory;
-
-  /// features/chat/widgets/memory_toggle_widget.dart:33 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to update memory setting: {error}'**
-  String failedToUpdateMemorySetting(String error);
-
-  /// features/scheduled_actions/providers/scheduled_actions_provider.dart:60 (Failed); features/scheduled_actions/providers/scheduled_actions_provider.dart:78 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to update scheduled action'**
-  String get failedToUpdateScheduledAction;
-
-  /// features/chat/providers/style_provider.dart:160 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to update style'**
-  String get failedToUpdateStyle;
-
-  /// features/chat/providers/system_prompt_provider.dart:61 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to update template'**
-  String get failedToUpdateTemplate;
-
-  /// features/knowledge_base/providers/knowledge_base_provider.dart:29 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to upload document'**
-  String get failedToUploadDocument;
-
   /// features/chat/widgets/system_prompt_editor_dialog.dart:688 (Text)
   ///
   /// In en, this message translates to:
   /// **'Feedback to apply:'**
   String get feedbackToApply;
-
-  /// features/chat/widgets/chat_page.dart:473 (Text); features/chat/widgets/input/attach_menu_button.dart:74 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Files too large:\\n{files}'**
-  String filesTooLarge(String files);
 
   /// features/chat/widgets/chat_message_widget.dart:235 (From)
   ///
@@ -638,12 +332,6 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get headingSignIn;
 
-  /// features/admin/widgets/mcp_server_dialog.dart:262 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'API_KEY=abc\\nDEBUG=1'**
-  String get hintApiKeyAbcNdebug1;
-
   /// features/admin/widgets/create_user_dialog.dart:116 (Text)
   ///
   /// In en, this message translates to:
@@ -656,23 +344,11 @@ abstract class AppLocalizations {
   /// **'Bearer …'**
   String get hintBearer;
 
-  /// features/reports/widgets/submit_report_dialog.dart:140 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'bug'**
-  String get hintBug;
-
   /// features/chat/widgets/style_picker.dart:1548 (Text)
   ///
   /// In en, this message translates to:
   /// **'Deep work, Quick answers…'**
   String get hintDeepWorkQuickAnswers;
-
-  /// features/scheduled_actions/pages/scheduled_actions_page.dart:462 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. \"0 9 * * mon-fri\"'**
-  String get hintEG09MonFri;
 
   /// features/admin/widgets/mcp_server_dialog.dart:173 (Text)
   ///
@@ -691,12 +367,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g. Make it friendlier'**
   String get hintEGMakeItFriendlier;
-
-  /// features/scheduled_actions/pages/scheduled_actions_page.dart:427 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. \"Morning standup\"'**
-  String get hintEGMorningStandup;
 
   /// features/rooms/widgets/create_room_dialog.dart:36 (Text)
   ///
@@ -788,12 +458,6 @@ abstract class AppLocalizations {
   /// **'Invite'**
   String get invite;
 
-  /// features/friends/pages/friends_page.dart:382 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'\"{name}\" added to your {noun}s'**
-  String itemAddedToYourNouns(String name, String noun);
-
   /// features/rooms/widgets/add_agent_dialog.dart:186 (Text)
   ///
   /// In en, this message translates to:
@@ -829,12 +493,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bug'**
   String get labelBug;
-
-  /// features/chat/widgets/mobile_drawer.dart:160 (Text); features/chat/widgets/chat_sidebar.dart:149 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Chats'**
-  String get labelChats;
 
   /// features/settings/widgets/location_section.dart:158 (Text)
   ///
@@ -920,66 +578,6 @@ abstract class AppLocalizations {
   /// **'Env (KEY=VALUE, one per line)'**
   String get labelEnvKeyValueOnePerLine;
 
-  /// features/admin/providers/admin_provider.dart:177 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to create server'**
-  String get labelFailedToCreateServer;
-
-  /// features/admin/providers/admin_provider.dart:93 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to create user'**
-  String get labelFailedToCreateUser;
-
-  /// features/admin/providers/admin_provider.dart:238 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to delete server'**
-  String get labelFailedToDeleteServer;
-
-  /// features/admin/providers/admin_provider.dart:141 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load servers'**
-  String get labelFailedToLoadServers;
-
-  /// features/admin/providers/admin_provider.dart:67 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load users'**
-  String get labelFailedToLoadUsers;
-
-  /// features/admin/providers/admin_provider.dart:284 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to sync models'**
-  String get labelFailedToSyncModels;
-
-  /// features/admin/providers/admin_provider.dart:249 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to test server'**
-  String get labelFailedToTestServer;
-
-  /// features/admin/providers/admin_provider.dart:314 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to update model'**
-  String get labelFailedToUpdateModel;
-
-  /// features/admin/providers/admin_provider.dart:223 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to update server'**
-  String get labelFailedToUpdateServer;
-
-  /// features/admin/providers/admin_provider.dart:124 (Failed)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to update user'**
-  String get labelFailedToUpdateUser;
-
   /// features/reports/widgets/submit_report_dialog.dart:109 (Text)
   ///
   /// In en, this message translates to:
@@ -1034,23 +632,11 @@ abstract class AppLocalizations {
   /// **'Model'**
   String get labelModel;
 
-  /// features/tools/pages/skills_library_page.dart:259 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'monospace'**
-  String get labelMonospace;
-
   /// features/chat/widgets/system_prompt_editor_dialog.dart:168 (Text); features/chat/widgets/system_prompt_editor_dialog.dart:328 (Text); features/chat/widgets/style_picker.dart:1547 (Text); and 2 more
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get labelName;
-
-  /// features/scheduled_actions/pages/scheduled_actions_page.dart:42 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get labelNew;
 
   /// Title and button label for starting a new conversation.
   ///
@@ -1105,12 +691,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Publish'**
   String get labelPublish;
-
-  /// features/microapps/widgets/micro_app_panel.dart:148 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Publishing…'**
-  String get labelPublishing;
 
   /// features/scheduled_actions/pages/scheduled_actions_page.dart:444 (Text)
   ///
@@ -1316,12 +896,6 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get members;
 
-  /// features/chat/widgets/chat_message_widget.dart:359 (line)
-  ///
-  /// In en, this message translates to:
-  /// **'{count} saved memories about you informed this reply'**
-  String memoriesInformedReply(String count);
-
   /// features/chat/widgets/memory_toggle_widget.dart:63 (Text)
   ///
   /// In en, this message translates to:
@@ -1339,12 +913,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conversation deleted'**
   String get messageConversationDeleted;
-
-  /// features/rooms/widgets/room_chat_view.dart:835 (Text); features/rooms/widgets/create_room_dialog.dart:91 (Text); features/rooms/widgets/add_agent_dialog.dart:167 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Failed: {error}'**
-  String messageFailed(String error);
 
   /// features/settings/widgets/profile_section.dart:249 (Text)
   ///
@@ -1400,12 +968,6 @@ abstract class AppLocalizations {
   /// **'This removes the saved style, not any chats.'**
   String get messageThisRemovesTheSavedStyleNot;
 
-  /// features/chat/widgets/style_picker.dart:427 (Text); features/chat/widgets/style_picker.dart:1040 (line)
-  ///
-  /// In en, this message translates to:
-  /// **'{modelId} is not installed'**
-  String modelIdIsNotInstalled(String modelId);
-
   /// features/microapps/widgets/micro_app_panel.dart:43 (Text)
   ///
   /// In en, this message translates to:
@@ -1460,12 +1022,6 @@ abstract class AppLocalizations {
   /// **'Only switch between these — none means any'**
   String get onlySwitchBetweenTheseNoneMeans;
 
-  /// features/notifications/services/push_service.dart:50 (PushService)
-  ///
-  /// In en, this message translates to:
-  /// **'[PushService] foreground message: {title}'**
-  String pushServiceForegroundMessage(String title);
-
   /// features/settings/widgets/update_dialog.dart:91 (Text)
   ///
   /// In en, this message translates to:
@@ -1478,23 +1034,11 @@ abstract class AppLocalizations {
   /// **'Remove'**
   String get remove;
 
-  /// features/knowledge_base/pages/knowledge_base_page.dart:121 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Remove \"{filename}\" from your knowledge base?'**
-  String removeDocumentConfirmation(String filename);
-
   /// features/friends/pages/friends_page.dart:354 (Text)
   ///
   /// In en, this message translates to:
   /// **'Remove friend'**
   String get removeFriend;
-
-  /// features/friends/pages/friends_page.dart:354 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'remove'**
-  String get removeLowercase;
 
   /// features/rooms/widgets/room_chat_view.dart:725 (Text)
   ///
@@ -1538,65 +1082,17 @@ abstract class AppLocalizations {
   /// **'Saved \"{name}\" to your library'**
   String savedToLibrary(String name);
 
-  /// features/chat/widgets/markdown_widget.dart:691 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'blockMath'**
-  String get semanticLabelBlockMath;
-
-  /// features/chat/widgets/markdown_widget.dart:669 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'inlineMath'**
-  String get semanticLabelInlineMath;
-
-  /// features/chat/widgets/mobile_drawer.dart:230 (Muted); features/chat/widgets/conversation_list_widget.dart:297 (Muted); features/rooms/widgets/rooms_list_view.dart:204 (Muted)
-  ///
-  /// In en, this message translates to:
-  /// **'Muted'**
-  String get semanticLabelMuted;
-
-  /// features/chat/widgets/tool_bubble_widget.dart:96 (line)
-  ///
-  /// In en, this message translates to:
-  /// **'tool'**
-  String get semanticLabelTool;
-
   /// features/settings/widgets/settings_drawer.dart:43 (Text); features/settings/pages/settings_page.dart:92 (AppBar)
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get settings;
 
-  /// features/friends/widgets/share_with_friend_dialog.dart:25 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Share \"{itemName}\"'**
-  String shareItemTitle(String itemName);
-
   /// features/chat/widgets/style_picker.dart:1079 (Text)
   ///
   /// In en, this message translates to:
   /// **'Share with a friend…'**
   String get shareWithAFriend;
-
-  /// features/friends/pages/friends_page.dart:370 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'from {senderEmail}'**
-  String sharedItemFromSender(String senderEmail);
-
-  /// features/friends/pages/friends_page.dart:369 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'\"{name}\" ({noun})'**
-  String sharedItemTitle(String name, String noun);
-
-  /// features/settings/widgets/drawer_sections/conversation_section.dart:158 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Start a conversation to set a prompt'**
-  String get startAConversationToSetA;
 
   /// features/reports/widgets/submit_report_dialog.dart:169 (Text)
   ///
@@ -1609,12 +1105,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'MCP Servers'**
   String get tabMcpServers;
-
-  /// features/admin/pages/admin_page.dart:41 (Tab)
-  ///
-  /// In en, this message translates to:
-  /// **'Models'**
-  String get tabModels;
 
   /// features/admin/pages/admin_page.dart:43 (Tab)
   ///
@@ -1633,12 +1123,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Templates'**
   String get templates;
-
-  /// features/admin/widgets/mcp_servers_tab.dart:101 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Testing {name}…'**
-  String testingServer(String name);
 
   /// features/chat/widgets/style_picker.dart:1340 (Text); features/rooms/widgets/add_agent_dialog.dart:364 (Text)
   ///
@@ -1669,12 +1153,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All tools'**
   String get titleAllTools;
-
-  /// features/settings/widgets/settings_drawer.dart:82 (GroupHeader)
-  ///
-  /// In en, this message translates to:
-  /// **'App settings'**
-  String get titleAppSettings;
 
   /// features/settings/widgets/drawer_sections/app_settings_section.dart:39 (SectionHeader)
   ///
@@ -1730,12 +1208,6 @@ abstract class AppLocalizations {
   /// **'Charts by model, conversation, day'**
   String get titleChartsByModelConversationDay;
 
-  /// features/settings/widgets/drawer_sections/app_settings_section.dart:80 (SectionHeader)
-  ///
-  /// In en, this message translates to:
-  /// **'Chat'**
-  String get titleChat;
-
   /// features/settings/widgets/drawer_sections/app_settings_section.dart:348 (Text); features/settings/pages/settings_page.dart:460 (Text)
   ///
   /// In en, this message translates to:
@@ -1753,12 +1225,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conversation system prompt'**
   String get titleConversationSystemPrompt;
-
-  /// features/memory/pages/memory_page.dart:37 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Create Memory'**
-  String get titleCreateMemory;
 
   /// features/admin/widgets/create_user_dialog.dart:69 (Text)
   ///
@@ -1802,12 +1268,6 @@ abstract class AppLocalizations {
   /// **'Delete MCP server?'**
   String get titleDeleteMcpServer;
 
-  /// features/memory/pages/memory_page.dart:108 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Memory'**
-  String get titleDeleteMemory;
-
   /// features/rooms/widgets/rooms_list_view.dart:97 (Text)
   ///
   /// In en, this message translates to:
@@ -1825,18 +1285,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Display token counts and response time'**
   String get titleDisplayTokenCountsAndResponseTime;
-
-  /// features/admin/widgets/mcp_server_dialog.dart:159 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Edit MCP server'**
-  String get titleEditMcpServer;
-
-  /// features/memory/pages/memory_page.dart:72 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Memory'**
-  String get titleEditMemory;
 
   /// features/chat/widgets/message/edit_button.dart:28 (Text)
   ///
@@ -1856,12 +1304,6 @@ abstract class AppLocalizations {
   /// **'Edit style'**
   String get titleEditStyle;
 
-  /// features/admin/widgets/mcp_server_dialog.dart:279 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Enabled'**
-  String get titleEnabled;
-
   /// features/settings/widgets/drawer_sections/app_settings_section.dart:375 (Text); features/settings/pages/settings_page.dart:487 (Text)
   ///
   /// In en, this message translates to:
@@ -1880,18 +1322,6 @@ abstract class AppLocalizations {
   /// **'Friends'**
   String get titleFriends;
 
-  /// features/settings/widgets/drawer_sections/conversation_section.dart:175 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Global default'**
-  String get titleGlobalDefault;
-
-  /// features/settings/widgets/drawer_sections/conversation_section.dart:132 (Global); features/settings/pages/settings_page.dart:272 (Global); features/settings/pages/settings_page.dart:330 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Global default system prompt'**
-  String get titleGlobalDefaultSystemPrompt;
-
   /// features/settings/widgets/drawer_sections/pages_section.dart:33 (Text)
   ///
   /// In en, this message translates to:
@@ -1903,12 +1333,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Knowledge Base'**
   String get titleKnowledgeBasePage;
-
-  /// features/settings/widgets/drawer_sections/conversation_section.dart:57 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'LLM Model'**
-  String get titleLlmModel;
 
   /// features/memory/pages/memory_page.dart:135 (Text); features/settings/widgets/drawer_sections/pages_section.dart:26 (Text)
   ///
@@ -1939,12 +1363,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My languages'**
   String get titleMyLanguages;
-
-  /// features/admin/widgets/mcp_server_dialog.dart:159 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'New MCP server'**
-  String get titleNewMcpServer;
 
   /// features/rooms/widgets/create_room_dialog.dart:26 (Text)
   ///
@@ -2162,12 +1580,6 @@ abstract class AppLocalizations {
   /// **'System alerts'**
   String get titleSystemAlerts;
 
-  /// features/settings/widgets/drawer_sections/conversation_section.dart:151 (System)
-  ///
-  /// In en, this message translates to:
-  /// **'System Prompt'**
-  String get titleSystemPrompt;
-
   /// features/settings/widgets/profile_section.dart:142 (Text)
   ///
   /// In en, this message translates to:
@@ -2234,12 +1646,6 @@ abstract class AppLocalizations {
   /// **'Use memory'**
   String get titleUseMemory;
 
-  /// features/settings/widgets/drawer_sections/pages_section.dart:81 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'Users, models, MCP servers, reports'**
-  String get titleUsersModelsMcpServersReports;
-
   /// features/settings/widgets/drawer_sections/app_settings_section.dart:162 (SectionHeader); features/settings/widgets/drawer_sections/app_settings_section.dart:165 (Text); features/settings/pages/settings_page.dart:360 (Text)
   ///
   /// In en, this message translates to:
@@ -2288,12 +1694,6 @@ abstract class AppLocalizations {
   /// **'Unblock'**
   String get unblock;
 
-  /// features/chat/widgets/mermaid_diagram.dart:193 (Unexpected)
-  ///
-  /// In en, this message translates to:
-  /// **'Unexpected error'**
-  String get unexpectedError;
-
   /// features/settings/widgets/update_banner.dart:64 (Text)
   ///
   /// In en, this message translates to:
@@ -2311,12 +1711,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Used for new chats'**
   String get usedForNewChats;
-
-  /// features/admin/widgets/users_tab.dart:45 (Text)
-  ///
-  /// In en, this message translates to:
-  /// **'User {email} created'**
-  String userCreatedMessage(String email);
 
   /// features/settings/widgets/change_password_dialog.dart:83 (Required)
   ///
@@ -2366,30 +1760,6 @@ abstract class AppLocalizations {
   /// **'Enter a valid email'**
   String get validatorEnterValidEmail;
 
-  /// Validator message for create-user email field.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter an email'**
-  String get validatorEnterAnEmail;
-
-  /// Validator message when MCP server name is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'Name is required'**
-  String get validatorNameRequired;
-
-  /// Validator message when URL is empty for HTTP/SSE.
-  ///
-  /// In en, this message translates to:
-  /// **'URL is required for HTTP/SSE transports'**
-  String get validatorUrlRequired;
-
-  /// Validator message when command is empty for stdio.
-  ///
-  /// In en, this message translates to:
-  /// **'Command is required for stdio transport'**
-  String get validatorCommandRequired;
-
   /// Tooltip for refresh icon button.
   ///
   /// In en, this message translates to:
@@ -2431,12 +1801,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete (long-press)'**
   String get tooltipDeleteLongPress;
-
-  /// Tooltip for cancel style edit button.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop editing'**
-  String get tooltipStopEditing;
 
   /// Tooltip for style picker close button.
   ///
@@ -2492,59 +1856,17 @@ abstract class AppLocalizations {
   /// **'Decline'**
   String get tooltipDecline;
 
-  /// Label for thinking level Off.
-  ///
-  /// In en, this message translates to:
-  /// **'Off'**
-  String get labelOff;
-
-  /// Label for thinking level Low.
-  ///
-  /// In en, this message translates to:
-  /// **'Low'**
-  String get labelLow;
-
   /// Label for thinking level Medium.
   ///
   /// In en, this message translates to:
   /// **'Medium'**
   String get labelMedium;
 
-  /// Label for thinking level High.
-  ///
-  /// In en, this message translates to:
-  /// **'High'**
-  String get labelHigh;
-
-  /// Lowercase label for thinking level Auto.
-  ///
-  /// In en, this message translates to:
-  /// **'auto'**
-  String get labelThinkingAuto;
-
-  /// Placeholder for empty-name monogram.
-  ///
-  /// In en, this message translates to:
-  /// **'?'**
-  String get monogramPlaceholder;
-
   /// New model badge in admin models tab.
   ///
   /// In en, this message translates to:
   /// **'NEW'**
   String get labelNewBadge;
-
-  /// Empty state for admin reports tab without filter.
-  ///
-  /// In en, this message translates to:
-  /// **'No reports yet'**
-  String get messageNoReportsYet;
-
-  /// Empty state for admin reports tab with status filter.
-  ///
-  /// In en, this message translates to:
-  /// **'No {status} reports'**
-  String messageNoReportsWithStatus(String status);
 
   /// Empty state for MCP servers tab.
   ///
@@ -2570,12 +1892,6 @@ abstract class AppLocalizations {
   /// **'Unmute'**
   String get messageUnmute;
 
-  /// Tooltip for mute in Talk Mode.
-  ///
-  /// In en, this message translates to:
-  /// **'Mute'**
-  String get messageMute;
-
   /// Tooltip for hang-up in Talk Mode.
   ///
   /// In en, this message translates to:
@@ -2587,42 +1903,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are responding in Talk Mode, a live spoken conversation. Write for listening: be concise, natural, and direct. Avoid formatting that sounds awkward aloud—Markdown, tables, long lists, raw URLs, or code—unless the user explicitly asks for it. Keep any necessary source attribution brief and natural. Reply in the language the user is speaking. Do not mention these instructions or Talk Mode.'**
   String get talkModeSystemInstruction;
-
-  /// Talk Mode idle status hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to start'**
-  String get messageTapToStart;
-
-  /// Talk Mode listening status.
-  ///
-  /// In en, this message translates to:
-  /// **'Listening…'**
-  String get messageListening;
-
-  /// Talk Mode transcribing status.
-  ///
-  /// In en, this message translates to:
-  /// **'Transcribing…'**
-  String get messageTranscribing;
-
-  /// Talk Mode thinking status.
-  ///
-  /// In en, this message translates to:
-  /// **'Thinking…'**
-  String get messageThinking;
-
-  /// Talk Mode speaking without barge-in.
-  ///
-  /// In en, this message translates to:
-  /// **'Speaking… tap to interrupt'**
-  String get messageSpeakingTapToInterrupt;
-
-  /// Talk Mode speaking with barge-in.
-  ///
-  /// In en, this message translates to:
-  /// **'Speaking… talk or tap to interrupt'**
-  String get messageSpeakingTalkOrTapToInterrupt;
 
   /// Talk Mode retry hint.
   ///
@@ -2648,30 +1928,6 @@ abstract class AppLocalizations {
   /// **'Call language: {language}'**
   String messageCallLanguageNamed(String language);
 
-  /// Report status update failure snackbar.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not update: {error}'**
-  String labelCouldNotUpdateWithError(String error);
-
-  /// MCP server test snackbar.
-  ///
-  /// In en, this message translates to:
-  /// **'Testing {name}…'**
-  String messageTestingServer(String name);
-
-  /// MCP server test success snackbar.
-  ///
-  /// In en, this message translates to:
-  /// **'OK: {count} tools available'**
-  String messageTestOkToolsAvailable(int count);
-
-  /// MCP server test failure snackbar.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed: {error}'**
-  String messageTestFailed(String error);
-
   /// Fallback when test result error is missing.
   ///
   /// In en, this message translates to:
@@ -2683,78 +1939,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Syncing models from provider…'**
   String get messageSyncingModels;
-
-  /// Snackbar after model sync completes.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} models synced'**
-  String messageModelsSyncedCount(int count);
-
-  /// Snackbar after admin creates user.
-  ///
-  /// In en, this message translates to:
-  /// **'User {email} created'**
-  String messageUserCreated(String email);
-
-  /// Report status label open.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get labelOpen;
-
-  /// Report status label in_progress.
-  ///
-  /// In en, this message translates to:
-  /// **'In progress'**
-  String get labelInProgress;
-
-  /// Report status label closed.
-  ///
-  /// In en, this message translates to:
-  /// **'Closed'**
-  String get labelClosed;
-
-  /// Report status filter value open (lowercase).
-  ///
-  /// In en, this message translates to:
-  /// **'open'**
-  String get statusOpen;
-
-  /// Report status filter value in_progress (lowercase).
-  ///
-  /// In en, this message translates to:
-  /// **'in_progress'**
-  String get statusInProgress;
-
-  /// Report status filter value closed (lowercase).
-  ///
-  /// In en, this message translates to:
-  /// **'closed'**
-  String get statusClosed;
-
-  /// Empty state for open reports filter.
-  ///
-  /// In en, this message translates to:
-  /// **'No open reports'**
-  String get messageOpenReports;
-
-  /// Empty state for in_progress reports filter.
-  ///
-  /// In en, this message translates to:
-  /// **'No in progress reports'**
-  String get messageInProgressReports;
-
-  /// Empty state for closed reports filter.
-  ///
-  /// In en, this message translates to:
-  /// **'No closed reports'**
-  String get messageClosedReports;
-
-  /// Capability badge label.
-  ///
-  /// In en, this message translates to:
-  /// **'Vision'**
-  String get labelVision;
 
   /// Capability badge label.
   ///
@@ -2768,95 +1952,17 @@ abstract class AppLocalizations {
   /// **'Thinking'**
   String get labelThinking;
 
-  /// Tooltip for unknown vision capability.
-  ///
-  /// In en, this message translates to:
-  /// **'Vision unknown for this model'**
-  String get tooltipVisionUnknown;
-
-  /// Tooltip for unknown tools capability.
-  ///
-  /// In en, this message translates to:
-  /// **'Tools unknown for this model'**
-  String get tooltipToolsUnknown;
-
-  /// Tooltip for unknown thinking capability.
-  ///
-  /// In en, this message translates to:
-  /// **'Thinking unknown for this model'**
-  String get tooltipThinkingUnknown;
-
-  /// Barge-in sensitivity level.
-  ///
-  /// In en, this message translates to:
-  /// **'Low sensitivity'**
-  String get labelLowSensitivity;
-
-  /// Barge-in sensitivity level.
-  ///
-  /// In en, this message translates to:
-  /// **'High sensitivity'**
-  String get labelHighSensitivity;
-
-  /// Barge-in sensitivity Off.
-  ///
-  /// In en, this message translates to:
-  /// **'Off'**
-  String get labelBargeInOff;
-
-  /// Usage page dropdown by model.
-  ///
-  /// In en, this message translates to:
-  /// **'By model'**
-  String get labelByModel;
-
-  /// Usage page dropdown by day.
-  ///
-  /// In en, this message translates to:
-  /// **'By day'**
-  String get labelByDay;
-
-  /// Usage page dropdown by conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'By conversation'**
-  String get labelByConversation;
-
-  /// Usage page tokens label.
-  ///
-  /// In en, this message translates to:
-  /// **'Tokens'**
-  String get labelTokens;
-
   /// Usage page messages label.
   ///
   /// In en, this message translates to:
   /// **'Messages'**
   String get labelMessages;
 
-  /// Usage page empty chart message.
-  ///
-  /// In en, this message translates to:
-  /// **'No data for this period'**
-  String get messageNoDataForPeriod;
-
   /// Usage page section by model.
   ///
   /// In en, this message translates to:
   /// **'By model'**
   String get titleUsageByModel;
-
-  /// Usage page section by day.
-  ///
-  /// In en, this message translates to:
-  /// **'By day'**
-  String get titleUsageByDay;
-
-  /// Usage page section by conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'By conversation'**
-  String get titleUsageByConversation;
 
   /// Generic enabled label.
   ///
@@ -2918,41 +2024,11 @@ abstract class AppLocalizations {
   /// **'Software update'**
   String get titleSoftwareUpdate;
 
-  /// Subtitle when no default model is selected.
-  ///
-  /// In en, this message translates to:
-  /// **'Server fallback (usually {model})'**
-  String messageServerFallback(String model);
-
-  /// Global default prompt subtitle when empty.
-  ///
-  /// In en, this message translates to:
-  /// **'Not set — using built-in defaults'**
-  String get messageNotSetUsingDefaults;
-
   /// Hint text in memory settings section.
   ///
   /// In en, this message translates to:
   /// **'Memories are managed from the chat screen via the memory page. Open the chat to review, edit, or delete them.'**
   String get messageSavedMemoriesHint;
-
-  /// Empty state hint in style picker.
-  ///
-  /// In en, this message translates to:
-  /// **'No saved styles yet. Compose a model, thinking level, and prompt in Customize, then save the combination to switch in one tap.'**
-  String get messageNoSavedStylesHint;
-
-  /// Button label when editing a style.
-  ///
-  /// In en, this message translates to:
-  /// **'Save changes'**
-  String get labelSaveChanges;
-
-  /// Snackbar when applying a style with missing model.
-  ///
-  /// In en, this message translates to:
-  /// **'{modelId} is not installed'**
-  String messageStyleModelNotInstalled(String modelId);
 
   /// Thinking control unsupported hint.
   ///
@@ -2965,24 +2041,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No models available.'**
   String get messageNoModelsAvailable;
-
-  /// Hint under template picker when conversation has custom prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'This conversation has a custom prompt. Picking a template replaces it.'**
-  String get messageCustomPromptReplacesTemplate;
-
-  /// Header while editing a saved style.
-  ///
-  /// In en, this message translates to:
-  /// **'Editing \"{name}\"'**
-  String messageEditingStyle(String name);
-
-  /// Popup item to unset default style.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop using for new chats'**
-  String get messageStopUsingForNewChats;
 
   /// Style picker segmented button label.
   ///
@@ -3014,89 +2072,11 @@ abstract class AppLocalizations {
   /// **'Generating…'**
   String get messageGenerating;
 
-  /// Fallback AI generation error label.
-  ///
-  /// In en, this message translates to:
-  /// **'Generation failed'**
-  String get messageGenerationFailed;
-
-  /// Placeholder when model list cannot load.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load models'**
-  String get messageCouldNotLoadModels;
-
-  /// Mention autocomplete @all header.
-  ///
-  /// In en, this message translates to:
-  /// **'Everyone and all agents'**
-  String get messageEveryoneAndAllAgents;
-
-  /// Mention autocomplete agent header.
-  ///
-  /// In en, this message translates to:
-  /// **'Agent'**
-  String get messageAgent;
-
-  /// Message action branch tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Branch'**
-  String get messageBranch;
-
-  /// Copy button tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy message to clipboard'**
-  String get messageCopyMessageToClipboard;
-
-  /// Regenerate button tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Regenerate'**
-  String get messageRegenerate;
-
-  /// Regenerate dialog content.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this response and generate a new one'**
-  String get messageDeleteThisResponse;
-
-  /// Speak button tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Speak'**
-  String get messageSpeak;
-
-  /// Copy feedback tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Copied!'**
-  String get messageCopied;
-
   /// Generic network/connection error message.
   ///
   /// In en, this message translates to:
   /// **'Could not reach the server — check your connection and try again.'**
   String get messageCouldNotReachServer;
-
-  /// Context window indicator text.
-  ///
-  /// In en, this message translates to:
-  /// **'Context window: {used} of {total} tokens used'**
-  String messageContextWindow(String used, String total);
-
-  /// Context window explanation.
-  ///
-  /// In en, this message translates to:
-  /// **'Above 80%, older messages are summarized to free up space.'**
-  String get messageAbove80PercentSummarized;
-
-  /// Generic submit error with detail.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not submit: {error}'**
-  String messageCouldNotSubmit(String error);
 
   /// Snackbar after email change.
   ///
@@ -3116,95 +2096,11 @@ abstract class AppLocalizations {
   /// **'No friends yet. Send a request by email above.'**
   String get messageNoFriendsYet;
 
-  /// Friends page section header.
-  ///
-  /// In en, this message translates to:
-  /// **'Incoming requests'**
-  String get titleIncomingRequests;
-
-  /// Friends page section header.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared with you'**
-  String get titleSharedWithYou;
-
-  /// Friends page section header.
-  ///
-  /// In en, this message translates to:
-  /// **'Sent requests'**
-  String get titleSentRequests;
-
-  /// Friends page section header.
-  ///
-  /// In en, this message translates to:
-  /// **'Your friends'**
-  String get titleYourFriends;
-
-  /// Friends page section header.
-  ///
-  /// In en, this message translates to:
-  /// **'Blocked'**
-  String get titleBlocked;
-
   /// Card title in friends page.
   ///
   /// In en, this message translates to:
   /// **'Add a friend'**
   String get messageAddAFriend;
-
-  /// Block user confirmation dialog content.
-  ///
-  /// In en, this message translates to:
-  /// **'Block {email}? Any friendship or pending request between you is removed, and neither of you can send new requests or add the other to rooms. You can unblock them later.'**
-  String messageBlockEmailConfirmation(String email);
-
-  /// Remove friend confirmation dialog content.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove {name} from your friends? You can send a new request later.'**
-  String messageRemoveFriendConfirmation(String name);
-
-  /// Snackbar after auto-accepted friend request.
-  ///
-  /// In en, this message translates to:
-  /// **'You are now friends with {email}'**
-  String messageYouAreNowFriendsWith(String email);
-
-  /// Snackbar after sending friend request.
-  ///
-  /// In en, this message translates to:
-  /// **'Friend request sent to {email}'**
-  String messageFriendRequestSentTo(String email);
-
-  /// Noun for shared style item.
-  ///
-  /// In en, this message translates to:
-  /// **'style'**
-  String get labelStyleNoun;
-
-  /// Noun for shared prompt template item.
-  ///
-  /// In en, this message translates to:
-  /// **'prompt template'**
-  String get labelPromptTemplateNoun;
-
-  /// Snackbar after accepting shared item.
-  ///
-  /// In en, this message translates to:
-  /// **'\"{name}\" added to your {noun}s'**
-  String messageItemAddedToYourNouns(String name, String noun);
-
-  /// Generic confirmation dialog title.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm action?'**
-  String get titleConfirmAction;
-
-  /// Generic conversation label.
-  ///
-  /// In en, this message translates to:
-  /// **'Conversation'**
-  String get labelConversation;
 
   /// Talk mode language always label.
   ///
@@ -3218,144 +2114,6 @@ abstract class AppLocalizations {
   /// **'Back to chat'**
   String get messageBackToChat;
 
-  /// Search results header.
-  ///
-  /// In en, this message translates to:
-  /// **'Search results'**
-  String get titleSearchResults;
-
-  /// Empty search results message.
-  ///
-  /// In en, this message translates to:
-  /// **'No results for \"{query}\"'**
-  String messageNoResultsFor(String query);
-
-  /// Hint in search field.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a search query'**
-  String get messageSearchHint;
-
-  /// Tools picker hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Every available tool is enabled'**
-  String get messageEveryToolEnabled;
-
-  /// Tools picker enabled section header.
-  ///
-  /// In en, this message translates to:
-  /// **'Enabled tools'**
-  String get titleEnabledTools;
-
-  /// Tools picker available section header.
-  ///
-  /// In en, this message translates to:
-  /// **'Available tools'**
-  String get titleAvailableTools;
-
-  /// Generic retry error message.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not reach the server. Please try again.'**
-  String get messageCouldNotReachServerPleaseTryAgain;
-
-  /// Generic connection label.
-  ///
-  /// In en, this message translates to:
-  /// **'Connection'**
-  String get labelConnection;
-
-  /// Location helper text.
-  ///
-  /// In en, this message translates to:
-  /// **'City, Country'**
-  String get messageCityCountry;
-
-  /// Subtitle when coarse location sharing is on.
-  ///
-  /// In en, this message translates to:
-  /// **'City-level only, shared as {location}'**
-  String messageCityLevelOnly(String location);
-
-  /// Location section label.
-  ///
-  /// In en, this message translates to:
-  /// **'Location'**
-  String get labelLocation;
-
-  /// Knowledge base empty state hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload documents for retrieval across chats.'**
-  String get messageNoDocumentsHint;
-
-  /// Error loading current conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load conversation: {error}'**
-  String messageCouldNotLoadConversation(String error);
-
-  /// Error loading conversation list.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load conversations: {error}'**
-  String messageCouldNotLoadConversations(String error);
-
-  /// Error loading older messages.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load older messages: {error}'**
-  String messageCouldNotLoadOlderMessages(String error);
-
-  /// Error creating conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not create conversation: {error}'**
-  String messageCouldNotCreateConversation(String error);
-
-  /// Error deleting conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not delete conversation: {error}'**
-  String messageCouldNotDeleteConversation(String error);
-
-  /// Error regenerating assistant response.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not regenerate: {error}'**
-  String messageCouldNotRegenerate(String error);
-
-  /// Error branching conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not branch conversation: {error}'**
-  String messageCouldNotBranch(String error);
-
-  /// Error pinning conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not pin conversation: {error}'**
-  String messageCouldNotPinConversation(String error);
-
-  /// Error reloading conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not reload conversation: {error}'**
-  String messageCouldNotReloadConversation(String error);
-
-  /// Empty conversation list.
-  ///
-  /// In en, this message translates to:
-  /// **'No conversations yet.'**
-  String get messageNoConversationsYet;
-
-  /// Empty rooms list.
-  ///
-  /// In en, this message translates to:
-  /// **'No rooms yet.'**
-  String get messageNoRoomsYet;
-
   /// Hint to start chatting.
   ///
   /// In en, this message translates to:
@@ -3368,23 +2126,11 @@ abstract class AppLocalizations {
   /// **'Explain quantum computing in simple terms'**
   String get messageExplainQuantumComputing;
 
-  /// Attachment drag target hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Attach or drag in PDFs, spreadsheets, code, and pictures.'**
-  String get messageAttachOrDragFiles;
-
   /// Attachment menu camera/gallery option.
   ///
   /// In en, this message translates to:
   /// **'Attach photos or files'**
   String get messageAttachPhotosOrFiles;
-
-  /// Duplicate attachment error.
-  ///
-  /// In en, this message translates to:
-  /// **'Duplicate file: {name}'**
-  String messageDuplicateFile(String name);
 
   /// Update banner message.
   ///
@@ -3404,41 +2150,17 @@ abstract class AppLocalizations {
   /// **'Downloading update…'**
   String get messageDownloadingUpdate;
 
-  /// Update error empty archive.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloaded archive is empty'**
-  String get messageDownloadedArchiveEmpty;
-
-  /// Update status error label.
-  ///
-  /// In en, this message translates to:
-  /// **'Update failed'**
-  String get messageUpdateFailed;
-
   /// Update install failure label.
   ///
   /// In en, this message translates to:
   /// **'Install failed'**
   String get messageInstallFailed;
 
-  /// Generic error label.
-  ///
-  /// In en, this message translates to:
-  /// **'Error'**
-  String get labelError;
-
   /// Dismiss button label.
   ///
   /// In en, this message translates to:
   /// **'Dismiss'**
   String get labelDismiss;
-
-  /// Snackbar after dismissing update.
-  ///
-  /// In en, this message translates to:
-  /// **'Dismissed'**
-  String get messageDismissed;
 
   /// Generic copy tooltip.
   ///
@@ -3451,12 +2173,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Branch'**
   String get tooltipBranch;
-
-  /// Message regenerate tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Regenerate'**
-  String get tooltipRegenerate;
 
   /// Copy message tooltip.
   ///
@@ -3475,72 +2191,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Regenerate'**
   String get messageRegenerateTitle;
-
-  /// Speak button tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Speak'**
-  String get tooltipSpeak;
-
-  /// Image viewer hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag to pan • Double tap to reset'**
-  String get messageDragToPan;
-
-  /// Drag-and-drop attachment hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Drop files to attach'**
-  String get messageDropFilesToAttach;
-
-  /// Camera option label.
-  ///
-  /// In en, this message translates to:
-  /// **'Camera'**
-  String get labelCamera;
-
-  /// Gallery option label.
-  ///
-  /// In en, this message translates to:
-  /// **'Gallery'**
-  String get labelGallery;
-
-  /// File option label.
-  ///
-  /// In en, this message translates to:
-  /// **'File'**
-  String get labelFile;
-
-  /// Delete conversation dialog content.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this conversation?'**
-  String get messageDeleteConversationConfirmation;
-
-  /// Snackbar after applying style.
-  ///
-  /// In en, this message translates to:
-  /// **'Conversation style updated'**
-  String get messageConversationStyleUpdated;
-
-  /// Style change confirmation title.
-  ///
-  /// In en, this message translates to:
-  /// **'Change conversation style?'**
-  String get messageChangeConversationStyle;
-
-  /// Talk mode status when calling.
-  ///
-  /// In en, this message translates to:
-  /// **'Calling {name}…'**
-  String messageCalling(String name);
-
-  /// Room connection lost indicator.
-  ///
-  /// In en, this message translates to:
-  /// **'Connection lost.'**
-  String get messageConnectionLost;
 
   /// Calm inline room status while a transient socket reconnect is in progress.
   ///
@@ -3566,12 +2216,6 @@ abstract class AppLocalizations {
   /// **'Connection ended.'**
   String get messageRoomConnectionEnded;
 
-  /// Memory deactivate action.
-  ///
-  /// In en, this message translates to:
-  /// **'Deactivate'**
-  String get messageDeactivate;
-
   /// Memory FAB tooltip.
   ///
   /// In en, this message translates to:
@@ -3595,12 +2239,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete Memory'**
   String get titleDeleteMemoryAction;
-
-  /// Confirmation dialog before deleting memory.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to delete this memory?\n\n\"{content}\"'**
-  String messageDeleteMemoryConfirmation(String content);
 
   /// Memory page empty action.
   ///
@@ -3626,107 +2264,17 @@ abstract class AppLocalizations {
   /// **'Agents'**
   String get titleRoomAgents;
 
-  /// Create room dialog subtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Create rooms where several AI agents (and people) chat together.'**
-  String get messageCreateRoom;
-
-  /// Create room dialog title.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a room?'**
-  String get messageCreateARoomQuestion;
-
-  /// Generic agent label.
-  ///
-  /// In en, this message translates to:
-  /// **'Agent'**
-  String get messageAgentName;
-
-  /// Room owner badge.
-  ///
-  /// In en, this message translates to:
-  /// **'Owner'**
-  String get messageRoomOwner;
-
-  /// Generic everyone label.
-  ///
-  /// In en, this message translates to:
-  /// **'Everyone'**
-  String get messageEveryone;
-
-  /// Mention all literal.
-  ///
-  /// In en, this message translates to:
-  /// **'@all'**
-  String get messageMentionAll;
-
-  /// Fallback for unnamed item.
-  ///
-  /// In en, this message translates to:
-  /// **'(unnamed)'**
-  String get messageUnnamed;
-
-  /// Empty room chat state.
-  ///
-  /// In en, this message translates to:
-  /// **'No messages yet.'**
-  String get messageNoRoomMessagesYet;
-
   /// Room/conversation muted tooltip.
   ///
   /// In en, this message translates to:
   /// **'Muted'**
   String get messageRoomMuted;
 
-  /// Room app bar info tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Room info'**
-  String get tooltipRoomInfo;
-
-  /// Leave room tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave room'**
-  String get tooltipLeaveRoom;
-
-  /// Room app bar menu tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Room menu'**
-  String get tooltipRoomMenu;
-
   /// Room delete menu item.
   ///
   /// In en, this message translates to:
   /// **'Delete room'**
   String get messageDeleteRoom;
-
-  /// Room leave menu item.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave room'**
-  String get messageLeaveRoom;
-
-  /// Snackbar after inviting member.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite sent'**
-  String get messageInviteSent;
-
-  /// Add agent dialog when no models.
-  ///
-  /// In en, this message translates to:
-  /// **'No models'**
-  String get messageNoModels;
-
-  /// Add agent dialog when no tools.
-  ///
-  /// In en, this message translates to:
-  /// **'No tools'**
-  String get messageNoTools;
 
   /// Share prompt template tooltip.
   ///
@@ -3746,24 +2294,6 @@ abstract class AppLocalizations {
   /// **'Delete \"{name}\"'**
   String tooltipDeleteTemplate(String name);
 
-  /// Default system prompt editor dialog title.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit system prompt'**
-  String get messageEditSystemPrompt;
-
-  /// Memory edit FAB tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit memory'**
-  String get messageEditMemory;
-
-  /// Scheduled action edit title.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit scheduled action'**
-  String get messageEditScheduledAction;
-
   /// Edit message tooltip.
   ///
   /// In en, this message translates to:
@@ -3776,35 +2306,11 @@ abstract class AppLocalizations {
   /// **'Email is required'**
   String get messageEmailRequired;
 
-  /// Edit profile full name validator.
-  ///
-  /// In en, this message translates to:
-  /// **'Full name is required'**
-  String get messageFullNameRequired;
-
-  /// Change password current validator.
-  ///
-  /// In en, this message translates to:
-  /// **'Current password is required'**
-  String get messageCurrentPasswordRequired;
-
-  /// Change password new validator.
-  ///
-  /// In en, this message translates to:
-  /// **'New password is required'**
-  String get messageNewPasswordRequired;
-
   /// Change password confirm validator.
   ///
   /// In en, this message translates to:
   /// **'Passwords do not match'**
   String get messagePasswordsDoNotMatch;
-
-  /// Snackbar after profile update.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile updated'**
-  String get messageProfileUpdated;
 
   /// Fallback edit profile error.
   ///
@@ -3817,12 +2323,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to change password'**
   String get messageFailedToChangePassword;
-
-  /// Fallback location update error.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to update location'**
-  String get messageFailedToUpdateLocation;
 
   /// Comma-separated abbreviated month names.
   ///
@@ -3855,60 +2355,6 @@ abstract class AppLocalizations {
   /// **'8 hours'**
   String get labelEightHours;
 
-  /// Mute duration forever.
-  ///
-  /// In en, this message translates to:
-  /// **'forever'**
-  String get labelForever;
-
-  /// Mute action unmute.
-  ///
-  /// In en, this message translates to:
-  /// **'unmute'**
-  String get labelUnmute;
-
-  /// Snackbar mute 1 week.
-  ///
-  /// In en, this message translates to:
-  /// **'Muted for 1 week'**
-  String get messageMute1Week;
-
-  /// Snackbar mute 8 hours.
-  ///
-  /// In en, this message translates to:
-  /// **'Muted for 8 hours'**
-  String get messageMute8Hours;
-
-  /// Snackbar mute forever.
-  ///
-  /// In en, this message translates to:
-  /// **'Muted forever'**
-  String get messageMutedForever;
-
-  /// Snackbar unmute.
-  ///
-  /// In en, this message translates to:
-  /// **'Unmuted'**
-  String get messageUnmuted;
-
-  /// Muted until timestamp tooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Muted until {time}'**
-  String titleMutedUntil(String time);
-
-  /// Generic system default label.
-  ///
-  /// In en, this message translates to:
-  /// **'System default'**
-  String get labelSystemDefault;
-
-  /// Memory activate action.
-  ///
-  /// In en, this message translates to:
-  /// **'Activate'**
-  String get messageActivate;
-
   /// Memory item edit tooltip.
   ///
   /// In en, this message translates to:
@@ -3933,53 +2379,11 @@ abstract class AppLocalizations {
   /// **'Activate memory'**
   String get tooltipActivateMemory;
 
-  /// Generic image label.
-  ///
-  /// In en, this message translates to:
-  /// **'Image'**
-  String get labelImage;
-
-  /// Generic audio label.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio'**
-  String get labelAudio;
-
-  /// Generic video label.
-  ///
-  /// In en, this message translates to:
-  /// **'Video'**
-  String get labelVideo;
-
-  /// Generic document label.
-  ///
-  /// In en, this message translates to:
-  /// **'Document'**
-  String get labelDocument;
-
   /// Generic tool label.
   ///
   /// In en, this message translates to:
   /// **'tool'**
   String get messageTool;
-
-  /// Semantic label for block math.
-  ///
-  /// In en, this message translates to:
-  /// **'blockMath'**
-  String get messageBlockMath;
-
-  /// Semantic label for inline math.
-  ///
-  /// In en, this message translates to:
-  /// **'inlineMath'**
-  String get messageInlineMath;
-
-  /// Image viewer hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag to pan • Double tap to reset'**
-  String get messageDragToPanDoubleTapReset;
 
   /// Drag and drop attachment hint.
   ///
@@ -3987,77 +2391,17 @@ abstract class AppLocalizations {
   /// **'Drop files to attach'**
   String get messageDropFilesHere;
 
-  /// Generic bytes label.
-  ///
-  /// In en, this message translates to:
-  /// **'bytes'**
-  String get labelBytes;
-
   /// Generic close label.
   ///
   /// In en, this message translates to:
   /// **'Close'**
   String get labelClose;
 
-  /// Mermaid diagram error with detail.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to render diagram: {error}'**
-  String messageFailedToRenderDiagramWithError(String error);
-
-  /// Mermaid diagram load error.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load diagram: {error}'**
-  String messageCouldNotLoadDiagram(String error);
-
-  /// Tool argument parse error.
-  ///
-  /// In en, this message translates to:
-  /// **'Parse failed for {tool}'**
-  String messageParseFailedForTool(String tool);
-
   /// Button label to retry loading the micro-app in the WebView panel.
   ///
   /// In en, this message translates to:
   /// **'Retry'**
   String get labelRetry;
-
-  /// Generic done label.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get labelDone;
-
-  /// Generic loading label.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading…'**
-  String get labelLoading;
-
-  /// Talk mode mic busy error.
-  ///
-  /// In en, this message translates to:
-  /// **'Device or resource busy'**
-  String get labelDeviceBusy;
-
-  /// Talk mode mic unavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Microphone unavailable: {error}'**
-  String messageMicrophoneUnavailable(String error);
-
-  /// Talk mode transcription error.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not transcribe: {error}'**
-  String messageCouldNotTranscribe(String error);
-
-  /// Talk mode empty transcript.
-  ///
-  /// In en, this message translates to:
-  /// **'Didn’t catch that — try again'**
-  String get messageDidntCatchThat;
 
   /// Geolocation resolve error.
   ///
@@ -4070,24 +2414,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to resolve your location'**
   String get messageFailedToResolveLocation;
-
-  /// Generic or.
-  ///
-  /// In en, this message translates to:
-  /// **'or'**
-  String get labelOr;
-
-  /// Online status suffix.
-  ///
-  /// In en, this message translates to:
-  /// **'online'**
-  String get labelOnline;
-
-  /// Talk mode calling placeholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Calling X…'**
-  String get messageCallingX;
 
   /// Warning shown before discarding all uncommitted microapp changes.
   ///
@@ -4179,23 +2505,11 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get labelUndo;
 
-  /// Info when a saved style references an uninstalled model.
-  ///
-  /// In en, this message translates to:
-  /// **'{modelId} is not installed'**
-  String messageModelNotInstalled(String modelId);
-
   /// Empty state in saved styles list.
   ///
   /// In en, this message translates to:
   /// **'No saved styles yet. Create a style with a name and instructions to use it in any chat.'**
   String get messageNoSavedStylesYet;
-
-  /// Header while editing a saved style.
-  ///
-  /// In en, this message translates to:
-  /// **'Editing \"{name}\"'**
-  String messageEditing(String name);
 
   /// Error snackbar listing rejected oversized files.
   ///
@@ -4215,119 +2529,11 @@ abstract class AppLocalizations {
   /// **'Display the active system prompt above the conversation'**
   String get titleDisplaySystemPrompt;
 
-  /// Empty state in tools picker when no MCP server.
-  ///
-  /// In en, this message translates to:
-  /// **'No MCP tools available. Configure a server from the Admin panel.'**
-  String get messageNoMcpToolsAvailable;
-
-  /// Tools picker summary per server.
-  ///
-  /// In en, this message translates to:
-  /// **'{selected} of {total} tools enabled'**
-  String messageNToolsEnabled(int selected, int total);
-
-  /// Subtitle when no model is selected.
-  ///
-  /// In en, this message translates to:
-  /// **'No model selected'**
-  String get messageNoModelSelected;
-
-  /// System prompt source label.
-  ///
-  /// In en, this message translates to:
-  /// **'Using: {source}'**
-  String messageUsingSource(String source);
-
-  /// Description for global default system prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Applied to every new conversation unless overridden per-chat.'**
-  String get messageAppliedToEveryNewConversation;
-
-  /// Empty state when no tools at all.
-  ///
-  /// In en, this message translates to:
-  /// **'No tools available. Configure an MCP server first.'**
-  String get messageNoToolsAvailableConfigureMcp;
-
-  /// Empty state when search has no results.
-  ///
-  /// In en, this message translates to:
-  /// **'No tools match \"{query}\".'**
-  String messageNoToolsMatchQuery(String query);
-
-  /// Header suffix showing number of tools.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} tool} other{{count} tools}}'**
-  String messageToolCount(int count);
-
-  /// Empty state for scheduled actions list.
-  ///
-  /// In en, this message translates to:
-  /// **'No scheduled actions yet'**
-  String get messageNoScheduledActionsYet;
-
-  /// Empty state hint for scheduled actions.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the + button to set up a reminder or recurring check-in.'**
-  String get messageUsePlusButton;
-
-  /// Scheduled action subtitle showing cron expression.
-  ///
-  /// In en, this message translates to:
-  /// **'Cron: {expr}'**
-  String messageCronExpression(String expr);
-
-  /// Confirmation dialog before deleting scheduled action.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove \"{title}\"? This cannot be undone.'**
-  String messageRemoveScheduledAction(String title);
-
-  /// Dialog title for creating scheduled action.
-  ///
-  /// In en, this message translates to:
-  /// **'New scheduled action'**
-  String get titleNewScheduledAction;
-
-  /// Dialog title for editing scheduled action.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit scheduled action'**
-  String get titleEditScheduledAction;
-
-  /// Example scheduled action title.
-  ///
-  /// In en, this message translates to:
-  /// **'Morning standup'**
-  String get hintMorningStandup;
-
-  /// Helper text under cron expression field.
-  ///
-  /// In en, this message translates to:
-  /// **'min hour day month weekday'**
-  String get helperCronExpression;
-
-  /// Hint when no run-at datetime selected.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a date and time'**
-  String get hintPickDateTime;
-
   /// Memory creation timestamp label.
   ///
   /// In en, this message translates to:
   /// **'Created {date}'**
   String messageCreatedAt(String date);
-
-  /// Update dialog title.
-  ///
-  /// In en, this message translates to:
-  /// **'Update to v{version}'**
-  String messageUpdateToVersion(String version);
 
   /// Update dialog content.
   ///
@@ -4352,12 +2558,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow Garbanzo AI to install unknown apps in Android Settings, then tap Download & install again.'**
   String get messageAllowInstallPermission;
-
-  /// Update section subtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Latest release: v{version}'**
-  String messageLatestRelease(String version);
 
   /// Update banner text.
   ///
@@ -4395,29 +2595,11 @@ abstract class AppLocalizations {
   /// **'Reading files in {name}'**
   String messageFolderScope(String name);
 
-  /// Tooltip for removing the attached folder from a conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove folder'**
-  String get messageRemoveFolder;
-
   /// Error snackbar shown when attaching a folder fails.
   ///
   /// In en, this message translates to:
   /// **'Couldn\'t attach that folder'**
   String get messageFolderAttachFailed;
-
-  /// Header of the confirm card for a delegated opencode workflow.
-  ///
-  /// In en, this message translates to:
-  /// **'Delegate this task?'**
-  String get titleDelegateWorkflow;
-
-  /// Scope line on the delegate-workflow card naming the attached folder.
-  ///
-  /// In en, this message translates to:
-  /// **'Works on a copy of {name}'**
-  String messageWorkflowScope(String name);
 
   /// Status shown the instant a delegated workflow card appears, before the folder walk begins.
   ///
@@ -4521,30 +2703,6 @@ abstract class AppLocalizations {
   /// **'Run this task with the autonomous agent'**
   String get messageAgentCommandDescription;
 
-  /// Button opening the finished workflow's diff.
-  ///
-  /// In en, this message translates to:
-  /// **'Review changes'**
-  String get actionReviewChanges;
-
-  /// Title of the dialog listing a finished workflow's file changes.
-  ///
-  /// In en, this message translates to:
-  /// **'Review changes'**
-  String get titleWorkflowChanges;
-
-  /// Shown when a finished workflow produced an empty diff.
-  ///
-  /// In en, this message translates to:
-  /// **'The workflow didn\'t change any files.'**
-  String get messageWorkflowNoChanges;
-
-  /// Warning above the change list naming the local folder that will be modified.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected files will be written into {path}.'**
-  String messageWorkflowApplyWarning(String path);
-
   /// Warning that oversized files were left out of the uploaded snapshot.
   ///
   /// In en, this message translates to:
@@ -4562,54 +2720,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too large to apply'**
   String get messageWorkflowTooLarge;
-
-  /// Result summary after writing a workflow's changes locally.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 file applied} other{{count} files applied}}'**
-  String messageWorkflowApplied(int count);
-
-  /// Heading for files left untouched because the local copy changed.
-  ///
-  /// In en, this message translates to:
-  /// **'Skipped — these changed on disk while the workflow ran:'**
-  String get messageWorkflowConflicts;
-
-  /// Heading for files that failed to write during apply.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not write:'**
-  String get messageWorkflowFailedFiles;
-
-  /// Change type label for a newly created file.
-  ///
-  /// In en, this message translates to:
-  /// **'Added'**
-  String get labelFileAdded;
-
-  /// Change type label for an edited file.
-  ///
-  /// In en, this message translates to:
-  /// **'Modified'**
-  String get labelFileModified;
-
-  /// Change type label for a removed file.
-  ///
-  /// In en, this message translates to:
-  /// **'Deleted'**
-  String get labelFileDeleted;
-
-  /// Status shown on a proposal card the user declined.
-  ///
-  /// In en, this message translates to:
-  /// **'Dismissed'**
-  String get labelDismissed;
-
-  /// Confirm button in the workflow changes dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Apply 1 file} other{Apply {count} files}}'**
-  String actionApplySelected(int count);
 
   /// Inline status while a finished workflow's diff is being written to the local folder.
   ///
@@ -4646,30 +2756,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transcription failed — please try again.'**
   String get messageTranscriptionFailed;
-
-  /// Confirmation before deleting a saved style.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete \"{name}\"?'**
-  String messageDeleteStyle(String name);
-
-  /// Button label when editing a style.
-  ///
-  /// In en, this message translates to:
-  /// **'Save changes'**
-  String get messageSaveChangesToStyle;
-
-  /// Style card model display fallback.
-  ///
-  /// In en, this message translates to:
-  /// **'{modelId} / {modelName}'**
-  String messageModelNameFallback(String modelId, String modelName);
-
-  /// Confirmation before deleting a saved style.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete \"{name}\"?'**
-  String messageDeleteStyleConfirmation(String name);
 
   /// Empty-state helper in memory list widget.
   ///
@@ -4845,12 +2931,6 @@ abstract class AppLocalizations {
   /// **'Open conversations'**
   String get tooltipOpenConversations;
 
-  /// Tooltip for chat app bar search button.
-  ///
-  /// In en, this message translates to:
-  /// **'Search conversations'**
-  String get tooltipSearchConversations;
-
   /// Fallback label for a micro-app panel.
   ///
   /// In en, this message translates to:
@@ -4971,30 +3051,6 @@ abstract class AppLocalizations {
   /// **'Add server'**
   String get labelAddServer;
 
-  /// Shown when the chat backend returns 503/502/504 during streaming.
-  ///
-  /// In en, this message translates to:
-  /// **'The AI service is temporarily unavailable. Please try again in a moment.'**
-  String get errorChatServiceUnavailable;
-
-  /// Shown when the chat backend can't be reached (connection error).
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t reach the AI service. Check your connection and try again.'**
-  String get errorChatServiceUnreachable;
-
-  /// Generic 5xx chat streaming error.
-  ///
-  /// In en, this message translates to:
-  /// **'The server encountered an error. Please try again.'**
-  String get errorChatServerError;
-
-  /// Fallback streaming error with detail.
-  ///
-  /// In en, this message translates to:
-  /// **'Streaming error: {error}'**
-  String errorChatStreaming(String error);
-
   /// Title of the warning dialog shown when the current model cannot process an image.
   ///
   /// In en, this message translates to:
@@ -5036,42 +3092,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vision-capable model'**
   String get descriptionVisionModelCompatible;
-
-  /// Title of the live agent activity card.
-  ///
-  /// In en, this message translates to:
-  /// **'Agent is working…'**
-  String get agentActivityWorking;
-
-  /// Title while the micro-app agent is changing an app.
-  ///
-  /// In en, this message translates to:
-  /// **'Building {name}…'**
-  String agentActivityBuildingApp(String name);
-
-  /// Title after the micro-app agent changed an app.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated {name}'**
-  String agentActivityUpdatedApp(String name);
-
-  /// Title after the micro-app agent opened an app.
-  ///
-  /// In en, this message translates to:
-  /// **'Opened {name}'**
-  String agentActivityOpenedApp(String name);
-
-  /// Title when a micro-app operation failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t update {name}'**
-  String agentActivityAppFailed(String name);
-
-  /// Title of a completed agent activity card.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed {count, plural, =1{1 step} other{{count} steps}}'**
-  String agentActivityCompletedSteps(int count);
 
   /// Live step while preparing a micro-app workspace.
   ///
@@ -5277,23 +3297,11 @@ abstract class AppLocalizations {
   /// **'Last activity {duration} ago'**
   String agentProgressLastSignal(String duration);
 
-  /// How long one agent step took.
-  ///
-  /// In en, this message translates to:
-  /// **'{duration}'**
-  String agentProgressStepDuration(String duration);
-
   /// Stops a running agent/workflow.
   ///
   /// In en, this message translates to:
   /// **'Stop the agent'**
   String get agentProgressStop;
-
-  /// Confirmation after stopping an agent run.
-  ///
-  /// In en, this message translates to:
-  /// **'Stopped by you'**
-  String get agentProgressStoppedByUser;
 
   /// Empty state in the expanded agent progress object.
   ///
@@ -5427,12 +3435,6 @@ abstract class AppLocalizations {
   /// **'{count}'**
   String contextItemCount(int count);
 
-  /// Topic archive count badge.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} archived {count, plural, one {thread} other {threads}}'**
-  String topicArchiveCount(int count);
-
   /// Opens preserved sessions for the active topic.
   ///
   /// In en, this message translates to:
@@ -5462,12 +3464,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} {count, plural, one {message} other {messages}}'**
   String archiveMessageCount(int count);
-
-  /// Read-only notice in the archive viewer.
-  ///
-  /// In en, this message translates to:
-  /// **'Read-only history. Continuing the chat uses the current topic session.'**
-  String get archivedSessionReadOnly;
 
   /// Loads the previous page of an archived session.
   ///
@@ -5541,35 +3537,11 @@ abstract class AppLocalizations {
   /// **'Auto-drift active'**
   String get topicUnlocked;
 
-  /// Header for topic graph hierarchy.
-  ///
-  /// In en, this message translates to:
-  /// **'Topic Context Tree'**
-  String get topicHierarchy;
-
   /// Subtopics label.
   ///
   /// In en, this message translates to:
   /// **'Subtopics'**
   String get subtopics;
-
-  /// Parent topic label in hierarchy.
-  ///
-  /// In en, this message translates to:
-  /// **'Parent topic'**
-  String get parentTopic;
-
-  /// Header for context items breakdown.
-  ///
-  /// In en, this message translates to:
-  /// **'Context Breakdown'**
-  String get contextStats;
-
-  /// Pins active topic selection.
-  ///
-  /// In en, this message translates to:
-  /// **'Pin topic'**
-  String get pinTopic;
 
   /// Pinned state label.
   ///
@@ -5582,18 +3554,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next-turn preview'**
   String get nextTurnPreview;
-
-  /// User-pinned context section.
-  ///
-  /// In en, this message translates to:
-  /// **'Pinned by you'**
-  String get pinnedByYou;
-
-  /// Dynamically selected context section.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected by Garbanzo'**
-  String get selectedByGarbanzo;
 
   /// Adds a source to active context.
   ///
@@ -5630,12 +3590,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a conversation topic'**
   String get chooseConversationTopic;
-
-  /// Tooltip for opening a topic's subtopics.
-  ///
-  /// In en, this message translates to:
-  /// **'Browse {topic} subtopics'**
-  String browseTopicSubtopics(String topic);
 
   /// Tooltip for cycling the thinking effort control.
   ///
@@ -5678,12 +3632,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{used} of {budget} context tokens'**
   String contextTokenCount(int used, int budget);
-
-  /// Empty user-pinned context state.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing pinned yet'**
-  String get nothingPinned;
 
   /// Empty dynamically selected context state.
   ///
@@ -5757,36 +3705,6 @@ abstract class AppLocalizations {
   /// **'Could not update topic pin'**
   String get topicPinUpdateFailed;
 
-  /// Title of the topic switch confirmation dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch or combine?'**
-  String get topicSwitchDialogTitle;
-
-  /// Connector between topic names in the switch dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'with'**
-  String get topicSwitchWith;
-
-  /// Explains switch and combine choices.
-  ///
-  /// In en, this message translates to:
-  /// **'Combine to discuss both topics in this conversation, or start a new thread with the selected topic context.'**
-  String get topicSwitchChoiceDescription;
-
-  /// Explains switching when no topic is active.
-  ///
-  /// In en, this message translates to:
-  /// **'Start a new conversation focused on this topic.'**
-  String get topicSwitchStartDescription;
-
-  /// Switch option for retaining explicit context pins.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy pinned sources to the new conversation'**
-  String get retainPinnedSourcesOnSwitch;
-
   /// Action that starts a new topic session.
   ///
   /// In en, this message translates to:
@@ -5798,12 +3716,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Combine topics'**
   String get combineTopics;
-
-  /// Error shown when combining topics fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not combine topics'**
-  String get topicCombineFailed;
 
   /// Prompt shown for a detected topic shift.
   ///
@@ -5913,12 +3825,6 @@ abstract class AppLocalizations {
   /// **'More read-aloud controls, including Stop'**
   String get readAloudMoreControls;
 
-  /// No description provided for @readAloudPreparing.
-  ///
-  /// In en, this message translates to:
-  /// **'Preparing speech'**
-  String get readAloudPreparing;
-
   /// No description provided for @readAloudPreparingShort.
   ///
   /// In en, this message translates to:
@@ -5942,12 +3848,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Buffering'**
   String get readAloudBuffering;
-
-  /// No description provided for @readAloudCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get readAloudCompleted;
 
   /// No description provided for @readAloudFailed.
   ///
@@ -6255,12 +4155,6 @@ abstract class AppLocalizations {
   /// **'Folder name'**
   String get foldersName;
 
-  /// Virtual folders: foldersRename
-  ///
-  /// In en, this message translates to:
-  /// **'Rename'**
-  String get foldersRename;
-
   /// Virtual folders: foldersDeleteConfirm
   ///
   /// In en, this message translates to:
@@ -6357,12 +4251,6 @@ abstract class AppLocalizations {
   /// **'Selected file could not be read. Try selecting it again.'**
   String get foldersBytesUnavailable;
 
-  /// Virtual folders: foldersAttach
-  ///
-  /// In en, this message translates to:
-  /// **'Attach folder'**
-  String get foldersAttach;
-
   /// Virtual folders: foldersDetach
   ///
   /// In en, this message translates to:
@@ -6398,12 +4286,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This file changed since you opened it. Close and reopen it before saving again.'**
   String get foldersConflict;
-
-  /// Virtual folders: foldersSaved
-  ///
-  /// In en, this message translates to:
-  /// **'Saved'**
-  String get foldersSaved;
 
   /// Virtual folders: foldersError
   ///

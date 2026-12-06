@@ -15,7 +15,6 @@ class PushService {
 
   bool _initialized = false;
   bool _firebaseReady = false;
-  StreamSubscription<String>? _tokenRefreshSub;
   String? _registeredToken;
 
   /// Initialize Firebase and wire up token-refresh handling.
@@ -38,9 +37,7 @@ class PushService {
       return;
     }
 
-    _tokenRefreshSub = FirebaseMessaging.instance.onTokenRefresh.listen((
-      newToken,
-    ) async {
+    FirebaseMessaging.instance.onTokenRefresh.listen((newToken) async {
       debugPrint('[PushService] token refreshed');
       await _registerWithBackend(newToken);
     });
@@ -170,15 +167,5 @@ class PushService {
     if (Platform.isAndroid) return 'android';
     if (Platform.isIOS) return 'ios';
     return 'android';
-  }
-
-  @visibleForTesting
-  Future<void> disposeForTesting() async {
-    await _tokenRefreshSub?.cancel();
-    _tokenRefreshSub = null;
-    _initialized = false;
-    _firebaseReady = false;
-    _registeredToken = null;
-    await _pendingRouteController.close();
   }
 }

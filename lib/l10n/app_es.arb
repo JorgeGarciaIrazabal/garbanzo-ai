@@ -12,11 +12,8 @@
   "agents": "Agentes",
   "alwaysRespond": "Responder siempre",
   "apply": "Aplicar",
-  "attachedImageLabel": "Imagen adjunta: {name}",
   "authErrorIncorrectEmailOrPassword": "Correo o contraseña incorrectos",
   "autoJumpInWhenRelevantLlm": "Auto — intervenir cuando sea relevante (LLM)",
-  "autoLowercase": "auto",
-  "autoModel": "Auto",
   "block": "Bloquear",
   "blockLowercase": "bloquear",
   "blockSender": "Bloquear remitente",
@@ -27,79 +24,27 @@
   "clear": "Limpiar",
   "close": "Cerrar",
   "commitAndDeployToGithubPages": "Hacer commit y desplegar en GitHub Pages.",
-  "composeAStyle": "Componer un estilo",
   "confirm": "Confirmar",
-  "couldNotUpdate": "No se ha podido actualizar: {error}",
   "create": "Crear",
   "delete": "Eliminar",
   "deleteAgentConfirmation": "¿Eliminar el agente {name}? Esta acción no se puede deshacer.",
-  "deleteLowercase": "eliminar",
-  "deleteRoomConfirmation": "¿Eliminar \"{name}\"? Esta acción no se puede deshacer.",
-  "deleteStyleTitle": "¿Eliminar \"{name}\"?",
   "deleteTemplateTitle": "¿Eliminar \"{name}\"?",
   "discard": "Descartar",
   "downloadInstall": "Descargar e instalar",
   "edit": "editar",
   "editAgentTitle": "Editar agente",
   "editEllipsis": "Editar…",
-  "editTemplateTitle": "Editar \"{name}\"",
-  "errorWithDetails": "Error: {error}",
-  "failedToAcceptRequest": "Error al aceptar la solicitud",
-  "failedToAcceptShare": "Error al aceptar la compartición",
-  "failedToBlockUser": "Error al bloquear al usuario",
-  "failedToCreateMemory": "Error al crear el recuerdo",
-  "failedToCreateScheduledAction": "Error al crear la acción programada",
-  "failedToCreateTemplate": "Error al crear la plantilla",
-  "failedToDeactivateMemory": "Error al desactivar el recuerdo",
-  "failedToDeclineRequest": "Error al rechazar la solicitud",
-  "failedToDeclineShare": "Error al rechazar la compartición",
   "failedToDeleteAgent": "Error al eliminar el agente: {error}",
-  "failedToDeleteDocument": "Error al eliminar el documento",
-  "failedToDeleteRoom": "Error al eliminar la sala: {error}",
-  "failedToDeleteScheduledAction": "Error al eliminar la acción programada",
-  "failedToDeleteStyle": "Error al eliminar el estilo",
-  "failedToDeleteTemplate": "Error al eliminar la plantilla",
-  "failedToEditMessage": "Error al editar el mensaje: {error}",
-  "failedToLoadDocuments": "Error al cargar los documentos",
-  "failedToLoadFriends": "Error al cargar los amigos",
-  "failedToLoadMemories": "Error al cargar los recuerdos",
-  "failedToLoadModels": "Error al cargar los modelos",
-  "failedToLoadNotifications": "Error al cargar las notificaciones",
-  "failedToLoadScheduledActions": "Error al cargar las acciones programadas",
-  "failedToLoadStyles": "Error al cargar los estilos",
-  "failedToLoadSystemPrompts": "Error al cargar las instrucciones del sistema",
-  "failedToLoadTools": "Error al cargar las herramientas",
-  "failedToLoadUsage": "Error al cargar el uso",
-  "failedToRemoveFriend": "Error al eliminar al amigo",
   "failedToRemoveMember": "Error al eliminar el miembro: {error}",
-  "failedToRenderDiagram": "Error al renderizar el diagrama",
-  "failedToSaveDefaultPrompt": "Error al guardar la instrucción predeterminada",
-  "failedToSaveMemory": "Error al guardar el recuerdo: {error}",
-  "failedToSaveStyle": "Error al guardar el estilo",
-  "failedToSendFriendRequest": "Error al enviar la solicitud de amistad",
-  "failedToSendMessage": "Error al enviar el mensaje: {error}",
-  "failedToShare": "Error al compartir",
-  "failedToUnblockUser": "Error al desbloquear al usuario",
-  "failedToUpdateMemory": "Error al actualizar el recuerdo",
-  "failedToUpdateMemorySetting": "Error al actualizar el ajuste de recuerdos: {error}",
-  "failedToUpdateScheduledAction": "Error al actualizar la acción programada",
-  "failedToUpdateStyle": "Error al actualizar el estilo",
-  "failedToUpdateTemplate": "Error al actualizar la plantilla",
-  "failedToUploadDocument": "Error al subir el documento",
   "feedbackToApply": "Comentarios a aplicar:",
-  "filesTooLarge": "Archivos demasiado grandes:\n{files}",
   "fromYourKnowledgeBase": "De tu base de conocimientos",
   "headingSignIn": "Iniciar sesión",
-  "hintApiKeyAbcNdebug1": "API_KEY=abc\\nDEBUG=1",
   "hintAtLeast6Characters": "Al menos 6 caracteres",
   "hintBearer": "Bearer …",
-  "hintBug": "error",
   "hintDeepWorkQuickAnswers": "Trabajo profundo, respuestas rápidas…",
-  "hintEG09MonFri": "p. ej. \"0 9 * * mon-fri\"",
   "hintEGFilesystem": "p. ej. filesystem",
   "hintEGMadridSpain": "p. ej. Madrid, España",
   "hintEGMakeItFriendlier": "p. ej. Hazlo más amable",
-  "hintEGMorningStandup": "p. ej. \"Reunión diaria\"",
   "hintEGProductBrainstorm": "p. ej. Lluvia de ideas de producto",
   "hintEnterMemoryContent": "Introduce el contenido del recuerdo",
   "hintFriendExampleCom": "amigo@ejemplo.com",
@@ -115,14 +60,12 @@
   "hintYouExampleCom": "tu@ejemplo.com",
   "inactive": "Inactivo",
   "invite": "Invitar",
-  "itemAddedToYourNouns": "\"{name}\" se ha añadido a tus {noun}s",
   "labelAgentName": "Nombre del agente",
   "labelAll": "Todos",
   "labelAllLowercase": "todos",
   "labelArgsOnePerLine": "Args (uno por línea)",
   "labelAuthHeader": "Cabecera de autenticación",
   "labelBug": "Error",
-  "labelChats": "Chats",
   "labelCity": "Ciudad",
   "labelCommitMessageOptional": "Mensaje de commit (opcional)",
   "labelConfirmNewPassword": "Confirmar nueva contraseña",
@@ -137,16 +80,6 @@
   "labelDisabled": "Desactivado",
   "labelEmail": "Correo electrónico",
   "labelEnvKeyValueOnePerLine": "Env (KEY=VALUE, uno por línea)",
-  "labelFailedToCreateServer": "Error al crear el servidor",
-  "labelFailedToCreateUser": "Error al crear el usuario",
-  "labelFailedToDeleteServer": "Error al eliminar el servidor",
-  "labelFailedToLoadServers": "Error al cargar los servidores",
-  "labelFailedToLoadUsers": "Error al cargar los usuarios",
-  "labelFailedToSyncModels": "Error al sincronizar los modelos",
-  "labelFailedToTestServer": "Error al probar el servidor",
-  "labelFailedToUpdateModel": "Error al actualizar el modelo",
-  "labelFailedToUpdateServer": "Error al actualizar el servidor",
-  "labelFailedToUpdateUser": "Error al actualizar el usuario",
   "labelFeature": "Funcionalidad",
   "labelFullName": "Nombre completo",
   "labelFullNameOptional": "Nombre completo (opcional)",
@@ -156,9 +89,7 @@
   "labelLight": "Claro",
   "labelMarkAllRead": "Marcar todas como leídas",
   "labelModel": "Modelo",
-  "labelMonospace": "monoespaciado",
   "labelName": "Nombre",
-  "labelNew": "Nueva",
   "labelNewChat": "Nueva conversación",
   "labelNewPassword": "Nueva contraseña",
   "labelNewRoom": "Nueva sala",
@@ -168,7 +99,6 @@
   "labelPromptContent": "Contenido de la instrucción",
   "labelPromptTemplate": "Plantilla de instrucción",
   "labelPublish": "Publicar",
-  "labelPublishing": "Publicando…",
   "labelRecurring": "Recurrente",
   "labelRefine": "Refinar",
   "labelRooms": "Salas",
@@ -203,11 +133,9 @@
   "loadingPreferences": "Cargando preferencias…",
   "loadingTools": "Cargando herramientas…",
   "members": "Miembros",
-  "memoriesInformedReply": "{count} recuerdos guardados sobre ti han informado esta respuesta",
   "memory": "Recuerdo",
   "messageChangesReverted": "Cambios revertidos",
   "messageConversationDeleted": "Conversación eliminada",
-  "messageFailed": "Error: {error}",
   "messageFailedToRemoveProfilePicture": "Error al eliminar la foto de perfil",
   "messageFailedToUploadProfilePicture": "Error al subir la foto de perfil",
   "messagePasswordUpdated": "Contraseña actualizada",
@@ -217,7 +145,6 @@
   "messageStartAConversationFirst": "Empieza una conversación primero",
   "messageThanksYourReportWasSubmitted": "¡Gracias! Tu informe se ha enviado.",
   "messageThisRemovesTheSavedStyleNot": "Esto elimina el estilo guardado, no los chats.",
-  "modelIdIsNotInstalled": "{modelId} no está instalado",
   "noAppToDisplay": "No hay ninguna micro-app para mostrar",
   "noDailyData": "Sin datos diarios",
   "noDocumentsYet": "Aún no hay documentos",
@@ -227,12 +154,9 @@
   "ok": "Aceptar",
   "onMentionOnly": "Solo al mencionar @",
   "onlySwitchBetweenTheseNoneMeans": "Cambia solo entre estos; si no hay ninguno, permite cualquiera",
-  "pushServiceForegroundMessage": "[PushService] mensaje en primer plano: {title}",
   "releasePage": "Página de la versión",
   "remove": "Eliminar",
-  "removeDocumentConfirmation": "¿Eliminar \"{filename}\" de tu base de conocimientos?",
   "removeFriend": "Eliminar amigo",
-  "removeLowercase": "eliminar",
   "removeMemberFromRoomMessage": "¿Eliminar a {userId} de esta sala?",
   "retry": "Reintentar",
   "revert": "Revertir",
@@ -240,29 +164,18 @@
   "save": "Guardar",
   "saveAndRerun": "Guardar y volver a ejecutar",
   "savedToLibrary": "Se ha guardado \"{name}\" en tu biblioteca",
-  "semanticLabelBlockMath": "matemáticas en bloque",
-  "semanticLabelInlineMath": "matemáticas en línea",
-  "semanticLabelMuted": "Silenciado",
-  "semanticLabelTool": "herramienta",
   "settings": "Ajustes",
-  "shareItemTitle": "Compartir \"{itemName}\"",
   "shareWithAFriend": "Compartir con un amigo…",
-  "sharedItemFromSender": "de {senderEmail}",
-  "sharedItemTitle": "\"{name}\" ({noun})",
-  "startAConversationToSetA": "Empieza una conversación para establecer una instrucción",
   "submit": "Enviar",
   "tabMcpServers": "Servidores MCP",
-  "tabModels": "Modelos",
   "tabReports": "Informes",
   "tabUsers": "Usuarios",
   "templates": "Plantillas",
-  "testingServer": "Probando {name}…",
   "thinking": "Pensando",
   "titleAccountAndSystemNotifications": "Notificaciones de cuenta y sistema",
   "titleAdmin": "Admin",
   "titleAdminPrivileges": "Privilegios de administrador",
   "titleAllTools": "Todas las herramientas",
-  "titleAppSettings": "Ajustes de la app",
   "titleAppearance": "Apariencia",
   "titleAutoPlayResponses": "Reproducir respuestas automáticamente",
   "titleAutoSendAfterTranscription": "Enviar automáticamente tras transcribir",
@@ -272,11 +185,9 @@
   "titleBrowseAvailableMcpTools": "Explorar herramientas MCP disponibles",
   "titleChangePassword": "Cambiar contraseña",
   "titleChartsByModelConversationDay": "Gráficos por modelo, conversación y día",
-  "titleChat": "Chat",
   "titleChatResponses": "Respuestas del chat",
   "titleChoosePhoto": "Elegir foto",
   "titleConversationSystemPrompt": "Instrucción del sistema de la conversación",
-  "titleCreateMemory": "Crear recuerdo",
   "titleCreateUser": "Crear usuario",
   "titleCurrentVersion": "Versión actual",
   "titleDefaultModel": "Modelo predeterminado",
@@ -284,30 +195,22 @@
   "titleDeleteConversation": "¿Eliminar conversación?",
   "titleDeleteDocument": "Eliminar documento",
   "titleDeleteMcpServer": "¿Eliminar servidor MCP?",
-  "titleDeleteMemory": "Eliminar recuerdo",
   "titleDeleteRoom": "¿Eliminar sala?",
   "titleDeleteScheduledAction": "Eliminar acción programada",
   "titleDisplayTokenCountsAndResponseTime": "Mostrar tokens y tiempo de respuesta",
-  "titleEditMcpServer": "Editar servidor MCP",
-  "titleEditMemory": "Editar recuerdo",
   "titleEditMessage": "Editar mensaje",
   "titleEditProfile": "Editar perfil",
   "titleEditStyle": "Editar estilo",
-  "titleEnabled": "Activado",
   "titleFriendRequestsAndAccepts": "Solicitudes y aceptaciones de amistad",
   "titleFriendUpdates": "Actualizaciones de amigos",
   "titleFriends": "Amigos",
-  "titleGlobalDefault": "Valor global predeterminado",
-  "titleGlobalDefaultSystemPrompt": "Instrucción del sistema global predeterminada",
   "titleKnowledgeBase": "Base de conocimientos",
   "titleKnowledgeBasePage": "Base de Conocimientos",
-  "titleLlmModel": "Modelo LLM",
   "titleMemories": "Recuerdos",
   "titleMemoryKnowledgeBase": "Recuerdos y base de conocimientos",
   "titleModel": "Modelo",
   "titleModerator": "Moderador",
   "titleMyLanguages": "Mis idiomas",
-  "titleNewMcpServer": "Nuevo servidor MCP",
   "titleNewRoom": "Nueva sala",
   "titleNotifications": "Notificaciones",
   "titleOpenFullSettings": "Abrir ajustes completos",
@@ -344,7 +247,6 @@
   "titleStartAConversationToPickTools": "Empieza una conversación para elegir herramientas",
   "titleStartAConversationToToggleInjection": "Empieza una conversación para activar o desactivar la inyección",
   "titleSystemAlerts": "Alertas del sistema",
-  "titleSystemPrompt": "Instrucción del sistema",
   "titleTakePhoto": "Hacer foto",
   "titleTalkOverTheAiToInterrupt": "Habla por encima de la IA para interrumpir (modo conversación)",
   "titleTapToUpdateOrCorrect": "Toca para actualizar o corregir",
@@ -356,7 +258,6 @@
   "titleUseForNewChats": "Usar para chats nuevos",
   "titleUseKnowledgeBase": "Usar base de conocimientos",
   "titleUseMemory": "Usar recuerdos",
-  "titleUsersModelsMcpServersReports": "Usuarios, modelos, servidores MCP e informes",
   "titleVoice": "Voz",
   "titleVoiceInterruption": "Interrupción por voz",
   "titleWhatTheAssistantHasLearnedAbout": "Lo que el asistente ha aprendido sobre ti",
@@ -365,11 +266,9 @@
   "tryAgain": "Volver a intentar",
   "ttsSpeedValue": "{speed}x",
   "unblock": "Desbloquear",
-  "unexpectedError": "Error inesperado",
   "update": "Actualizar",
   "updateToVersion": "Actualizar a v{releaseVersion}",
   "usedForNewChats": "Usado para chats nuevos",
-  "userCreatedMessage": "Usuario {email} creado",
   "validationErrorRequired": "Obligatorio",
   "wantsToBeYourFriend": "quiere ser tu amigo",
   "showPassword": "Mostrar contraseña",
@@ -401,22 +300,6 @@
   "@validatorEnterValidEmail": {
     "description": "Validator message when email is invalid."
   },
-  "validatorEnterAnEmail": "Introduce un correo electrónico",
-  "@validatorEnterAnEmail": {
-    "description": "Validator message for create-user email field."
-  },
-  "validatorNameRequired": "El nombre es obligatorio",
-  "@validatorNameRequired": {
-    "description": "Validator message when MCP server name is empty."
-  },
-  "validatorUrlRequired": "Se requiere URL para los transportes HTTP/SSE",
-  "@validatorUrlRequired": {
-    "description": "Validator message when URL is empty for HTTP/SSE."
-  },
-  "validatorCommandRequired": "Se requiere comando para el transporte stdio",
-  "@validatorCommandRequired": {
-    "description": "Validator message when command is empty for stdio."
-  },
   "tooltipRefresh": "Actualizar",
   "@tooltipRefresh": {
     "description": "Tooltip for refresh icon button."
@@ -444,10 +327,6 @@
   "tooltipDeleteLongPress": "Eliminar (mantener pulsado)",
   "@tooltipDeleteLongPress": {
     "description": "Tooltip for delete button requiring long press."
-  },
-  "tooltipStopEditing": "Dejar de editar",
-  "@tooltipStopEditing": {
-    "description": "Tooltip for cancel style edit button."
   },
   "tooltipClosePanel": "Cerrar panel",
   "@tooltipClosePanel": {
@@ -485,46 +364,13 @@
   "@tooltipDecline": {
     "description": "Tooltip for decline friend request button."
   },
-  "labelOff": "Apagado",
-  "@labelOff": {
-    "description": "Label for thinking level Off."
-  },
-  "labelLow": "Bajo",
-  "@labelLow": {
-    "description": "Label for thinking level Low."
-  },
   "labelMedium": "Medio",
   "@labelMedium": {
     "description": "Label for thinking level Medium."
   },
-  "labelHigh": "Alto",
-  "@labelHigh": {
-    "description": "Label for thinking level High."
-  },
-  "labelThinkingAuto": "auto",
-  "@labelThinkingAuto": {
-    "description": "Lowercase label for thinking level Auto."
-  },
-  "monogramPlaceholder": "?",
-  "@monogramPlaceholder": {
-    "description": "Placeholder for empty-name monogram."
-  },
   "labelNewBadge": "NUEVO",
   "@labelNewBadge": {
     "description": "New model badge in admin models tab."
-  },
-  "messageNoReportsYet": "Aún no hay informes",
-  "@messageNoReportsYet": {
-    "description": "Empty state for admin reports tab without filter."
-  },
-  "messageNoReportsWithStatus": "No hay informes {status}",
-  "@messageNoReportsWithStatus": {
-    "description": "Empty state for admin reports tab with status filter.",
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
   },
   "messageNoMcpServersConfigured": "No hay servidores MCP configurados",
   "@messageNoMcpServersConfigured": {
@@ -542,10 +388,6 @@
   "@messageUnmute": {
     "description": "Tooltip for unmute in Talk Mode."
   },
-  "messageMute": "Silenciar micrófono",
-  "@messageMute": {
-    "description": "Tooltip for mute in Talk Mode."
-  },
   "messageEndCall": "Finalizar llamada",
   "@messageEndCall": {
     "description": "Tooltip for hang-up in Talk Mode."
@@ -553,30 +395,6 @@
   "talkModeSystemInstruction": "Estás respondiendo en el modo conversación, una conversación de voz en vivo. Escribe para ser escuchado: sé conciso, natural y directo. Evita formatos que suenen poco naturales en voz alta—Markdown, tablas, listas largas, URL completas o código—salvo que el usuario los pida explícitamente. Mantén breve y natural cualquier atribución de fuentes necesaria. Responde en el idioma que esté hablando el usuario. No menciones estas instrucciones ni el modo conversación.",
   "@talkModeSystemInstruction": {
     "description": "Ephemeral system instruction sent only with Talk Mode turns."
-  },
-  "messageTapToStart": "Toca para empezar",
-  "@messageTapToStart": {
-    "description": "Talk Mode idle status hint."
-  },
-  "messageListening": "Escuchando…",
-  "@messageListening": {
-    "description": "Talk Mode listening status."
-  },
-  "messageTranscribing": "Transcribiendo…",
-  "@messageTranscribing": {
-    "description": "Talk Mode transcribing status."
-  },
-  "messageThinking": "Pensando…",
-  "@messageThinking": {
-    "description": "Talk Mode thinking status."
-  },
-  "messageSpeakingTapToInterrupt": "Hablando… toca para interrumpir",
-  "@messageSpeakingTapToInterrupt": {
-    "description": "Talk Mode speaking without barge-in."
-  },
-  "messageSpeakingTalkOrTapToInterrupt": "Hablando… habla o toca para interrumpir",
-  "@messageSpeakingTalkOrTapToInterrupt": {
-    "description": "Talk Mode speaking with barge-in."
   },
   "messageTapCircleToRetry": "Toca el círculo para reintentar",
   "@messageTapCircleToRetry": {
@@ -599,42 +417,6 @@
       }
     }
   },
-  "labelCouldNotUpdateWithError": "No se ha podido actualizar: {error}",
-  "@labelCouldNotUpdateWithError": {
-    "description": "Report status update failure snackbar.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageTestingServer": "Probando {name}…",
-  "@messageTestingServer": {
-    "description": "MCP server test snackbar.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "messageTestOkToolsAvailable": "OK: {count} herramientas disponibles",
-  "@messageTestOkToolsAvailable": {
-    "description": "MCP server test success snackbar.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "messageTestFailed": "Error: {error}",
-  "@messageTestFailed": {
-    "description": "MCP server test failure snackbar.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "messageUnknownError": "error desconocido",
   "@messageUnknownError": {
     "description": "Fallback when test result error is missing."
@@ -642,64 +424,6 @@
   "messageSyncingModels": "Sincronizando modelos del proveedor…",
   "@messageSyncingModels": {
     "description": "Snackbar while models are syncing."
-  },
-  "messageModelsSyncedCount": "{count} modelos sincronizados",
-  "@messageModelsSyncedCount": {
-    "description": "Snackbar after model sync completes.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "messageUserCreated": "Usuario {email} creado",
-  "@messageUserCreated": {
-    "description": "Snackbar after admin creates user.",
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "labelOpen": "Abierto",
-  "@labelOpen": {
-    "description": "Report status label open."
-  },
-  "labelInProgress": "En curso",
-  "@labelInProgress": {
-    "description": "Report status label in_progress."
-  },
-  "labelClosed": "Cerrado",
-  "@labelClosed": {
-    "description": "Report status label closed."
-  },
-  "statusOpen": "abierto",
-  "@statusOpen": {
-    "description": "Report status filter value open (lowercase)."
-  },
-  "statusInProgress": "en_curso",
-  "@statusInProgress": {
-    "description": "Report status filter value in_progress (lowercase)."
-  },
-  "statusClosed": "cerrado",
-  "@statusClosed": {
-    "description": "Report status filter value closed (lowercase)."
-  },
-  "messageOpenReports": "No hay informes abiertos",
-  "@messageOpenReports": {
-    "description": "Empty state for open reports filter."
-  },
-  "messageInProgressReports": "No hay informes en curso",
-  "@messageInProgressReports": {
-    "description": "Empty state for in_progress reports filter."
-  },
-  "messageClosedReports": "No hay informes cerrados",
-  "@messageClosedReports": {
-    "description": "Empty state for closed reports filter."
-  },
-  "labelVision": "Visión",
-  "@labelVision": {
-    "description": "Capability badge label."
   },
   "labelTools": "Herramientas",
   "@labelTools": {
@@ -709,65 +433,13 @@
   "@labelThinking": {
     "description": "Capability badge label."
   },
-  "tooltipVisionUnknown": "Visión desconocida para este modelo",
-  "@tooltipVisionUnknown": {
-    "description": "Tooltip for unknown vision capability."
-  },
-  "tooltipToolsUnknown": "Herramientas desconocidas para este modelo",
-  "@tooltipToolsUnknown": {
-    "description": "Tooltip for unknown tools capability."
-  },
-  "tooltipThinkingUnknown": "Razonamiento desconocido para este modelo",
-  "@tooltipThinkingUnknown": {
-    "description": "Tooltip for unknown thinking capability."
-  },
-  "labelLowSensitivity": "Baja sensibilidad",
-  "@labelLowSensitivity": {
-    "description": "Barge-in sensitivity level."
-  },
-  "labelHighSensitivity": "Alta sensibilidad",
-  "@labelHighSensitivity": {
-    "description": "Barge-in sensitivity level."
-  },
-  "labelBargeInOff": "Apagado",
-  "@labelBargeInOff": {
-    "description": "Barge-in sensitivity Off."
-  },
-  "labelByModel": "Por modelo",
-  "@labelByModel": {
-    "description": "Usage page dropdown by model."
-  },
-  "labelByDay": "Por día",
-  "@labelByDay": {
-    "description": "Usage page dropdown by day."
-  },
-  "labelByConversation": "Por conversación",
-  "@labelByConversation": {
-    "description": "Usage page dropdown by conversation."
-  },
-  "labelTokens": "Tokens",
-  "@labelTokens": {
-    "description": "Usage page tokens label."
-  },
   "labelMessages": "Mensajes",
   "@labelMessages": {
     "description": "Usage page messages label."
   },
-  "messageNoDataForPeriod": "No hay datos para este periodo",
-  "@messageNoDataForPeriod": {
-    "description": "Usage page empty chart message."
-  },
   "titleUsageByModel": "Por modelo",
   "@titleUsageByModel": {
     "description": "Usage page section by model."
-  },
-  "titleUsageByDay": "Por día",
-  "@titleUsageByDay": {
-    "description": "Usage page section by day."
-  },
-  "titleUsageByConversation": "Por conversación",
-  "@titleUsageByConversation": {
-    "description": "Usage page section by conversation."
   },
   "labelEnabled": "Activado",
   "@labelEnabled": {
@@ -809,39 +481,9 @@
   "@titleSoftwareUpdate": {
     "description": "Settings page section label."
   },
-  "messageServerFallback": "Fallback del servidor (normalmente {model})",
-  "@messageServerFallback": {
-    "description": "Subtitle when no default model is selected.",
-    "placeholders": {
-      "model": {
-        "type": "String"
-      }
-    }
-  },
-  "messageNotSetUsingDefaults": "No establecido — usando valores predeterminados integrados",
-  "@messageNotSetUsingDefaults": {
-    "description": "Global default prompt subtitle when empty."
-  },
   "messageSavedMemoriesHint": "Los recuerdos se gestionan desde la pantalla de chat a través de la página de memoria. Abre el chat para revisarlos, editarlos o eliminarlos.",
   "@messageSavedMemoriesHint": {
     "description": "Hint text in memory settings section."
-  },
-  "messageNoSavedStylesHint": "Aún no hay estilos guardados. Compón un modelo, nivel de razonamiento e instrucción en Personalizar, luego guarda la combinación para cambiar en un toque.",
-  "@messageNoSavedStylesHint": {
-    "description": "Empty state hint in style picker."
-  },
-  "labelSaveChanges": "Guardar cambios",
-  "@labelSaveChanges": {
-    "description": "Button label when editing a style."
-  },
-  "messageStyleModelNotInstalled": "{modelId} no está instalado",
-  "@messageStyleModelNotInstalled": {
-    "description": "Snackbar when applying a style with missing model.",
-    "placeholders": {
-      "modelId": {
-        "type": "String"
-      }
-    }
   },
   "messageNotSupportedByThisModel": "No compatible con este modelo",
   "@messageNotSupportedByThisModel": {
@@ -850,23 +492,6 @@
   "messageNoModelsAvailable": "No hay modelos disponibles.",
   "@messageNoModelsAvailable": {
     "description": "Empty state when no models at all."
-  },
-  "messageCustomPromptReplacesTemplate": "Esta conversación tiene un prompt personalizado. Elegir una plantilla lo reemplaza.",
-  "@messageCustomPromptReplacesTemplate": {
-    "description": "Hint under template picker when conversation has custom prompt."
-  },
-  "messageEditingStyle": "Editando \"{name}\"",
-  "@messageEditingStyle": {
-    "description": "Header while editing a saved style.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "messageStopUsingForNewChats": "Dejar de usar para chats nuevos",
-  "@messageStopUsingForNewChats": {
-    "description": "Popup item to unset default style."
   },
   "labelCustomize": "Personalizar",
   "@labelCustomize": {
@@ -888,74 +513,9 @@
   "@messageGenerating": {
     "description": "Label shown while AI generates a prompt."
   },
-  "messageGenerationFailed": "Generación fallida",
-  "@messageGenerationFailed": {
-    "description": "Fallback AI generation error label."
-  },
-  "messageCouldNotLoadModels": "No se han podido cargar los modelos",
-  "@messageCouldNotLoadModels": {
-    "description": "Placeholder when model list cannot load."
-  },
-  "messageEveryoneAndAllAgents": "Todos y todos los agentes",
-  "@messageEveryoneAndAllAgents": {
-    "description": "Mention autocomplete @all header."
-  },
-  "messageAgent": "Agente",
-  "@messageAgent": {
-    "description": "Mention autocomplete agent header."
-  },
-  "messageBranch": "Rama",
-  "@messageBranch": {
-    "description": "Message action branch tooltip."
-  },
-  "messageCopyMessageToClipboard": "Copiar mensaje al portapapeles",
-  "@messageCopyMessageToClipboard": {
-    "description": "Copy button tooltip."
-  },
-  "messageRegenerate": "Regenerar",
-  "@messageRegenerate": {
-    "description": "Regenerate button tooltip."
-  },
-  "messageDeleteThisResponse": "Eliminar esta respuesta y generar una nueva",
-  "@messageDeleteThisResponse": {
-    "description": "Regenerate dialog content."
-  },
-  "messageSpeak": "Leer",
-  "@messageSpeak": {
-    "description": "Speak button tooltip."
-  },
-  "messageCopied": "¡Copiado!",
-  "@messageCopied": {
-    "description": "Copy feedback tooltip."
-  },
   "messageCouldNotReachServer": "No se pudo contactar al servidor — revisa tu conexión e inténtalo de nuevo.",
   "@messageCouldNotReachServer": {
     "description": "Generic network/connection error message."
-  },
-  "messageContextWindow": "Ventana de contexto: {used} de {total} tokens usados",
-  "@messageContextWindow": {
-    "description": "Context window indicator text.",
-    "placeholders": {
-      "used": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "messageAbove80PercentSummarized": "Por encima del 80%, los mensajes antiguos se resumen para liberar espacio.",
-  "@messageAbove80PercentSummarized": {
-    "description": "Context window explanation."
-  },
-  "messageCouldNotSubmit": "No se ha podido enviar: {error}",
-  "@messageCouldNotSubmit": {
-    "description": "Generic submit error with detail.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
   },
   "messageEmailUpdatedSignInAgain": "Correo electrónico actualizado. Vuelve a iniciar sesión con la nueva dirección.",
   "@messageEmailUpdatedSignInAgain": {
@@ -969,93 +529,9 @@
   "@messageNoFriendsYet": {
     "description": "Empty friends list hint."
   },
-  "titleIncomingRequests": "Solicitudes entrantes",
-  "@titleIncomingRequests": {
-    "description": "Friends page section header."
-  },
-  "titleSharedWithYou": "Compartido contigo",
-  "@titleSharedWithYou": {
-    "description": "Friends page section header."
-  },
-  "titleSentRequests": "Solicitudes enviadas",
-  "@titleSentRequests": {
-    "description": "Friends page section header."
-  },
-  "titleYourFriends": "Tus amigos",
-  "@titleYourFriends": {
-    "description": "Friends page section header."
-  },
-  "titleBlocked": "Bloqueados",
-  "@titleBlocked": {
-    "description": "Friends page section header."
-  },
   "messageAddAFriend": "Añadir un amigo",
   "@messageAddAFriend": {
     "description": "Card title in friends page."
-  },
-  "messageBlockEmailConfirmation": "¿Bloquear a {email}? Se elimina cualquier amistad o solicitud pendiente entre vosotros, y ninguno de los dos puede enviar nuevas solicitudes o añadir al otro a salas. Puedes desbloquearlo más tarde.",
-  "@messageBlockEmailConfirmation": {
-    "description": "Block user confirmation dialog content.",
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "messageRemoveFriendConfirmation": "¿Eliminar a {name} de tus amigos? Puedes enviar una nueva solicitud más tarde.",
-  "@messageRemoveFriendConfirmation": {
-    "description": "Remove friend confirmation dialog content.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "messageYouAreNowFriendsWith": "Ahora eres amigo de {email}",
-  "@messageYouAreNowFriendsWith": {
-    "description": "Snackbar after auto-accepted friend request.",
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "messageFriendRequestSentTo": "Solicitud de amistad enviada a {email}",
-  "@messageFriendRequestSentTo": {
-    "description": "Snackbar after sending friend request.",
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "labelStyleNoun": "estilo",
-  "@labelStyleNoun": {
-    "description": "Noun for shared style item."
-  },
-  "labelPromptTemplateNoun": "plantilla de instrucción",
-  "@labelPromptTemplateNoun": {
-    "description": "Noun for shared prompt template item."
-  },
-  "messageItemAddedToYourNouns": "\"{name}\" se ha añadido a tus {noun}s",
-  "@messageItemAddedToYourNouns": {
-    "description": "Snackbar after accepting shared item.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "noun": {
-        "type": "String"
-      }
-    }
-  },
-  "titleConfirmAction": "¿Confirmar acción?",
-  "@titleConfirmAction": {
-    "description": "Generic confirmation dialog title."
-  },
-  "labelConversation": "Conversación",
-  "@labelConversation": {
-    "description": "Generic conversation label."
   },
   "labelAlways": "Siempre",
   "@labelAlways": {
@@ -1065,153 +541,6 @@
   "@messageBackToChat": {
     "description": "App bar back label in some contexts."
   },
-  "titleSearchResults": "Resultados de búsqueda",
-  "@titleSearchResults": {
-    "description": "Search results header."
-  },
-  "messageNoResultsFor": "No hay resultados para \"{query}\"",
-  "@messageNoResultsFor": {
-    "description": "Empty search results message.",
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
-  "messageSearchHint": "Introduce una consulta de búsqueda",
-  "@messageSearchHint": {
-    "description": "Hint in search field."
-  },
-  "messageEveryToolEnabled": "Todas las herramientas disponibles están activadas",
-  "@messageEveryToolEnabled": {
-    "description": "Tools picker hint."
-  },
-  "titleEnabledTools": "Herramientas activadas",
-  "@titleEnabledTools": {
-    "description": "Tools picker enabled section header."
-  },
-  "titleAvailableTools": "Herramientas disponibles",
-  "@titleAvailableTools": {
-    "description": "Tools picker available section header."
-  },
-  "messageCouldNotReachServerPleaseTryAgain": "No se ha podido contactar con el servidor. Inténtalo de nuevo.",
-  "@messageCouldNotReachServerPleaseTryAgain": {
-    "description": "Generic retry error message."
-  },
-  "labelConnection": "Conexión",
-  "@labelConnection": {
-    "description": "Generic connection label."
-  },
-  "messageCityCountry": "Ciudad, País",
-  "@messageCityCountry": {
-    "description": "Location helper text."
-  },
-  "messageCityLevelOnly": "Solo a nivel de ciudad, compartido como {location}",
-  "@messageCityLevelOnly": {
-    "description": "Subtitle when coarse location sharing is on.",
-    "placeholders": {
-      "location": {
-        "type": "String"
-      }
-    }
-  },
-  "labelLocation": "Ubicación",
-  "@labelLocation": {
-    "description": "Location section label."
-  },
-  "messageNoDocumentsHint": "Sube documentos para recuperarlos en todos los chats.",
-  "@messageNoDocumentsHint": {
-    "description": "Knowledge base empty state hint."
-  },
-  "messageCouldNotLoadConversation": "No se ha podido cargar la conversación: {error}",
-  "@messageCouldNotLoadConversation": {
-    "description": "Error loading current conversation.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotLoadConversations": "No se han podido cargar las conversaciones: {error}",
-  "@messageCouldNotLoadConversations": {
-    "description": "Error loading conversation list.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotLoadOlderMessages": "No se han podido cargar mensajes anteriores: {error}",
-  "@messageCouldNotLoadOlderMessages": {
-    "description": "Error loading older messages.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotCreateConversation": "No se ha podido crear la conversación: {error}",
-  "@messageCouldNotCreateConversation": {
-    "description": "Error creating conversation.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotDeleteConversation": "No se ha podido eliminar la conversación: {error}",
-  "@messageCouldNotDeleteConversation": {
-    "description": "Error deleting conversation.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotRegenerate": "No se ha podido regenerar: {error}",
-  "@messageCouldNotRegenerate": {
-    "description": "Error regenerating assistant response.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotBranch": "No se ha podido ramificar la conversación: {error}",
-  "@messageCouldNotBranch": {
-    "description": "Error branching conversation.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotPinConversation": "No se ha podido fijar la conversación: {error}",
-  "@messageCouldNotPinConversation": {
-    "description": "Error pinning conversation.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotReloadConversation": "No se ha podido recargar la conversación: {error}",
-  "@messageCouldNotReloadConversation": {
-    "description": "Error reloading conversation.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageNoConversationsYet": "Aún no hay conversaciones.",
-  "@messageNoConversationsYet": {
-    "description": "Empty conversation list."
-  },
-  "messageNoRoomsYet": "Aún no hay salas.",
-  "@messageNoRoomsYet": {
-    "description": "Empty rooms list."
-  },
   "messageStartAConversation": "Iniciar una conversación",
   "@messageStartAConversation": {
     "description": "Hint to start chatting."
@@ -1220,22 +549,9 @@
   "@messageExplainQuantumComputing": {
     "description": "Chat input placeholder example."
   },
-  "messageAttachOrDragFiles": "Adjunta o arrastra PDFs, hojas de cálculo, código e imágenes.",
-  "@messageAttachOrDragFiles": {
-    "description": "Attachment drag target hint."
-  },
   "messageAttachPhotosOrFiles": "Adjuntar fotos o archivos",
   "@messageAttachPhotosOrFiles": {
     "description": "Attachment menu camera/gallery option."
-  },
-  "messageDuplicateFile": "Archivo duplicado: {name}",
-  "@messageDuplicateFile": {
-    "description": "Duplicate attachment error.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "messageNewerVersionAvailable": "Hay una versión más reciente disponible",
   "@messageNewerVersionAvailable": {
@@ -1249,29 +565,13 @@
   "@messageDownloadingUpdate": {
     "description": "Update status downloading label."
   },
-  "messageDownloadedArchiveEmpty": "El archivo descargado está vacío",
-  "@messageDownloadedArchiveEmpty": {
-    "description": "Update error empty archive."
-  },
-  "messageUpdateFailed": "Actualización fallida",
-  "@messageUpdateFailed": {
-    "description": "Update status error label."
-  },
   "messageInstallFailed": "Instalación fallida",
   "@messageInstallFailed": {
     "description": "Update install failure label."
   },
-  "labelError": "Error",
-  "@labelError": {
-    "description": "Generic error label."
-  },
   "labelDismiss": "Descartar",
   "@labelDismiss": {
     "description": "Dismiss button label."
-  },
-  "messageDismissed": "Descartado",
-  "@messageDismissed": {
-    "description": "Snackbar after dismissing update."
   },
   "tooltipCopy": "Copiar",
   "@tooltipCopy": {
@@ -1280,10 +580,6 @@
   "tooltipBranch": "Rama",
   "@tooltipBranch": {
     "description": "Message branch tooltip."
-  },
-  "tooltipRegenerate": "Regenerar",
-  "@tooltipRegenerate": {
-    "description": "Message regenerate tooltip."
   },
   "tooltipCopyMessage": "Copiar mensaje al portapapeles",
   "@tooltipCopyMessage": {
@@ -1296,55 +592,6 @@
   "messageRegenerateTitle": "Regenerar",
   "@messageRegenerateTitle": {
     "description": "Regenerate confirmation dialog title."
-  },
-  "tooltipSpeak": "Leer",
-  "@tooltipSpeak": {
-    "description": "Speak button tooltip."
-  },
-  "messageDragToPan": "Arrastra para desplazar • Doble toque para restablecer",
-  "@messageDragToPan": {
-    "description": "Image viewer hint."
-  },
-  "messageDropFilesToAttach": "Suelta archivos para adjuntar",
-  "@messageDropFilesToAttach": {
-    "description": "Drag-and-drop attachment hint."
-  },
-  "labelCamera": "Cámara",
-  "@labelCamera": {
-    "description": "Camera option label."
-  },
-  "labelGallery": "Galería",
-  "@labelGallery": {
-    "description": "Gallery option label."
-  },
-  "labelFile": "Archivo",
-  "@labelFile": {
-    "description": "File option label."
-  },
-  "messageDeleteConversationConfirmation": "¿Eliminar esta conversación?",
-  "@messageDeleteConversationConfirmation": {
-    "description": "Delete conversation dialog content."
-  },
-  "messageConversationStyleUpdated": "Estilo de conversación actualizado",
-  "@messageConversationStyleUpdated": {
-    "description": "Snackbar after applying style."
-  },
-  "messageChangeConversationStyle": "¿Cambiar el estilo de conversación?",
-  "@messageChangeConversationStyle": {
-    "description": "Style change confirmation title."
-  },
-  "messageCalling": "Llamando a {name}…",
-  "@messageCalling": {
-    "description": "Talk mode status when calling.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "messageConnectionLost": "Conexión perdida.",
-  "@messageConnectionLost": {
-    "description": "Room connection lost indicator."
   },
   "messageRoomReconnecting": "Reconectando…",
   "@messageRoomReconnecting": {
@@ -1362,10 +609,6 @@
   "@messageRoomConnectionEnded": {
     "description": "Inline room status when the server permanently closes the socket."
   },
-  "messageDeactivate": "Desactivar",
-  "@messageDeactivate": {
-    "description": "Memory deactivate action."
-  },
   "messageCreateMemory": "Crear recuerdo",
   "@messageCreateMemory": {
     "description": "Memory FAB tooltip."
@@ -1381,15 +624,6 @@
   "titleDeleteMemoryAction": "Eliminar recuerdo",
   "@titleDeleteMemoryAction": {
     "description": "Memory page delete title."
-  },
-  "messageDeleteMemoryConfirmation": "¿Seguro que quieres eliminar este recuerdo?\n\n\"{content}\"",
-  "@messageDeleteMemoryConfirmation": {
-    "description": "Confirmation dialog before deleting memory.",
-    "placeholders": {
-      "content": {
-        "type": "String"
-      }
-    }
   },
   "messageCreateNewMemory": "Crear nuevo recuerdo",
   "@messageCreateNewMemory": {
@@ -1407,73 +641,13 @@
   "@titleRoomAgents": {
     "description": "Room agents section header."
   },
-  "messageCreateRoom": "Crea salas donde varios agentes de IA (y personas) conversan juntos.",
-  "@messageCreateRoom": {
-    "description": "Create room dialog subtitle."
-  },
-  "messageCreateARoomQuestion": "¿Crear una sala?",
-  "@messageCreateARoomQuestion": {
-    "description": "Create room dialog title."
-  },
-  "messageAgentName": "Agente",
-  "@messageAgentName": {
-    "description": "Generic agent label."
-  },
-  "messageRoomOwner": "Propietario",
-  "@messageRoomOwner": {
-    "description": "Room owner badge."
-  },
-  "messageEveryone": "Todos",
-  "@messageEveryone": {
-    "description": "Generic everyone label."
-  },
-  "messageMentionAll": "@all",
-  "@messageMentionAll": {
-    "description": "Mention all literal."
-  },
-  "messageUnnamed": "(sin nombre)",
-  "@messageUnnamed": {
-    "description": "Fallback for unnamed item."
-  },
-  "messageNoRoomMessagesYet": "Aún no hay mensajes.",
-  "@messageNoRoomMessagesYet": {
-    "description": "Empty room chat state."
-  },
   "messageRoomMuted": "Silenciado",
   "@messageRoomMuted": {
     "description": "Room/conversation muted tooltip."
   },
-  "tooltipRoomInfo": "Información de la sala",
-  "@tooltipRoomInfo": {
-    "description": "Room app bar info tooltip."
-  },
-  "tooltipLeaveRoom": "Salir de la sala",
-  "@tooltipLeaveRoom": {
-    "description": "Leave room tooltip."
-  },
-  "tooltipRoomMenu": "Menú de la sala",
-  "@tooltipRoomMenu": {
-    "description": "Room app bar menu tooltip."
-  },
   "messageDeleteRoom": "Eliminar sala",
   "@messageDeleteRoom": {
     "description": "Room delete menu item."
-  },
-  "messageLeaveRoom": "Salir de la sala",
-  "@messageLeaveRoom": {
-    "description": "Room leave menu item."
-  },
-  "messageInviteSent": "Invitación enviada",
-  "@messageInviteSent": {
-    "description": "Snackbar after inviting member."
-  },
-  "messageNoModels": "Sin modelos",
-  "@messageNoModels": {
-    "description": "Add agent dialog when no models."
-  },
-  "messageNoTools": "Sin herramientas",
-  "@messageNoTools": {
-    "description": "Add agent dialog when no tools."
   },
   "tooltipSharePromptWithFriend": "Compartir \"{name}\" con un amigo",
   "@tooltipSharePromptWithFriend": {
@@ -1502,18 +676,6 @@
       }
     }
   },
-  "messageEditSystemPrompt": "Editar instrucción del sistema",
-  "@messageEditSystemPrompt": {
-    "description": "Default system prompt editor dialog title."
-  },
-  "messageEditMemory": "Editar recuerdo",
-  "@messageEditMemory": {
-    "description": "Memory edit FAB tooltip."
-  },
-  "messageEditScheduledAction": "Editar acción programada",
-  "@messageEditScheduledAction": {
-    "description": "Scheduled action edit title."
-  },
   "messageEditThisMessage": "Editar este mensaje y reejecutar la conversación desde aquí",
   "@messageEditThisMessage": {
     "description": "Edit message tooltip."
@@ -1522,25 +684,9 @@
   "@messageEmailRequired": {
     "description": "Edit profile email validator."
   },
-  "messageFullNameRequired": "El nombre completo es obligatorio",
-  "@messageFullNameRequired": {
-    "description": "Edit profile full name validator."
-  },
-  "messageCurrentPasswordRequired": "Se requiere la contraseña actual",
-  "@messageCurrentPasswordRequired": {
-    "description": "Change password current validator."
-  },
-  "messageNewPasswordRequired": "Se requiere una nueva contraseña",
-  "@messageNewPasswordRequired": {
-    "description": "Change password new validator."
-  },
   "messagePasswordsDoNotMatch": "Las contraseñas no coinciden",
   "@messagePasswordsDoNotMatch": {
     "description": "Change password confirm validator."
-  },
-  "messageProfileUpdated": "Perfil actualizado",
-  "@messageProfileUpdated": {
-    "description": "Snackbar after profile update."
   },
   "messageFailedToUpdateProfile": "Error al actualizar el perfil",
   "@messageFailedToUpdateProfile": {
@@ -1549,10 +695,6 @@
   "messageFailedToChangePassword": "Error al cambiar la contraseña",
   "@messageFailedToChangePassword": {
     "description": "Fallback change password error."
-  },
-  "messageFailedToUpdateLocation": "Error al actualizar la ubicación",
-  "@messageFailedToUpdateLocation": {
-    "description": "Fallback location update error."
   },
   "labelMonthNames": "ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,sept.,oct.,nov.,dic.",
   "@labelMonthNames": {
@@ -1590,47 +732,6 @@
   "@labelEightHours": {
     "description": "Mute duration 8 hours."
   },
-  "labelForever": "para siempre",
-  "@labelForever": {
-    "description": "Mute duration forever."
-  },
-  "labelUnmute": "desilenciar",
-  "@labelUnmute": {
-    "description": "Mute action unmute."
-  },
-  "messageMute1Week": "Silenciado durante 1 semana",
-  "@messageMute1Week": {
-    "description": "Snackbar mute 1 week."
-  },
-  "messageMute8Hours": "Silenciado durante 8 horas",
-  "@messageMute8Hours": {
-    "description": "Snackbar mute 8 hours."
-  },
-  "messageMutedForever": "Silenciado para siempre",
-  "@messageMutedForever": {
-    "description": "Snackbar mute forever."
-  },
-  "messageUnmuted": "Desilenciado",
-  "@messageUnmuted": {
-    "description": "Snackbar unmute."
-  },
-  "titleMutedUntil": "Silenciado hasta {time}",
-  "@titleMutedUntil": {
-    "description": "Muted until timestamp tooltip.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "labelSystemDefault": "Predeterminado del sistema",
-  "@labelSystemDefault": {
-    "description": "Generic system default label."
-  },
-  "messageActivate": "Activar",
-  "@messageActivate": {
-    "description": "Memory activate action."
-  },
   "tooltipEditMemory": "Editar recuerdo",
   "@tooltipEditMemory": {
     "description": "Memory item edit tooltip."
@@ -1647,114 +748,21 @@
   "@tooltipActivateMemory": {
     "description": "Memory item activate tooltip."
   },
-  "labelImage": "Imagen",
-  "@labelImage": {
-    "description": "Generic image label."
-  },
-  "labelAudio": "Audio",
-  "@labelAudio": {
-    "description": "Generic audio label."
-  },
-  "labelVideo": "Vídeo",
-  "@labelVideo": {
-    "description": "Generic video label."
-  },
-  "labelDocument": "Documento",
-  "@labelDocument": {
-    "description": "Generic document label."
-  },
   "messageTool": "herramienta",
   "@messageTool": {
     "description": "Generic tool label."
-  },
-  "messageBlockMath": "matemáticas en bloque",
-  "@messageBlockMath": {
-    "description": "Semantic label for block math."
-  },
-  "messageInlineMath": "matemáticas en línea",
-  "@messageInlineMath": {
-    "description": "Semantic label for inline math."
-  },
-  "messageDragToPanDoubleTapReset": "Arrastra para desplazar • Doble toque para restablecer",
-  "@messageDragToPanDoubleTapReset": {
-    "description": "Image viewer hint."
   },
   "messageDropFilesHere": "Suelta archivos para adjuntar",
   "@messageDropFilesHere": {
     "description": "Drag and drop attachment hint."
   },
-  "labelBytes": "bytes",
-  "@labelBytes": {
-    "description": "Generic bytes label."
-  },
   "labelClose": "Cerrar",
   "@labelClose": {
     "description": "Generic close label."
   },
-  "messageFailedToRenderDiagramWithError": "Error al renderizar el diagrama: {error}",
-  "@messageFailedToRenderDiagramWithError": {
-    "description": "Mermaid diagram error with detail.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotLoadDiagram": "No se ha podido cargar el diagrama: {error}",
-  "@messageCouldNotLoadDiagram": {
-    "description": "Mermaid diagram load error.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageParseFailedForTool": "Error al analizar {tool}",
-  "@messageParseFailedForTool": {
-    "description": "Tool argument parse error.",
-    "placeholders": {
-      "tool": {
-        "type": "String"
-      }
-    }
-  },
   "labelRetry": "Reintentar",
   "@labelRetry": {
-    "description": "Generic retry label."
-  },
-  "labelDone": "Hecho",
-  "@labelDone": {
-    "description": "Generic done label."
-  },
-  "labelLoading": "Cargando…",
-  "@labelLoading": {
-    "description": "Generic loading label."
-  },
-  "labelDeviceBusy": "Dispositivo o recurso ocupado",
-  "@labelDeviceBusy": {
-    "description": "Talk mode mic busy error."
-  },
-  "messageMicrophoneUnavailable": "Micrófono no disponible: {error}",
-  "@messageMicrophoneUnavailable": {
-    "description": "Talk mode mic unavailable.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageCouldNotTranscribe": "No se ha podido transcribir: {error}",
-  "@messageCouldNotTranscribe": {
-    "description": "Talk mode transcription error.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageDidntCatchThat": "No te he entendido — inténtalo de nuevo",
-  "@messageDidntCatchThat": {
-    "description": "Talk mode empty transcript."
+    "description": "Button label to retry loading the micro-app in the WebView panel."
   },
   "messageCouldNotResolveLocation": "No se ha podido determinar tu ubicación",
   "@messageCouldNotResolveLocation": {
@@ -1763,18 +771,6 @@
   "messageFailedToResolveLocation": "Error al determinar tu ubicación",
   "@messageFailedToResolveLocation": {
     "description": "Fallback geolocation error."
-  },
-  "labelOr": "o",
-  "@labelOr": {
-    "description": "Generic or."
-  },
-  "labelOnline": "en línea",
-  "@labelOnline": {
-    "description": "Online status suffix."
-  },
-  "messageCallingX": "Llamando a X…",
-  "@messageCallingX": {
-    "description": "Talk mode calling placeholder."
   },
   "messageRevertAllChangesWarning": "Descarta todos los cambios no confirmados en tu espacio de trabajo. Esto no se puede deshacer.",
   "@messageRevertAllChangesWarning": {
@@ -1851,27 +847,9 @@
   "@labelUndo": {
     "description": "Undo action label on snackbar."
   },
-  "messageModelNotInstalled": "{modelId} no está instalado",
-  "@messageModelNotInstalled": {
-    "description": "Info when a saved style references an uninstalled model.",
-    "placeholders": {
-      "modelId": {
-        "type": "String"
-      }
-    }
-  },
   "messageNoSavedStylesYet": "Aún no hay estilos guardados. Crea un estilo con nombre e instrucciones para usarlo en cualquier chat.",
   "@messageNoSavedStylesYet": {
     "description": "Empty state in saved styles list."
-  },
-  "messageEditing": "Editando \"{name}\"",
-  "@messageEditing": {
-    "description": "Header while editing a saved style.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "messageFilesTooLarge": "Archivos demasiado grandes:\n{files}",
   "@messageFilesTooLarge": {
@@ -1890,121 +868,11 @@
   "@titleDisplaySystemPrompt": {
     "description": "Subtitle for show-system-prompt toggle."
   },
-  "messageNoMcpToolsAvailable": "No hay herramientas MCP disponibles. Configura un servidor desde el panel de Admin.",
-  "@messageNoMcpToolsAvailable": {
-    "description": "Empty state in tools picker when no MCP server."
-  },
-  "messageNToolsEnabled": "{selected} de {total} herramientas activas",
-  "@messageNToolsEnabled": {
-    "description": "Tools picker summary per server.",
-    "placeholders": {
-      "selected": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "messageNoModelSelected": "Ningún modelo seleccionado",
-  "@messageNoModelSelected": {
-    "description": "Subtitle when no model is selected."
-  },
-  "messageUsingSource": "Usando: {source}",
-  "@messageUsingSource": {
-    "description": "System prompt source label.",
-    "placeholders": {
-      "source": {
-        "type": "String"
-      }
-    }
-  },
-  "messageAppliedToEveryNewConversation": "Se aplica a cada conversación nueva a menos que se anule por chat.",
-  "@messageAppliedToEveryNewConversation": {
-    "description": "Description for global default system prompt."
-  },
-  "messageNoToolsAvailableConfigureMcp": "No hay herramientas disponibles. Configura primero un servidor MCP.",
-  "@messageNoToolsAvailableConfigureMcp": {
-    "description": "Empty state when no tools at all."
-  },
-  "messageNoToolsMatchQuery": "Ninguna herramienta coincide con \"{query}\".",
-  "@messageNoToolsMatchQuery": {
-    "description": "Empty state when search has no results.",
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
-  "messageToolCount": "{count, plural, =1{{count} herramienta} other{{count} herramientas}}",
-  "@messageToolCount": {
-    "description": "Header suffix showing number of tools.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "messageNoScheduledActionsYet": "Aún no hay acciones programadas",
-  "@messageNoScheduledActionsYet": {
-    "description": "Empty state for scheduled actions list."
-  },
-  "messageUsePlusButton": "Usa el botón + para crear un recordatorio o una verificación recurrente.",
-  "@messageUsePlusButton": {
-    "description": "Empty state hint for scheduled actions."
-  },
-  "messageCronExpression": "Cron: {expr}",
-  "@messageCronExpression": {
-    "description": "Scheduled action subtitle showing cron expression.",
-    "placeholders": {
-      "expr": {
-        "type": "String"
-      }
-    }
-  },
-  "messageRemoveScheduledAction": "¿Eliminar \"{title}\"? Esto no se puede deshacer.",
-  "@messageRemoveScheduledAction": {
-    "description": "Confirmation dialog before deleting scheduled action.",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "titleNewScheduledAction": "Nueva acción programada",
-  "@titleNewScheduledAction": {
-    "description": "Dialog title for creating scheduled action."
-  },
-  "titleEditScheduledAction": "Editar acción programada",
-  "@titleEditScheduledAction": {
-    "description": "Dialog title for editing scheduled action."
-  },
-  "hintMorningStandup": "Reunión matutina",
-  "@hintMorningStandup": {
-    "description": "Example scheduled action title."
-  },
-  "helperCronExpression": "min hora día mes día_semana",
-  "@helperCronExpression": {
-    "description": "Helper text under cron expression field."
-  },
-  "hintPickDateTime": "Elige fecha y hora",
-  "@hintPickDateTime": {
-    "description": "Hint when no run-at datetime selected."
-  },
   "messageCreatedAt": "Creado {date}",
   "@messageCreatedAt": {
     "description": "Memory creation timestamp label.",
     "placeholders": {
       "date": {
-        "type": "String"
-      }
-    }
-  },
-  "messageUpdateToVersion": "Actualizar a v{version}",
-  "@messageUpdateToVersion": {
-    "description": "Update dialog title.",
-    "placeholders": {
-      "version": {
         "type": "String"
       }
     }
@@ -2034,15 +902,6 @@
   "messageAllowInstallPermission": "Permite que Garbanzo AI instale aplicaciones desconocidas en los ajustes de Android y vuelve a tocar Descargar e instalar.",
   "@messageAllowInstallPermission": {
     "description": "Instructions after opening Android's per-source package install permission."
-  },
-  "messageLatestRelease": "Última versión: v{version}",
-  "@messageLatestRelease": {
-    "description": "Update section subtitle.",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
   },
   "messageUpdateAvailable": "Garbanzo AI v{version} está disponible",
   "@messageUpdateAvailable": {
@@ -2083,26 +942,9 @@
       }
     }
   },
-  "messageRemoveFolder": "Quitar carpeta",
-  "@messageRemoveFolder": {
-    "description": "Tooltip for removing the attached folder from a conversation."
-  },
   "messageFolderAttachFailed": "No se pudo adjuntar esa carpeta",
   "@messageFolderAttachFailed": {
     "description": "Error snackbar shown when attaching a folder fails."
-  },
-  "titleDelegateWorkflow": "¿Delegar esta tarea?",
-  "@titleDelegateWorkflow": {
-    "description": "Header of the confirm card for a delegated opencode workflow."
-  },
-  "messageWorkflowScope": "Trabaja sobre una copia de {name}",
-  "@messageWorkflowScope": {
-    "description": "Scope line on the delegate-workflow card naming the attached folder.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "messageWorkflowStarting": "Iniciando…",
   "@messageWorkflowStarting": {
@@ -2136,12 +978,20 @@
   "messageWorkflowDone": "Tarea completada",
   "messageWorkflowViewResult": "Ver resultado",
   "messageWorkflowLoadFailed": "No se pudieron cargar los resultados. Inténtalo de nuevo.",
-  "@messageWorkflowLoadFailed": {"description": "Error recuperable al cargar los resultados del agente."},
-  "@messageWorkflowViewResult": {"description": "Abre el resultado del agente desde el aviso persistente."},
+  "@messageWorkflowLoadFailed": {
+    "description": "Error recuperable al cargar los resultados del agente."
+  },
+  "@messageWorkflowViewResult": {
+    "description": "Abre el resultado del agente desde el aviso persistente."
+  },
   "messageWorkflowDismissFailed": "No se pudo descartar el aviso. Inténtalo de nuevo.",
-  "@messageWorkflowDismissFailed": {"description": "Error al guardar el descarte del aviso."},
+  "@messageWorkflowDismissFailed": {
+    "description": "Error al guardar el descarte del aviso."
+  },
   "messageWorkflowNoReport": "No se generó ningún informe.",
-  "@messageWorkflowNoReport": {"description": "Resultado vacío de un agente detenido o fallido."},
+  "@messageWorkflowNoReport": {
+    "description": "Resultado vacío de un agente detenido o fallido."
+  },
   "@messageWorkflowDone": {
     "description": "Status when a delegated workflow completed successfully."
   },
@@ -2169,27 +1019,6 @@
   "@messageAgentCommandDescription": {
     "description": "Description of the /agent composer command."
   },
-  "actionReviewChanges": "Revisar cambios",
-  "@actionReviewChanges": {
-    "description": "Button opening the finished workflow's diff."
-  },
-  "titleWorkflowChanges": "Revisar cambios",
-  "@titleWorkflowChanges": {
-    "description": "Title of the dialog listing a finished workflow's file changes."
-  },
-  "messageWorkflowNoChanges": "La tarea no modificó ningún archivo.",
-  "@messageWorkflowNoChanges": {
-    "description": "Shown when a finished workflow produced an empty diff."
-  },
-  "messageWorkflowApplyWarning": "Los archivos seleccionados se escribirán en {path}.",
-  "@messageWorkflowApplyWarning": {
-    "description": "Warning above the change list naming the local folder that will be modified.",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "messageWorkflowFilesSkipped": "{count, plural, =1{1 archivo era demasiado grande para enviarlo: el agente no lo verá} other{{count} archivos eran demasiado grandes para enviarlos: el agente no los verá}}",
   "@messageWorkflowFilesSkipped": {
     "description": "Warning that oversized files were left out of the uploaded snapshot.",
@@ -2206,48 +1035,6 @@
   "messageWorkflowTooLarge": "Demasiado grande para aplicar",
   "@messageWorkflowTooLarge": {
     "description": "Subtitle for a change the server couldn't send back in full."
-  },
-  "messageWorkflowApplied": "{count, plural, =1{1 archivo aplicado} other{{count} archivos aplicados}}",
-  "@messageWorkflowApplied": {
-    "description": "Result summary after writing a workflow's changes locally.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "messageWorkflowConflicts": "Omitidos: cambiaron en el disco mientras la tarea se ejecutaba:",
-  "@messageWorkflowConflicts": {
-    "description": "Heading for files left untouched because the local copy changed."
-  },
-  "messageWorkflowFailedFiles": "No se pudo escribir:",
-  "@messageWorkflowFailedFiles": {
-    "description": "Heading for files that failed to write during apply."
-  },
-  "labelFileAdded": "Añadido",
-  "@labelFileAdded": {
-    "description": "Change type label for a newly created file."
-  },
-  "labelFileModified": "Modificado",
-  "@labelFileModified": {
-    "description": "Change type label for an edited file."
-  },
-  "labelFileDeleted": "Eliminado",
-  "@labelFileDeleted": {
-    "description": "Change type label for a removed file."
-  },
-  "labelDismissed": "Descartado",
-  "@labelDismissed": {
-    "description": "Status shown on a proposal card the user declined."
-  },
-  "actionApplySelected": "{count, plural, =1{Aplicar 1 archivo} other{Aplicar {count} archivos}}",
-  "@actionApplySelected": {
-    "description": "Confirm button in the workflow changes dialog.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "messageWorkflowApplying": "Aplicando cambios a tu carpeta…",
   "@messageWorkflowApplying": {
@@ -2278,42 +1065,8 @@
   "@messageTranscriptionFailed": {
     "description": "Generic transcription failure message."
   },
-  "messageDeleteStyle": "¿Eliminar \"{name}\"?",
-  "@messageDeleteStyle": {
-    "description": "Confirmation before deleting a saved style.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "messageSaveChangesToStyle": "Guardar cambios",
-  "@messageSaveChangesToStyle": {
-    "description": "Button label when editing a style."
-  },
-  "messageModelNameFallback": "{modelId} / {modelName}",
-  "@messageModelNameFallback": {
-    "description": "Style card model display fallback.",
-    "placeholders": {
-      "modelId": {
-        "type": "String"
-      },
-      "modelName": {
-        "type": "String"
-      }
-    }
-  },
   "@titleEditStyle": {
     "description": "Dialog title for editing a saved style."
-  },
-  "messageDeleteStyleConfirmation": "¿Eliminar \"{name}\"?",
-  "@messageDeleteStyleConfirmation": {
-    "description": "Confirmation before deleting a saved style.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "messageMemoriesStoreFactsHint": "Los recuerdos guardan datos importantes sobre ti\npara conversaciones más personalizadas",
   "@messageMemoriesStoreFactsHint": {
@@ -2460,10 +1213,6 @@
   "@tooltipOpenConversations": {
     "description": "Tooltip for chat app bar menu button."
   },
-  "tooltipSearchConversations": "Buscar conversaciones",
-  "@tooltipSearchConversations": {
-    "description": "Tooltip for chat app bar search button."
-  },
   "labelMicroApp": "Micro-app",
   "@labelMicroApp": {
     "description": "Fallback label for a micro-app panel."
@@ -2475,10 +1224,6 @@
   "messageMicroAppLoadFailed": "La vista previa no se cargó. El servidor de desarrollo puede estar arrancando, no ser accesible desde este dispositivo, o la app aún no existe en tu espacio de trabajo.",
   "@messageMicroAppLoadFailed": {
     "description": "Explanation shown under titleMicroAppLoadFailed in the WebView panel fallback."
-  },
-  "labelRetry": "Reintentar",
-  "@labelRetry": {
-    "description": "Button label to retry loading the micro-app in the WebView panel."
   },
   "tooltipReopenMicroAppPanel": "Reabrir el panel de la micro-app",
   "@tooltipReopenMicroAppPanel": {
@@ -2558,27 +1303,6 @@
   "@labelAddServer": {
     "description": "Button label to add a new personal MCP server."
   },
-  "errorChatServiceUnavailable": "El servicio de IA no está disponible temporalmente. Inténtalo de nuevo en un momento.",
-  "@errorChatServiceUnavailable": {
-    "description": "Shown when the chat backend returns 503/502/504 during streaming."
-  },
-  "errorChatServiceUnreachable": "No se pudo conectar con el servicio de IA. Revisa tu conexión e inténtalo de nuevo.",
-  "@errorChatServiceUnreachable": {
-    "description": "Shown when the chat backend can't be reached (connection error)."
-  },
-  "errorChatServerError": "El servidor tuvo un error. Inténtalo de nuevo.",
-  "@errorChatServerError": {
-    "description": "Generic 5xx chat streaming error."
-  },
-  "errorChatStreaming": "Error de transmisión: {error}",
-  "@errorChatStreaming": {
-    "description": "Fallback streaming error with detail.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "titleVisionModelWarning": "Elige un modelo Vision",
   "@titleVisionModelWarning": {
     "description": "Title of the warning dialog shown when the current model cannot process an image."
@@ -2587,7 +1311,9 @@
   "@messageVisionModelRequired": {
     "description": "Warning explaining that the current model cannot process the attached image.",
     "placeholders": {
-      "currentModel": {"type": "String"}
+      "currentModel": {
+        "type": "String"
+      }
     }
   },
   "messageVisionSettingsPreserved": "Solo cambia el modelo de esta conversación. Se mantienen el estilo elegido con sus instrucciones y ajustes, las herramientas y la imagen.",
@@ -2598,7 +1324,9 @@
   "@errorNoVisionModelAvailable": {
     "description": "Chat error when an image is sent but no compatible model is enabled.",
     "placeholders": {
-      "currentModel": {"type": "String"}
+      "currentModel": {
+        "type": "String"
+      }
     }
   },
   "titleVisionModelRecommended": "DeepSeek V4.1 Flash",
@@ -2613,156 +1341,220 @@
   "@descriptionVisionModelCompatible": {
     "description": "Tradeoff summary for a fallback Vision model choice."
   },
-  "agentActivityWorking": "El agente está trabajando…",
-  "@agentActivityWorking": {
-    "description": "Title of the live agent activity card."
-  },
-  "agentActivityBuildingApp": "Creando {name}…",
-  "@agentActivityBuildingApp": {
-    "description": "Title while the micro-app agent is changing an app.",
-    "placeholders": {"name": {"type": "String"}}
-  },
-  "agentActivityUpdatedApp": "Se actualizó {name}",
-  "@agentActivityUpdatedApp": {
-    "description": "Title after the micro-app agent changed an app.",
-    "placeholders": {"name": {"type": "String"}}
-  },
-  "agentActivityOpenedApp": "Se abrió {name}",
-  "@agentActivityOpenedApp": {
-    "description": "Title after the micro-app agent opened an app.",
-    "placeholders": {"name": {"type": "String"}}
-  },
-  "agentActivityAppFailed": "No se pudo actualizar {name}",
-  "@agentActivityAppFailed": {
-    "description": "Title when a micro-app operation failed.",
-    "placeholders": {"name": {"type": "String"}}
-  },
-  "agentActivityCompletedSteps": "{count, plural, =1{1 paso completado} other{{count} pasos completados}}",
-  "@agentActivityCompletedSteps": {
-    "description": "Title of a completed agent activity card.",
-    "placeholders": {"count": {"type": "int"}}
-  },
   "agentActivityPreparingApp": "Preparando {name}…",
   "@agentActivityPreparingApp": {
     "description": "Live step while preparing a micro-app workspace.",
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "agentActivityPreparedApp": "Se preparó {name}",
   "@agentActivityPreparedApp": {
     "description": "Completed step after preparing a micro-app workspace.",
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "agentActivityResearching": "Investigando información…",
-  "@agentActivityResearching": {"description": "Agent web-search activity."},
+  "@agentActivityResearching": {
+    "description": "Agent web-search activity."
+  },
   "agentActivityGatheringData": "Recopilando datos de las fuentes…",
-  "@agentActivityGatheringData": {"description": "Agent web-fetch activity."},
+  "@agentActivityGatheringData": {
+    "description": "Agent web-fetch activity."
+  },
   "agentActivityExploringFiles": "Explorando los archivos de la app…",
-  "@agentActivityExploringFiles": {"description": "Agent file-search activity."},
+  "@agentActivityExploringFiles": {
+    "description": "Agent file-search activity."
+  },
   "agentActivityReviewingFile": "Revisando {file}…",
   "@agentActivityReviewingFile": {
     "description": "Agent file-read activity.",
-    "placeholders": {"file": {"type": "String"}}
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
   },
   "agentActivityUpdatingFile": "Actualizando {file}…",
   "@agentActivityUpdatingFile": {
     "description": "Agent file-edit activity.",
-    "placeholders": {"file": {"type": "String"}}
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
   },
   "agentActivityCheckingApp": "Comprobando la app…",
-  "@agentActivityCheckingApp": {"description": "Agent validation activity."},
+  "@agentActivityCheckingApp": {
+    "description": "Agent validation activity."
+  },
   "agentActivityRunningStep": "Ejecutando un paso de compilación…",
-  "@agentActivityRunningStep": {"description": "Generic agent command activity."},
+  "@agentActivityRunningStep": {
+    "description": "Generic agent command activity."
+  },
   "agentActivityUsingTool": "Usando {name}…",
   "@agentActivityUsingTool": {
     "description": "Fallback agent tool activity.",
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "agentActivityTechnicalDetails": "Detalles técnicos",
-  "@agentActivityTechnicalDetails": {"description": "Button revealing raw tool activity."},
+  "@agentActivityTechnicalDetails": {
+    "description": "Button revealing raw tool activity."
+  },
   "agentActivityMicroApp": "micro-app",
-  "@agentActivityMicroApp": {"description": "Generic micro-app name."},
+  "@agentActivityMicroApp": {
+    "description": "Generic micro-app name."
+  },
   "agentActivityAppFiles": "los archivos de la app",
-  "@agentActivityAppFiles": {"description": "Generic target for file activity."},
+  "@agentActivityAppFiles": {
+    "description": "Generic target for file activity."
+  },
   "agentProgressReading": "Leyendo {target}",
   "@agentProgressReading": {
     "description": "Live agent step: opening a file.",
-    "placeholders": {"target": {"type": "String"}}
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
   },
   "agentProgressReadingGeneric": "Leyendo archivos",
-  "@agentProgressReadingGeneric": {"description": "Live agent step with no specific file known."},
+  "@agentProgressReadingGeneric": {
+    "description": "Live agent step with no specific file known."
+  },
   "agentProgressEditing": "Editando {target}",
   "@agentProgressEditing": {
     "description": "Live agent step: changing a file.",
-    "placeholders": {"target": {"type": "String"}}
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
   },
   "agentProgressEditingGeneric": "Haciendo cambios",
-  "@agentProgressEditingGeneric": {"description": "Live agent step with no specific file known."},
+  "@agentProgressEditingGeneric": {
+    "description": "Live agent step with no specific file known."
+  },
   "agentProgressRunning": "Ejecutando {target}",
   "@agentProgressRunning": {
     "description": "Live agent step: running a command.",
-    "placeholders": {"target": {"type": "String"}}
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
   },
   "agentProgressRunningGeneric": "Ejecutando un comando",
-  "@agentProgressRunningGeneric": {"description": "Live agent step with no specific command known."},
+  "@agentProgressRunningGeneric": {
+    "description": "Live agent step with no specific command known."
+  },
   "agentProgressSearching": "Buscando {target}",
   "@agentProgressSearching": {
     "description": "Live agent step: searching files or the web.",
-    "placeholders": {"target": {"type": "String"}}
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
   },
   "agentProgressSearchingGeneric": "Buscando",
-  "@agentProgressSearchingGeneric": {"description": "Live agent step with no specific query known."},
+  "@agentProgressSearchingGeneric": {
+    "description": "Live agent step with no specific query known."
+  },
   "agentProgressBuilding": "Trabajando en {target}",
   "@agentProgressBuilding": {
     "description": "Live agent step: a delegated build/app task.",
-    "placeholders": {"target": {"type": "String"}}
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
   },
   "agentProgressBuildingGeneric": "Trabajando en una app",
-  "@agentProgressBuildingGeneric": {"description": "Live agent step with no specific app known."},
+  "@agentProgressBuildingGeneric": {
+    "description": "Live agent step with no specific app known."
+  },
   "agentProgressThinking": "Pensando",
-  "@agentProgressThinking": {"description": "Live agent step: reasoning, no tool running."},
+  "@agentProgressThinking": {
+    "description": "Live agent step: reasoning, no tool running."
+  },
   "agentProgressStarting": "Preparándose",
-  "@agentProgressStarting": {"description": "Live agent step before any work has been observed."},
+  "@agentProgressStarting": {
+    "description": "Live agent step before any work has been observed."
+  },
   "agentProgressVerifying": "Comprobando el trabajo",
-  "@agentProgressVerifying": {"description": "Live agent step: running validation."},
+  "@agentProgressVerifying": {
+    "description": "Live agent step: running validation."
+  },
   "agentProgressDone": "Terminado",
-  "@agentProgressDone": {"description": "Agent run completed successfully."},
+  "@agentProgressDone": {
+    "description": "Agent run completed successfully."
+  },
   "agentProgressFailed": "Falló",
-  "@agentProgressFailed": {"description": "Agent run ended with an error."},
+  "@agentProgressFailed": {
+    "description": "Agent run ended with an error."
+  },
   "agentProgressCancelled": "Detenido",
-  "@agentProgressCancelled": {"description": "Agent run was stopped by the user."},
+  "@agentProgressCancelled": {
+    "description": "Agent run was stopped by the user."
+  },
   "agentProgressStepsSummary": "{count, plural, =1{1 paso} other{{count} pasos}}",
   "@agentProgressStepsSummary": {
     "description": "Count of completed steps in the collapsed agent progress object.",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "agentProgressElapsed": "{duration} transcurrido",
   "@agentProgressElapsed": {
     "description": "Time an agent run has been going.",
-    "placeholders": {"duration": {"type": "String"}}
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
   },
   "agentProgressQuiet": "En silencio desde hace {duration} — sigue trabajando, aún sin novedades.",
   "@agentProgressQuiet": {
     "description": "Shown when the agent has reported nothing for a while, so silence is not mistaken for a hang.",
-    "placeholders": {"duration": {"type": "String"}}
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
   },
   "agentProgressSignalNow": "Activo ahora",
-  "@agentProgressSignalNow": {"description": "Last agent signal was moments ago."},
+  "@agentProgressSignalNow": {
+    "description": "Last agent signal was moments ago."
+  },
   "agentProgressLastSignal": "Última actividad hace {duration}",
   "@agentProgressLastSignal": {
     "description": "How long since the agent last reported anything.",
-    "placeholders": {"duration": {"type": "String"}}
-  },
-  "agentProgressStepDuration": "{duration}",
-  "@agentProgressStepDuration": {
-    "description": "How long one agent step took.",
-    "placeholders": {"duration": {"type": "String"}}
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
   },
   "agentProgressStop": "Detener al agente",
-  "@agentProgressStop": {"description": "Stops a running agent/workflow."},
-  "agentProgressStoppedByUser": "Detenido por ti",
-  "@agentProgressStoppedByUser": {"description": "Confirmation after stopping an agent run."},
+  "@agentProgressStop": {
+    "description": "Stops a running agent/workflow."
+  },
   "agentProgressNoSteps": "Aún no hay pasos registrados",
-  "@agentProgressNoSteps": {"description": "Empty state in the expanded agent progress object."},
+  "@agentProgressNoSteps": {
+    "description": "Empty state in the expanded agent progress object."
+  },
   "messageResponseWaitingForConnection": "Se perdió la conexión. Tu respuesta sigue generándose; la añadiremos aquí cuando vuelvas a tener conexión.",
   "@messageResponseWaitingForConnection": {
     "description": "Chat status shown after the connection drops during an AI response."
@@ -2772,177 +1564,341 @@
     "description": "Chat status shown after reconnecting while waiting for the saved AI response."
   },
   "threads": "Hilos",
-  "@threads": {"description": "Conversation history navigation tab."},
+  "@threads": {
+    "description": "Conversation history navigation tab."
+  },
   "currentTopic": "Tema actual",
-  "@currentTopic": {"description": "Label for the currently active topic."},
+  "@currentTopic": {
+    "description": "Label for the currently active topic."
+  },
   "preparingContext": "Preparando contexto",
-  "@preparingContext": {"description": "Topic context preparation status."},
+  "@preparingContext": {
+    "description": "Topic context preparation status."
+  },
   "personal": "Personal",
-  "@personal": {"description": "History-derived topic discovery mode."},
+  "@personal": {
+    "description": "History-derived topic discovery mode."
+  },
   "explore": "Explorar",
-  "@explore": {"description": "Suggested topic discovery mode."},
+  "@explore": {
+    "description": "Suggested topic discovery mode."
+  },
   "somethingNew": "Algo nuevo",
-  "@somethingNew": {"description": "Starts a free-text Explore topic."},
+  "@somethingNew": {
+    "description": "Starts a free-text Explore topic."
+  },
   "allTopics": "Todos los temas",
-  "@allTopics": {"description": "Root topic breadcrumb."},
+  "@allTopics": {
+    "description": "Root topic breadcrumb."
+  },
   "topicEmpty": "Tus temas aparecerán a medida que sigas conversando.",
-  "@topicEmpty": {"description": "Empty personal topic discovery state."},
+  "@topicEmpty": {
+    "description": "Empty personal topic discovery state."
+  },
   "topicFocusHint": "Elige en qué debe centrarse Garbanzo",
-  "@topicFocusHint": {"description": "Hint for choosing a topic for a new conversation."},
+  "@topicFocusHint": {
+    "description": "Hint for choosing a topic for a new conversation."
+  },
   "subtopicIn": "Subtema de {parent}",
-  "@subtopicIn": {"description": "Promoted subtopic parent label.", "placeholders": {"parent": {"type": "String"}}},
+  "@subtopicIn": {
+    "description": "Promoted subtopic parent label.",
+    "placeholders": {
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
   "subtopicCount": "{count} subtemas",
-  "@subtopicCount": {"description": "Number of child topics.", "placeholders": {"count": {"type": "int"}}},
+  "@subtopicCount": {
+    "description": "Number of child topics.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "activeContext": "Contexto activo",
-  "@activeContext": {"description": "Current generation context panel title."},
+  "@activeContext": {
+    "description": "Current generation context panel title."
+  },
   "contextIncluded": "Qué incluye",
-  "@contextIncluded": {"description": "Heading for the expandable context contents sections."},
+  "@contextIncluded": {
+    "description": "Heading for the expandable context contents sections."
+  },
   "sourceTypeMemory": "Recuerdos",
-  "@sourceTypeMemory": {"description": "Context source type: memories."},
+  "@sourceTypeMemory": {
+    "description": "Context source type: memories."
+  },
   "sourceTypeMessage": "Mensajes",
-  "@sourceTypeMessage": {"description": "Context source type: messages."},
+  "@sourceTypeMessage": {
+    "description": "Context source type: messages."
+  },
   "sourceTypeHistory": "Historial",
-  "@sourceTypeHistory": {"description": "Context source type: history."},
+  "@sourceTypeHistory": {
+    "description": "Context source type: history."
+  },
   "sourceTypeKnowledge": "Conocimiento",
-  "@sourceTypeKnowledge": {"description": "Context source type: knowledge base."},
+  "@sourceTypeKnowledge": {
+    "description": "Context source type: knowledge base."
+  },
   "sourceTypeOther": "Otros",
-  "@sourceTypeOther": {"description": "Context source type: other."},
+  "@sourceTypeOther": {
+    "description": "Context source type: other."
+  },
   "contextItemCount": "{count}",
-  "@contextItemCount": {"description": "Context item count badge.", "placeholders": {"count": {"type": "int"}}},
-  "topicArchiveCount": "{count} {count, plural, one {hilo archivado} other {hilos archivados}}",
-  "@topicArchiveCount": {"description": "Topic archive count badge.", "placeholders": {"count": {"type": "int"}}},
+  "@contextItemCount": {
+    "description": "Context item count badge.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "earlierSessions": "Sesiones anteriores",
-  "@earlierSessions": {"description": "Opens preserved sessions for the active topic."},
+  "@earlierSessions": {
+    "description": "Opens preserved sessions for the active topic."
+  },
   "earlierSessionsDescription": "Abre una conversación anterior de este tema o continúa una sesión archivada.",
-  "@earlierSessionsDescription": {"description": "Explains the topic archive viewer."},
+  "@earlierSessionsDescription": {
+    "description": "Explains the topic archive viewer."
+  },
   "noEarlierSessions": "Todavía no hay sesiones anteriores para este tema.",
-  "@noEarlierSessions": {"description": "Empty state for topic archives."},
+  "@noEarlierSessions": {
+    "description": "Empty state for topic archives."
+  },
   "archivedSession": "Sesión archivada",
-  "@archivedSession": {"description": "Title for one preserved primary-chat session."},
+  "@archivedSession": {
+    "description": "Title for one preserved primary-chat session."
+  },
   "archiveMessageCount": "{count} {count, plural, one {mensaje} other {mensajes}}",
-  "@archiveMessageCount": {"description": "Message count for an archived topic session.", "placeholders": {"count": {"type": "int"}}},
-  "archivedSessionReadOnly": "Historial de solo lectura. Para continuar el chat se usa la sesión del tema actual.",
-  "@archivedSessionReadOnly": {"description": "Read-only notice in the archive viewer."},
+  "@archiveMessageCount": {
+    "description": "Message count for an archived topic session.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "loadOlderMessages": "Cargar mensajes anteriores",
-  "@loadOlderMessages": {"description": "Loads the previous page of an archived session."},
+  "@loadOlderMessages": {
+    "description": "Loads the previous page of an archived session."
+  },
   "archiveLoadFailed": "No se pudo cargar esta sesión anterior.",
-  "@archiveLoadFailed": {"description": "Error shown when an archived topic session cannot load."},
+  "@archiveLoadFailed": {
+    "description": "Error shown when an archived topic session cannot load."
+  },
   "archiveSpeakerYou": "Tú",
-  "@archiveSpeakerYou": {"description": "User speaker label in an archived session."},
+  "@archiveSpeakerYou": {
+    "description": "User speaker label in an archived session."
+  },
   "archiveSpeakerGarbanzo": "Garbanzo",
-  "@archiveSpeakerGarbanzo": {"description": "Assistant speaker label in an archived session."},
+  "@archiveSpeakerGarbanzo": {
+    "description": "Assistant speaker label in an archived session."
+  },
   "topicSwitchFailed": "No se pudo iniciar la conversación del tema",
-  "@topicSwitchFailed": {"description": "Error message when topic switch fails."},
+  "@topicSwitchFailed": {
+    "description": "Error message when topic switch fails."
+  },
   "redirect": "Cambiar tema",
   "topicGraphRoot": "Raíz del mapa de temas",
-  "@topicGraphRoot": {"description": "Root label in the active topic hierarchy."},
+  "@topicGraphRoot": {
+    "description": "Root label in the active topic hierarchy."
+  },
   "changeTopicFocus": "Cambiar el tema activo:",
-  "@changeTopicFocus": {"description": "Label beside the topic switch action."},
-  "@redirect": {"description": "Changes the active topic."},
+  "@changeTopicFocus": {
+    "description": "Label beside the topic switch action."
+  },
+  "@redirect": {
+    "description": "Changes the active topic."
+  },
   "lockTopic": "Bloquear tema",
-  "@lockTopic": {"description": "Title for topic drift lock control."},
+  "@lockTopic": {
+    "description": "Title for topic drift lock control."
+  },
   "lockTopicDescription": "Evita que Garbanzo cambie automáticamente de tema si la conversación se desvía.",
-  "@lockTopicDescription": {"description": "Explains the effect of pinning/locking the active topic."},
+  "@lockTopicDescription": {
+    "description": "Explains the effect of pinning/locking the active topic."
+  },
   "topicLocked": "Bloqueado (desvío desactivado)",
-  "@topicLocked": {"description": "Status text when topic is locked."},
+  "@topicLocked": {
+    "description": "Status text when topic is locked."
+  },
   "topicUnlocked": "Desvío automático activo",
-  "@topicUnlocked": {"description": "Status text when topic is unlocked."},
-  "topicHierarchy": "Árbol de contexto del tema",
-  "@topicHierarchy": {"description": "Header for topic graph hierarchy."},
+  "@topicUnlocked": {
+    "description": "Status text when topic is unlocked."
+  },
   "subtopics": "Subtemas",
-  "@subtopics": {"description": "Subtopics label."},
-  "parentTopic": "Tema superior",
-  "@parentTopic": {"description": "Parent topic label in hierarchy."},
-  "contextStats": "Desglose de contexto",
-  "@contextStats": {"description": "Header for context items breakdown."},
-  "pinTopic": "Fijar tema",
-  "@pinTopic": {"description": "Pins active topic selection."},
+  "@subtopics": {
+    "description": "Subtopics label."
+  },
   "pinned": "Fijado",
-  "@pinned": {"description": "Pinned state label."},
+  "@pinned": {
+    "description": "Pinned state label."
+  },
   "nextTurnPreview": "Vista previa del próximo turno",
-  "@nextTurnPreview": {"description": "Summary of context for the next answer."},
-  "pinnedByYou": "Fijado por ti",
-  "@pinnedByYou": {"description": "User-pinned context section."},
-  "selectedByGarbanzo": "Seleccionado por Garbanzo",
-  "@selectedByGarbanzo": {"description": "Dynamically selected context section."},
+  "@nextTurnPreview": {
+    "description": "Summary of context for the next answer."
+  },
   "addSource": "Añadir fuente",
-  "@addSource": {"description": "Adds a source to active context."},
+  "@addSource": {
+    "description": "Adds a source to active context."
+  },
   "whyIncluded": "Por qué se incluyó: {reason}",
-  "@whyIncluded": {"description": "Explains why a context source was selected.", "placeholders": {"reason": {"type": "String"}}},
+  "@whyIncluded": {
+    "description": "Explains why a context source was selected.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "historicalContextLimited": "El contexto histórico está temporalmente limitado",
-  "@historicalContextLimited": {"description": "Non-blocking limited context status."},
+  "@historicalContextLimited": {
+    "description": "Non-blocking limited context status."
+  },
   "contextUpdatingInBackground": "El contexto se está actualizando en segundo plano. Las fuentes válidas actuales siguen disponibles.",
-  "@contextUpdatingInBackground": {"description": "Active context background processing status."},
+  "@contextUpdatingInBackground": {
+    "description": "Active context background processing status."
+  },
   "thinkingEffortAdjusted": "Esfuerzo de razonamiento ajustado a {level}",
-  "@thinkingEffortAdjusted": {"description": "Model switch effort adjustment.", "placeholders": {"level": {"type": "String"}}},
+  "@thinkingEffortAdjusted": {
+    "description": "Model switch effort adjustment.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "chooseConversationTopic": "Elige un tema de conversación",
-  "@chooseConversationTopic": {"description": "Accessibility label for topic discovery."},
-  "browseTopicSubtopics": "Ver subtemas de {topic}",
-  "@browseTopicSubtopics": {"description": "Tooltip for opening a topic's subtopics.", "placeholders": {"topic": {"type": "String"}}},
+  "@chooseConversationTopic": {
+    "description": "Accessibility label for topic discovery."
+  },
   "cycleThinkingEffort": "Cambiar esfuerzo de razonamiento",
-  "@cycleThinkingEffort": {"description": "Tooltip for cycling the thinking effort control."},
+  "@cycleThinkingEffort": {
+    "description": "Tooltip for cycling the thinking effort control."
+  },
   "closeActiveContext": "Cerrar contexto activo",
-  "@closeActiveContext": {"description": "Tooltip for closing the active-context panel."},
+  "@closeActiveContext": {
+    "description": "Tooltip for closing the active-context panel."
+  },
   "noActiveContext": "Aún no hay contexto activo",
-  "@noActiveContext": {"description": "Empty active-context state."},
+  "@noActiveContext": {
+    "description": "Empty active-context state."
+  },
   "availableTopicContext": "CONTEXTO DISPONIBLE DEL TEMA",
-  "@availableTopicContext": {"description": "Heading above the baseline context preview for a selected topic."},
+  "@availableTopicContext": {
+    "description": "Heading above the baseline context preview for a selected topic."
+  },
   "noEstablishedTopicContext": "Este tema todavía no tiene contexto establecido disponible. Las nuevas decisiones y preferencias aparecerán aquí mientras conversas.",
-  "@noEstablishedTopicContext": {"description": "Message shown when a selected topic truly has no eligible baseline evidence."},
+  "@noEstablishedTopicContext": {
+    "description": "Message shown when a selected topic truly has no eligible baseline evidence."
+  },
   "contextTokenUsage": "Uso de tokens del contexto",
-  "@contextTokenUsage": {"description": "Accessibility label for context token usage."},
+  "@contextTokenUsage": {
+    "description": "Accessibility label for context token usage."
+  },
   "contextTokenCount": "{used} de {budget} tokens de contexto",
-  "@contextTokenCount": {"description": "Context token count shown in the active-context panel.", "placeholders": {"used": {"type": "int"}, "budget": {"type": "int"}}},
-  "nothingPinned": "Aún no hay nada fijado",
-  "@nothingPinned": {"description": "Empty user-pinned context state."},
+  "@contextTokenCount": {
+    "description": "Context token count shown in the active-context panel.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
   "noDynamicSources": "No hay fuentes dinámicas seleccionadas",
-  "@noDynamicSources": {"description": "Empty dynamically selected context state."},
+  "@noDynamicSources": {
+    "description": "Empty dynamically selected context state."
+  },
   "selectContextSource": "Elige un mensaje reciente",
-  "@selectContextSource": {"description": "Dialog title for selecting an active-context source."},
+  "@selectContextSource": {
+    "description": "Dialog title for selecting an active-context source."
+  },
   "noContextSourcesAvailable": "No hay mensajes recientes disponibles para añadir.",
-  "@noContextSourcesAvailable": {"description": "Empty state for the active-context source picker."},
+  "@noContextSourcesAvailable": {
+    "description": "Empty state for the active-context source picker."
+  },
   "contextSourceName": "Fuente: {name}",
-  "@contextSourceName": {"description": "Source name in active context provenance.", "placeholders": {"name": {"type": "String"}}},
+  "@contextSourceName": {
+    "description": "Source name in active context provenance.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "contextSourceNameAndDate": "Fuente: {name} • {date}",
-  "@contextSourceNameAndDate": {"description": "Source name and date in active context provenance.", "placeholders": {"name": {"type": "String"}, "date": {"type": "String"}}},
+  "@contextSourceNameAndDate": {
+    "description": "Source name and date in active context provenance.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "openSource": "Abrir fuente",
-  "@openSource": {"description": "Opens the conversation that contains a context source."},
+  "@openSource": {
+    "description": "Opens the conversation that contains a context source."
+  },
   "unpin": "Desfijar",
-  "@unpin": {"description": "Action for removing a context item's pin."},
+  "@unpin": {
+    "description": "Action for removing a context item's pin."
+  },
   "pin": "Fijar",
-  "@pin": {"description": "Action for pinning a context item."},
+  "@pin": {
+    "description": "Action for pinning a context item."
+  },
   "activeContextUnavailable": "El contexto activo no está disponible temporalmente",
-  "@activeContextUnavailable": {"description": "Error shown when active context cannot be loaded."},
+  "@activeContextUnavailable": {
+    "description": "Error shown when active context cannot be loaded."
+  },
   "contextSourceUpdateFailed": "No se pudo actualizar esta fuente de contexto",
-  "@contextSourceUpdateFailed": {"description": "Error shown when changing a context source fails."},
+  "@contextSourceUpdateFailed": {
+    "description": "Error shown when changing a context source fails."
+  },
   "contextSourceAddFailed": "No se pudo añadir esta fuente de contexto",
-  "@contextSourceAddFailed": {"description": "Error shown when adding a context source fails."},
+  "@contextSourceAddFailed": {
+    "description": "Error shown when adding a context source fails."
+  },
   "topicPinUpdateFailed": "No se pudo actualizar la fijación del tema",
-  "@topicPinUpdateFailed": {"description": "Error shown when changing the active topic pin fails."},
-  "topicSwitchDialogTitle": "¿Cambiar o combinar?",
-  "@topicSwitchDialogTitle": {"description": "Title of the topic switch confirmation dialog."},
-  "topicSwitchWith": "con",
-  "@topicSwitchWith": {"description": "Connector between topic names in the switch dialog."},
-  "topicSwitchChoiceDescription": "Combina para tratar ambos temas en esta conversación o inicia un nuevo hilo con el contexto del tema seleccionado.",
-  "@topicSwitchChoiceDescription": {"description": "Explains switch and combine choices."},
-  "topicSwitchStartDescription": "Inicia una conversación nueva centrada en este tema.",
-  "@topicSwitchStartDescription": {"description": "Explains switching when no topic is active."},
-  "retainPinnedSourcesOnSwitch": "Copiar las fuentes fijadas a la nueva conversación",
-  "@retainPinnedSourcesOnSwitch": {"description": "Switch option for retaining explicit context pins."},
+  "@topicPinUpdateFailed": {
+    "description": "Error shown when changing the active topic pin fails."
+  },
   "switchTopic": "Cambiar de tema",
-  "@switchTopic": {"description": "Action that starts a new topic session."},
+  "@switchTopic": {
+    "description": "Action that starts a new topic session."
+  },
   "combineTopics": "Combinar temas",
-  "@combineTopics": {"description": "Action that combines two topics."},
-  "topicCombineFailed": "No se pudieron combinar los temas",
-  "@topicCombineFailed": {"description": "Error shown when combining topics fails."},
+  "@combineTopics": {
+    "description": "Action that combines two topics."
+  },
   "topicDriftDetected": "Se detectó un cambio: ¿cambiar a {topic}?",
-  "@topicDriftDetected": {"description": "Prompt shown for a detected topic shift.", "placeholders": {"topic": {"type": "String"}}},
+  "@topicDriftDetected": {
+    "description": "Prompt shown for a detected topic shift.",
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
   "combine": "Combinar",
-  "@combine": {"description": "Short action for combining topics."},
+  "@combine": {
+    "description": "Short action for combining topics."
+  },
   "switchAction": "Cambiar",
-  "@switchAction": {"description": "Short action for switching topics."},
+  "@switchAction": {
+    "description": "Short action for switching topics."
+  },
   "dismiss": "Descartar",
-  "@dismiss": {"description": "Tooltip for dismissing a proposal."},
+  "@dismiss": {
+    "description": "Tooltip for dismissing a proposal."
+  },
   "tooltipThreadActions": "Más acciones",
   "labelPin": "Fijar",
   "labelUnpin": "Dejar de fijar",
@@ -2957,12 +1913,10 @@
   "readAloudStop": "Detener",
   "readAloudStopTooltip": "Detener la lectura",
   "readAloudMoreControls": "Más controles de lectura, incluido Detener",
-  "readAloudPreparing": "Preparando la voz",
   "readAloudPreparingShort": "Preparando",
   "readAloudPlaying": "Reproduciendo",
   "readAloudPaused": "En pausa",
   "readAloudBuffering": "Cargando audio",
-  "readAloudCompleted": "Finalizado",
   "readAloudFailed": "Error en la lectura",
   "readAloudPause": "Pausar la lectura",
   "readAloudResume": "Reanudar la lectura",
@@ -2973,7 +1927,16 @@
   "readAloudReplay": "Repetir desde el principio",
   "readAloudReplayShort": "Repetir",
   "readAloudParagraph": "Párrafo {current} de {total}",
-  "@readAloudParagraph": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@readAloudParagraph": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "readAloudEnglishVoice": "Voz inglesa para lectura",
   "readAloudVoicesTitle": "Voces para lectura",
   "readAloudWebUnavailable": "La lectura en voz alta está disponible en las aplicaciones de Android y escritorio.",
@@ -3024,7 +1987,6 @@
   "foldersSubtitle": "Archivos persistentes para trabajar con el asistente",
   "foldersCreate": "Nueva carpeta",
   "foldersName": "Nombre de carpeta",
-  "foldersRename": "Renombrar",
   "foldersDeleteConfirm": "¿Eliminar esta carpeta y todos sus archivos? No se puede deshacer.",
   "foldersFileDeleteConfirm": "¿Eliminar este archivo? No se puede deshacer.",
   "foldersEmpty": "Aún no hay carpetas. Crea una para añadir archivos.",
@@ -3041,14 +2003,12 @@
   "foldersLimits": "Hasta 25 MiB por archivo, 100 MiB y 500 archivos por carpeta.",
   "foldersLimitExceeded": "La carga supera el límite: 25 MiB por archivo, 100 MiB o 500 archivos por carpeta.",
   "foldersBytesUnavailable": "No se pudo leer el archivo seleccionado. Vuelve a seleccionarlo.",
-  "foldersAttach": "Adjuntar carpeta",
   "foldersDetach": "Desvincular carpeta",
   "foldersOpen": "Abrir carpetas",
   "foldersAttachEmpty": "Crea una carpeta en Carpetas y adjúntala aquí.",
   "foldersLoadMore": "Leer más",
   "foldersReadOnly": "Vista del texto extraído. Descarga el archivo original para editarlo.",
   "foldersConflict": "Este archivo cambió desde que lo abriste. Ciérralo y vuelve a abrirlo antes de guardar.",
-  "foldersSaved": "Guardado",
   "foldersError": "No se pudo completar la operación: {detail}",
   "foldersRevision": "Revisión {revision} · {size} bytes",
   "foldersAttachSaved": "Adjuntar carpeta guardada",

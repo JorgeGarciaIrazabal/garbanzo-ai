@@ -141,9 +141,6 @@ class VirtualFolderService:
         await self.db.refresh(folder)
         return folder
 
-    async def rename_folder(self, folder_id: str, user_id: str, name: str) -> VirtualFolder:
-        return await self.update_folder(folder_id, user_id, name=name)
-
     async def update_folder(self, folder_id: str, user_id: str, **changes) -> VirtualFolder:
         data = FolderUpdate.model_validate(changes)
         await self._lock_user(user_id)

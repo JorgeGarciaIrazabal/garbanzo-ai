@@ -130,10 +130,10 @@ async def get_current_admin_user(
     user is missing or not an admin. Returns the same dict as
     ``get_current_user`` with ``is_admin=True`` added.
     """
-    from app.db.session import async_session_maker
-    from app.services.user_service import UserService
+    from app.db import session as db_session  # noqa: PLC0415
+    from app.services.user_service import UserService  # noqa: PLC0415
 
-    async with async_session_maker() as db:
+    async with db_session.async_session_maker() as db:
         svc = UserService(db)
         user = await svc.get_by_email(current_user["email"])
 

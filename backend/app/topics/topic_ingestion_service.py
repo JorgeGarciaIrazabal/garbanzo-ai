@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import json
 import logging
@@ -17,7 +16,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
 from app.core.config import get_settings
-from app.db import session as db_session
 from app.models.conversation import Conversation
 from app.models.message import Message
 from app.models.workflow_run import WorkflowRun
@@ -83,9 +81,6 @@ _REJECTION_RE = re.compile(
     r"\b(?P<action>don't use|do not use|we ruled out|i rejected|forget|remove|no uses?|no utilices?|descart(?:ar?|amos?|o)?|rechac[eé]|rechaz(?:o|ar|amos)?|olvida|elimina)\s+(?P<target>[^.!?]{3,200})",
     re.I,
 )
-
-_realtime_users: set[str] = set()
-_realtime_tasks: set[asyncio.Task[None]] = set()
 
 
 def _source_version(operation: str, source_id: str, content: str, meta: Any = None) -> str:
@@ -166,31 +161,6 @@ async def enqueue_conversation_event(
         version=version,
         payload={"is_deleted": conversation.is_deleted},
     )
-
-
-def schedule_realtime_ingestion(user_id: str) -> None:
-    """Start one process-local catch-up task; the durable queue remains authoritative."""
-    if user_id in _realtime_users:
-        return
-    try:
-        task = asyncio.create_task(_run_realtime(user_id))
-    except RuntimeError:
-        return
-    _realtime_users.add(user_id)
-    _realtime_tasks.add(task)
-    task.add_done_callback(_realtime_tasks.discard)
-
-
-async def _run_realtime(user_id: str) -> None:
-    try:
-        async with db_session.async_session_maker() as db:
-            service = TopicIngestionService(db)
-            while await service.process_user(user_id):
-                pass
-    except Exception:
-        logger.exception("Realtime topic ingestion failed for user %s", user_id)
-    finally:
-        _realtime_users.discard(user_id)
 
 
 class TopicIngestionService:

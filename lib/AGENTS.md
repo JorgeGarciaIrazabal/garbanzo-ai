@@ -3,7 +3,8 @@
 Flutter client (web/desktop/Android) with `Provider` (`ChangeNotifier`) state
 management, `GoRouter` navigation, and `Freezed` / `@immutable` models. Detailed
 reference lives in `../docs/architecture.md` and `../docs/api.md`. Feature-deep
-invariants live in `features/chat/AGENTS.md` and `features/rooms/AGENTS.md`.
+invariants live in `features/chat/AGENTS.md`, `features/rooms/AGENTS.md`, and
+`features/topics/AGENTS.md`.
 
 ## Commands (always via `just`, never `flutter`/`dart` directly)
 
@@ -24,17 +25,20 @@ invariants live in `features/chat/AGENTS.md` and `features/rooms/AGENTS.md`.
   `api_client.dart` (Dio + base-URL + JWT), `api_error.dart` (status/detail
   helpers), `guarded_state.dart` (`GuardedStateMixin`),
   `throttled_message_notifier.dart` (80ms stream coalescing), `auth_state.dart`,
-  `responsive.dart`, and `core/widgets/` for shared UI primitives.
+  `l10n_extension.dart` (`context.l10n`), `responsive.dart`, and `core/widgets/`
+  for shared UI primitives; `pages/login_page.dart` hosts the `/login` screen.
 - Keep non-generated `lib/**/*.dart` files ≤ 800 lines; split growing widgets or
   controllers into focused files before hitting the `just fe-lint-arch` ceiling.
 
 ## Conventions
 
-- **Navigation & Auth Epoch:** `lib/main.dart` mounts `MaterialApp.router` with
-  `createAppRouter()` (`lib/core/router.dart`, refreshed by `AuthState`) inside
-  `_AppProviders(key: ValueKey(epoch))`. Logging out or switching accounts bumps
-  `AuthState.epoch`, disposing and recreating every user-scoped `ChangeNotifier`
-  automatically — never add manual per-provider logout reset wiring.
+- **Navigation & Auth Epoch:** `lib/main.dart` mounts `AuthState`,
+  `SettingsProvider`, and `UpdateProvider` above `MaterialApp.router` with
+  `buildRouter(_authState)` (`lib/core/router.dart`), and wraps the app shell in
+  `_AppProviders(key: ValueKey(epoch))` inside `MaterialApp.router.builder`.
+  Logging out or switching accounts bumps `AuthState.epoch`, disposing and
+  recreating every user-scoped `ChangeNotifier` automatically — never add manual
+  per-provider logout reset wiring.
 - **HTTP & Error Contract (`validateStatus: (_) => true`):** `ApiClient` never
   throws `DioException` on 4xx/5xx responses — only on transport/timeout errors.
   - Every HTTP service MUST accept `{ApiClient? api}` (`: _api = api ?? ApiClient.instance`)

@@ -19,7 +19,6 @@ import contextlib
 import json
 import logging
 import os
-import re
 import subprocess
 import time
 import uuid
@@ -29,10 +28,11 @@ from pathlib import Path
 from sqlalchemy import select
 
 from app.core.config import Settings, get_settings
+from app.db import session as db_session
 from app.models.conversation import Conversation
 from app.models.message import Message
 from app.models.workflow_run import WorkflowRun
-from app.services import workflow_watchers
+from app.services import fcm_service, workflow_watchers
 from app.services.mcp_service import build_opencode_mcp_config
 from app.services.microapp_agent import MicroappAgent
 from app.services.opencode_config import (
@@ -104,11 +104,6 @@ def active_run_ids() -> list[str]:
     return list(_RUNNING)
 
 
-def is_running(run_id: str) -> bool:
-    task = _RUNNING.get(run_id)
-    return task is not None and not task.done()
-
-
 def cancel(run_id: str) -> bool:
     """Cancel a live run. Returns True when one was actually running.
 
@@ -126,8 +121,6 @@ def cancel(run_id: str) -> bool:
 
 async def _run(run_id: str) -> None:
     """Execute one workflow end to end. Never raises — failures land on the row."""
-    from app.db import session as db_session  # late import: tests swap the maker
-
     settings = get_settings()
     async with db_session.async_session_maker() as db:
         service = WorkflowService(db)
@@ -422,15 +415,6 @@ def _start_opencode(
     return proc, base
 
 
-_MCP_NAME_UNSAFE = re.compile(r"[^a-zA-Z0-9_-]")
-
-
-def _mcp_config_name(name: str, server_id: str) -> str:
-    """Stable, collision-resistant OpenCode prefix for an MCP server."""
-    clean = _MCP_NAME_UNSAFE.sub("_", name).strip("_-") or "mcp"
-    return f"{clean}_{server_id.replace('-', '')[:8]}"
-
-
 async def _opencode_mcp_config(
     db,
     user_id: str,
@@ -639,14 +623,11 @@ async def _report_completion(
         logger.info("workflow %s finished while watched — skipping push", run_id)
         return
 
-    # Import late so tests that never touch FCM don't pay for firebase setup.
-    from app.services.fcm_service import send_to_user
-
     excerpt = body.strip()
     if len(excerpt) > 200:
         excerpt = excerpt[:200] + "…"
     try:
-        await send_to_user(
+        await fcm_service.send_to_user(
             db,
             user_id,
             title="Workflow finished" if status == "done" else "Workflow failed",

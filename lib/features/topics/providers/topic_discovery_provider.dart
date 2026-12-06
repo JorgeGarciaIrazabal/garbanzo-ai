@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:garbanzo_ai/core/guarded_state.dart';
 import 'package:garbanzo_ai/core/log.dart';
 import 'package:garbanzo_ai/features/chat/models/conversation.dart';
 import 'package:garbanzo_ai/features/topics/models/active_context.dart';
@@ -13,7 +14,8 @@ import 'package:uuid/uuid.dart';
 const _kUnavailable = 'Topics are temporarily unavailable';
 const _kStartFailed = 'Could not start the topic conversation';
 
-class TopicDiscoveryProvider extends ChangeNotifier {
+class TopicDiscoveryProvider extends ChangeNotifier
+    with DisposableNotifierMixin {
   TopicDiscoveryProvider({TopicService? service})
     : _service = service ?? TopicService.instance;
 
@@ -58,8 +60,7 @@ class TopicDiscoveryProvider extends ChangeNotifier {
   String? _error;
   String? get error => _error;
 
-  int _promotedCount = 4;
-  int get promotedCount => _promotedCount;
+  int get promotedCount => 4;
 
   final Map<String, List<TopicArchive>> _topicArchives = {};
   final Map<String, List<Conversation>> _topicConversations = {};
@@ -91,13 +92,6 @@ class TopicDiscoveryProvider extends ChangeNotifier {
   String? get lastSwitchIdempotencyKey => _lastSwitchIdempotencyKey;
   final Map<String, String> _pendingSwitchKeys = {};
   final Map<String, Map<String, dynamic>> _pendingSwitchSettings = {};
-
-  void setPromotedCount(int count) {
-    final next = count.clamp(1, 4);
-    if (_promotedCount == next) return;
-    _promotedCount = next;
-    notifyListeners();
-  }
 
   Future<void> load({bool force = false}) async {
     final requestedMode = _mode;

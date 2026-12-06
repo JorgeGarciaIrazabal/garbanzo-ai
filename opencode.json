@@ -34,7 +34,7 @@
     },
     "marionette": {
       "type": "local",
-      "command": ["bash", "marionette_mcp"],
+      "command": ["bash", "scripts/marionette_mcp.sh"],
       "enabled": true
     },
     "chrome-devtools": {

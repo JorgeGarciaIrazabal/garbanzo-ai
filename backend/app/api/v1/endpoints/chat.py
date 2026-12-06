@@ -1,21 +1,19 @@
 """Chat API endpoints for conversations and messaging."""
 
-import asyncio
 import logging
-from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import Response, StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.chat_sse import SSE_HEADERS, chat_sse_stream, make_disconnect_push_callback
 from app.core.config import Settings, get_settings
 from app.core.rate_limit import rate_limit
 from app.core.security import get_current_user
 from app.db.session import get_db
 from app.schemas.chat import (
     ChatRequest,
-    ChatResponseChunk,
     ClientToolResult,
     ConversationCreate,
     ConversationDetailOut,
@@ -36,9 +34,11 @@ from app.schemas.chat import (
 from app.schemas.mute import MuteUpdate
 from app.services.chat_service import ChatService
 from app.services.client_tool_bridge import client_tool_bridge
-from app.services.conversation_service import _build_snippet
+from app.services.conversation_service import build_snippet
 from app.services.detached_chat_stream import DetachedChatStream
+from app.services.model_management_service import ModelManagementService
 from app.services.transcript_export import (
+    DOCX_MEDIA_TYPE,
     build_export_footer,
     conversation_sections,
     export_filename,
@@ -46,8 +46,6 @@ from app.services.transcript_export import (
     render_transcript_docx,
     render_transcript_markdown,
 )
-
-DOCX_MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 logger = logging.getLogger(__name__)
 
@@ -198,7 +196,7 @@ async def search_conversations(
                     id=m.id,
                     role=m.role,  # type: ignore[arg-type]
                     content=m.content,
-                    snippet=_build_snippet(m.content, query),
+                    snippet=build_snippet(m.content, query),
                     created_at=m.created_at,
                 )
                 for m in hit.matched_messages
@@ -458,7 +456,7 @@ async def export_conversation(
         body = render_transcript_markdown(
             title=title,
             sections=sections,
-            subtitle=build_export_footer(None, omitted),
+            footer=build_export_footer(None, omitted),
         )
         return Response(
             content=body.encode("utf-8"),
@@ -489,174 +487,6 @@ async def export_conversation(
 # =============================================================================
 
 
-async def _sse_stream(
-    chunks: AsyncIterator[Any],
-    *,
-    on_client_disconnect: Callable[[str], Awaitable[None]] | None = None,
-) -> AsyncIterator[str]:
-    """Serialize provider chunks into SSE `data: ...\\n\\n` frames.
-
-    If the client disconnects mid-stream (yield raises ``CancelledError``), a
-    ``DetachedChatStream`` is only marked disconnected; its producer keeps
-    running and owns the eventual completion notification. Plain iterators use
-    ``on_client_disconnect`` immediately with content accumulated so far.
-    """
-    accumulated = ""
-    try:
-        async for chunk in chunks:
-            if (
-                chunk.content
-                and not chunk.is_finished
-                and not chunk.is_thinking
-                and not chunk.tool_calls
-                and not (chunk.metadata and chunk.metadata.get("error"))
-            ):
-                accumulated += chunk.content
-
-            if chunk.metadata and chunk.metadata.get("error"):
-                # Checked BEFORE is_finished: error chunks also carry
-                # is_finished=True, and serializing them as a bare `done`
-                # would silently swallow the failure (the client ignores
-                # done chunks with no accumulated content).
-                response = ChatResponseChunk(
-                    type="error",
-                    error=chunk.content,
-                    metadata=chunk.metadata,
-                )
-            elif chunk.metadata and any(
-                event_type in chunk.metadata
-                for event_type in ("topic_update", "context_preparing", "context_update")
-            ):
-                # Topic/context events intentionally keep one envelope shape:
-                # metadata contains exactly one event key whose value is the
-                # versioned payload.  Flutter can route the event without
-                # guessing from content or done/chunk flags.
-                event_type = next(
-                    event_type
-                    for event_type in ("topic_update", "context_preparing", "context_update")
-                    if event_type in chunk.metadata
-                )
-                response = ChatResponseChunk(
-                    type=event_type,
-                    content="",
-                    metadata={event_type: chunk.metadata[event_type]},
-                )
-            elif chunk.is_finished:
-                response = ChatResponseChunk(type="done", metadata=chunk.metadata)
-            elif chunk.tool_calls:
-                response = ChatResponseChunk(
-                    type="tool_call",
-                    tool_calls=chunk.tool_calls,
-                )
-            elif chunk.metadata and chunk.metadata.get("tool_result"):
-                response = ChatResponseChunk(
-                    type="tool_result",
-                    tool_result=chunk.metadata["tool_result"],
-                )
-            elif chunk.metadata and chunk.metadata.get("tool_execution"):
-                # Live tool-progress marker (started / finished + duration).
-                response = ChatResponseChunk(
-                    type="tool_execution",
-                    metadata=chunk.metadata,
-                )
-            elif chunk.metadata and chunk.metadata.get("action_proposal"):
-                # A proposal tool's structured proposal — the client renders
-                # a Confirm/Cancel card from it.
-                response = ChatResponseChunk(
-                    type="action_proposal",
-                    metadata=chunk.metadata,
-                )
-            elif chunk.metadata and chunk.metadata.get("client_tool_request"):
-                # A client-served folder tool (read_file/list_files): the desktop
-                # client reads it locally and POSTs the result back (idea 17).
-                response = ChatResponseChunk(
-                    type="client_tool_request",
-                    metadata=chunk.metadata,
-                )
-            elif chunk.metadata and chunk.metadata.get("heartbeat"):
-                # Liveness only. Emitted for chat turns (the agent turn's own
-                # watchdog) and relayed from opencode's ``server.heartbeat`` for
-                # delegated runs. Carries no content, so it can never be
-                # mistaken for part of the answer, and the client uses it to
-                # keep the progress object alive and honest.
-                response = ChatResponseChunk(
-                    type="heartbeat",
-                    metadata=chunk.metadata,
-                )
-            elif chunk.is_thinking:
-                response = ChatResponseChunk(type="thinking", content=chunk.content)
-            else:
-                response = ChatResponseChunk(type="chunk", content=chunk.content)
-
-            yield f"data: {response.model_dump_json()}\n\n"
-    except asyncio.CancelledError:
-        if isinstance(chunks, DetachedChatStream):
-            chunks.mark_disconnected()
-        elif on_client_disconnect is not None:
-            asyncio.create_task(on_client_disconnect(accumulated))
-        raise
-    except Exception as e:
-        error_response = ChatResponseChunk(
-            type="error",
-            error=str(e),
-            metadata={"error": True},
-        )
-        yield f"data: {error_response.model_dump_json()}\n\n"
-
-
-def _make_push_callback(user_id: str, conversation_id: str) -> Callable[[str], Awaitable[None]]:
-    """Build a callback that sends an FCM push with the accumulated response.
-
-    Respects the conversation's own mute state (``Conversation.muted_until``,
-    Idea 8 — mirrors ``RoomMember.muted_until``/Idea 7): the assistant reply is
-    already persisted independently of this callback, so muting only
-    suppresses the push + in-app notification, never the message itself.
-    """
-
-    async def _push(accumulated: str) -> None:
-        if not accumulated.strip():
-            return
-        try:
-            from datetime import UTC, datetime
-
-            from app.db.session import async_session_maker
-            from app.services.conversation_service import ConversationService
-            from app.services.fcm_service import send_to_user
-            from app.services.mute_util import is_muted
-
-            body = accumulated.strip()
-            if len(body) > 160:
-                body = body[:157] + "..."
-
-            async with async_session_maker() as session:
-                conversation = await ConversationService(session).get(
-                    conversation_id, user_id, include_messages=False
-                )
-                if conversation is not None and is_muted(
-                    conversation.muted_until, datetime.now(UTC)
-                ):
-                    return
-                await send_to_user(
-                    session,
-                    user_id,
-                    title="Response ready",
-                    body=body,
-                    channel="chat_responses",
-                    data={"conversation_id": conversation_id},
-                )
-        except Exception:
-            logger.exception("Failed to send push notification on disconnect")
-
-    return _push
-
-
-_SSE_HEADERS = {
-    "Cache-Control": "no-cache",
-    "Connection": "keep-alive",
-    "X-Accel-Buffering": "no",
-}
-
-
 @router.post(
     "/conversations/{conversation_id}/chat",
     summary="Send a message and stream response",
@@ -683,12 +513,12 @@ async def chat_stream(
             talk_mode_instruction=data.talk_mode_instruction,
         ),
         provider_name=service.provider_name,
-        on_disconnected=_make_push_callback(current_user["email"], conversation_id),
+        on_disconnected=make_disconnect_push_callback(current_user["email"], conversation_id),
     )
     return StreamingResponse(
-        _sse_stream(chunks),
+        chat_sse_stream(chunks),
         media_type="text/event-stream",
-        headers=_SSE_HEADERS,
+        headers=SSE_HEADERS,
     )
 
 
@@ -751,12 +581,12 @@ async def regenerate_message(
             options=data.options,
         ),
         provider_name=service.provider_name,
-        on_disconnected=_make_push_callback(current_user["email"], conversation_id),
+        on_disconnected=make_disconnect_push_callback(current_user["email"], conversation_id),
     )
     return StreamingResponse(
-        _sse_stream(chunks),
+        chat_sse_stream(chunks),
         media_type="text/event-stream",
-        headers=_SSE_HEADERS,
+        headers=SSE_HEADERS,
     )
 
 
@@ -784,12 +614,12 @@ async def edit_message(
             options=data.options,
         ),
         provider_name=service.provider_name,
-        on_disconnected=_make_push_callback(current_user["email"], conversation_id),
+        on_disconnected=make_disconnect_push_callback(current_user["email"], conversation_id),
     )
     return StreamingResponse(
-        _sse_stream(chunks),
+        chat_sse_stream(chunks),
         media_type="text/event-stream",
-        headers=_SSE_HEADERS,
+        headers=SSE_HEADERS,
     )
 
 
@@ -845,8 +675,6 @@ async def list_models(
 ) -> ModelList:
     models = await service.list_available_models()
     # Filter out models explicitly disabled by an admin.
-    from app.services.model_management_service import ModelManagementService
-
     mgmt = ModelManagementService(db)
     disabled = await mgmt.get_disabled_ids()
     if disabled:

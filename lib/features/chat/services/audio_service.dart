@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -119,53 +118,5 @@ class AudioService {
     }
 
     throw apiResponseError(response, operation: 'Failed to load voices');
-  }
-
-  /// Stream synthesized speech to a temp file, calling [onReady] with the file
-  /// path once the first chunk is written (so playback can start immediately).
-  /// Returns the completed file path.
-  Future<String> streamSpeak(
-    String text, {
-    String voice = 'af_heart',
-    double speed = 1.0,
-    required void Function(String filePath) onReady,
-  }) async {
-    final response = await _api.postStreamBytes(
-      '/api/v1/tts/speak/stream',
-      data: {
-        'text': text,
-        'voice': voice,
-        'speed': speed,
-        'response_format': 'mp3',
-      },
-    );
-
-    if (response.statusCode != 200 || response.data == null) {
-      throw apiResponseError(response, operation: 'Speech stream failed');
-    }
-
-    final dir = Directory.systemTemp;
-    final filePath =
-        '${dir.path}/tts_stream_${DateTime.now().millisecondsSinceEpoch}.mp3';
-    final file = File(filePath);
-    final sink = file.openWrite();
-
-    bool readyCalled = false;
-    try {
-      final stream = response.data!.stream;
-      await for (final chunk in stream) {
-        sink.add(chunk);
-        await sink.flush();
-
-        if (!readyCalled) {
-          readyCalled = true;
-          onReady(filePath);
-        }
-      }
-    } finally {
-      await sink.close();
-    }
-
-    return filePath;
   }
 }

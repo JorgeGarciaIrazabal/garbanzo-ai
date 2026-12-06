@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:garbanzo_ai/core/l10n_extension.dart';
 import 'package:garbanzo_ai/features/topics/models/topic_node.dart';
-import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
 
 class TopicButton extends StatelessWidget {
   const TopicButton({
@@ -39,9 +39,7 @@ class TopicButton extends StatelessWidget {
     final accent =
         _palette[_stableHash(colorSeed ?? topic.id) % _palette.length];
     final importance = _importance(topic.score);
-    final l10n =
-        AppLocalizations.of(context) ??
-        lookupAppLocalizations(const Locale('en'));
+    final l10n = context.l10n;
     final subtitle = parentLabel == null ? topic.signal : null;
     final dark = theme.brightness == Brightness.dark;
     final radius = BorderRadius.circular(

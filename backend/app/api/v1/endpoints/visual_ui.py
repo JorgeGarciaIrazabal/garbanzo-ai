@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1.endpoints.chat import _SSE_HEADERS, _make_push_callback, _sse_stream
+from app.api.chat_sse import SSE_HEADERS, chat_sse_stream, make_disconnect_push_callback
 from app.core.security import get_current_user
 from app.db.session import get_db
 from app.schemas.visual_ui import UISubmission
@@ -32,7 +32,7 @@ async def submit_ui_action(
     current_user: Annotated[dict[str, Any], Depends(get_current_user)],
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> dict:
-    return await UIActionService(db, make_push_callback=_make_push_callback).submit(
+    return await UIActionService(db, make_push_callback=make_disconnect_push_callback).submit(
         conversation_id, current_user["email"], data
     )
 
@@ -50,7 +50,7 @@ async def stream_ui_follow_up(
     if stream is None:
         raise HTTPException(status_code=404, detail="Follow-up stream is no longer active")
     return StreamingResponse(
-        _sse_stream(stream),
+        chat_sse_stream(stream),
         media_type="text/event-stream",
-        headers=_SSE_HEADERS,
+        headers=SSE_HEADERS,
     )

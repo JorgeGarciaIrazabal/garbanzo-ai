@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import sys
 import time
 from dataclasses import dataclass, field
 
@@ -803,8 +804,6 @@ def summarize(results: list[Result]) -> None:
 
 
 async def main() -> None:
-    import sys
-
     # Allow filtering models / prompts via CLI args:
     #   uv run python scripts/benchmark_auto_judge.py model1 model2 ...
     #   uv run python scripts/benchmark_auto_judge.py --batched granite4:micro

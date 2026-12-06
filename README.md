@@ -3,94 +3,43 @@
 [![CI](https://github.com/JorgeGarciaIrazabal/garbanzo-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/JorgeGarciaIrazabal/garbanzo-ai/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/JorgeGarciaIrazabal/garbanzo-ai/branch/main/graph/badge.svg)](https://codecov.io/gh/JorgeGarciaIrazabal/garbanzo-ai)
 
-A Flutter web app with FastAPI backend.
+Self-hosted AI assistant built with an async **FastAPI** backend (SQLAlchemy/AsyncPG + PostgreSQL/pgvector, JWT auth, SSE streaming, Ollama LLMs, in-process Kokoro TTS, Pocket TTS read-aloud worker, Faster Whisper STT) and a **Flutter** client (Linux desktop, web, Windows, Android).
+
+Features include tool-augmented chat (native + MCP), dynamic topic context (GraphRAG), user memories, knowledge base (RAG), virtual folders, multi-agent WebSocket rooms, interactive visual answers (GenUI), delegated OpenCode workflows, micro-apps workspace, scheduled actions, FCM push notifications, and hands-free Talk Mode.
 
 ## Quick Start
 
-### Prerequisites
+See [`setup.md`](./setup.md) for full machine prerequisites (Flutter, `uv`, Docker, `just`, GStreamer, Ollama, Android SDK).
 
-1. **Flutter** - Install from [flutter.dev](https://flutter.dev)
-2. **uv** - Install with `pip install uv`
-3. **just** (optional but recommended):
-   - **Windows**: `winget install Casey.Just`
-   - **Linux/WSL**: `sudo snap install just --classic` or `cargo install just` (if you have Rust)
-
-### Development
-
-From the repo root:
-
-```powershell
-# Install all dependencies
+```bash
+# 1. Install backend + frontend dependencies
 just install
 
-# Terminal 1: Start backend
-just be-dev
-
-# Terminal 2: Run Flutter app
-just fe-run
+# 2. Start PostgreSQL via Docker + backend + Pocket read-aloud + Linux desktop client
+just dev
+# Variants:
+#   just dev-web   — run frontend in Chrome
+#   just dev-apk   — run frontend on Android device/emulator
 ```
 
-Then open:
-- `http://localhost:8000/docs` - API documentation
-- `http://localhost:8000/` - Backend placeholder (or Flutter web after build)
-
-### Available Commands
-
-Run `just --list` to see all available commands:
+All development, lint, test, and deployment tasks go through [`justfile`](./justfile) (`just` with no arguments lists every recipe):
 
 | Command | Description |
 |---------|-------------|
-| `just install` | Install all dependencies (backend + frontend) |
-| `just be-dev` | Start FastAPI dev server with hot reload |
-| `just be-run` | Start FastAPI production server |
-| `just be-lint` | Run ruff linter on backend |
-| `just be-format` | Run ruff formatter on backend |
-| `just be-test` | Run pytest on backend |
-| `just fe-run` | Run Flutter app on Chrome |
-| `just fe-build` | Build Flutter web into backend/web/ |
-| `just fe-test` | Run Flutter tests |
-| `just fe-lint` | Run Flutter analyze |
+| `just check` | Format + lint + architecture checks across backend and frontend |
+| `just check-changed` | Fast inner-loop format/lint/architecture check on modified files |
+| `just test` | Run backend (`pytest`) and frontend (`flutter test`) unit suites |
+| `just be-dev` | Start FastAPI dev server (`:8000`) + Pocket read-aloud worker (`:8021`) |
+| `just fe-run` | Run Flutter client on Linux desktop (`just fe-run-chrome` for Chrome) |
+| `just fe-build` | Build Flutter WASM web bundle into `backend/web/` |
+| `just docker-up-db` | Start PostgreSQL (`pgvector:pg16`) via Docker |
+| `just ai-impact` | Show affected docs, focused tests, and gates for modified files |
 
-### Project Structure
+## Documentation
 
-```
-garbanzo_ai/
-├── justfile              # Command runner (Make alternative)
-├── backend/              # FastAPI backend
-│   ├── app/
-│   │   ├── main.py       # FastAPI app
-│   │   ├── api/v1/       # API routes
-│   │   ├── core/         # Security, config
-│   │   └── schemas/      # Pydantic models
-│   ├── web/              # Flutter build output (gitignored)
-│   └── pyproject.toml    # uv dependencies
-│
-└── garbanzo_ai/          # Flutter app
-    ├── lib/
-    └── pubspec.yaml
-```
-
-### Building for Production
-
-Build the Flutter web app into the backend:
-
-```powershell
-just fe-build
-```
-
-Then start the backend — it will serve the Flutter app at the root URL.
-
-## Notes
-
-- See `backend/README.md` for detailed backend documentation
-- Backend API uses JWT email/password authentication
-- Passwords must be between 6 and 72 bytes (bcrypt limitation)
-
-## Troubleshooting
-
-**`just` not found (Windows):** Restart your terminal or run:
-```powershell
-$env:Path += ";$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Casey.Just_Microsoft.Winget.Source_8wekyb3d8bbwe"
-```
-
-**WebGL unavailable (WSL2):** If you see `Falling back to CPU-only rendering. Reason: webGLVersion is -1`, try `just fe-run-webgl` or see `docs/WEBGL_WSL.md` for options.
+- [`AGENTS.md`](./AGENTS.md) — repository rules, workflow, and documentation map
+- [`docs/architecture.md`](./docs/architecture.md) — end-to-end architecture, SSE/WebSocket protocols, and layouts
+- [`docs/api.md`](./docs/api.md) — REST and WebSocket endpoint reference
+- [`docs/database.md`](./docs/database.md) — PostgreSQL/pgvector schema and SQL migration notes
+- [`docs/environment.md`](./docs/environment.md) — backend environment configuration
+- [`deploy/README.md`](./deploy/README.md) — production Docker Compose stack and release operations

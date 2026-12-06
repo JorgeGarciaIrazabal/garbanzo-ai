@@ -249,7 +249,7 @@ async def test_ws_post_with_attachment_and_empty_content_is_accepted(db_session,
     monkeypatch.setattr("app.api.v1.endpoints.rooms_ws.room_manager", fake)
     monkeypatch.setattr("app.services.room_chat_service.room_manager", fake)
     monkeypatch.setattr(
-        "app.api.v1.endpoints.rooms_ws.async_session_maker",
+        "app.db.session.async_session_maker",
         lambda: _SessionCtx(db_session),
     )
 
@@ -276,7 +276,7 @@ async def test_ws_post_with_no_content_and_no_attachments_is_ignored(db_session,
     monkeypatch.setattr("app.api.v1.endpoints.rooms_ws.room_manager", fake)
     monkeypatch.setattr("app.services.room_chat_service.room_manager", fake)
     monkeypatch.setattr(
-        "app.api.v1.endpoints.rooms_ws.async_session_maker",
+        "app.db.session.async_session_maker",
         lambda: _SessionCtx(db_session),
     )
 

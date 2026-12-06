@@ -52,7 +52,7 @@ def decode_attachment_bytes(attachment: AttachmentIn) -> bytes:
 async def _extract_pdf_text(pdf_bytes: bytes) -> str:
     """Extract Unicode text from PDF bytes."""
     try:
-        from pypdf import PdfReader
+        from pypdf import PdfReader  # noqa: PLC0415
 
         reader = PdfReader(io.BytesIO(pdf_bytes))
         text_pages = []
@@ -84,7 +84,7 @@ async def _extract_csv_text(data: bytes, filename: str) -> str:
 async def _extract_spreadsheet_text(data: bytes, filename: str) -> str:
     """Extract and summarize Excel/openoffice spreadsheet content."""
     try:
-        from openpyxl import load_workbook
+        from openpyxl import load_workbook  # noqa: PLC0415
 
         wb = load_workbook(filename=io.BytesIO(data), read_only=True, data_only=True)
         summary_parts = []

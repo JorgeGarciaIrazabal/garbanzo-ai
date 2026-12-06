@@ -39,18 +39,6 @@ class ReportsService {
     throw _error(response);
   }
 
-  /// The current user's own reports, newest first.
-  Future<List<Report>> listMine() async {
-    final response = await _api.get('/api/v1/reports/mine');
-    if (response.statusCode == 200) {
-      final data = response.data as List;
-      return data
-          .map((e) => Report.fromJson(e as Map<String, dynamic>))
-          .toList();
-    }
-    throw _error(response);
-  }
-
   /// All reports across users (admin only), optionally filtered by status.
   Future<List<Report>> adminList({String? status}) async {
     final response = await _api.get(

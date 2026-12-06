@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'package:garbanzo_ai/core/l10n_extension.dart';
 import 'package:garbanzo_ai/features/chat/providers/chat_provider.dart';
 import 'package:garbanzo_ai/features/topics/models/active_context.dart';
 import 'package:garbanzo_ai/features/topics/models/topic_node.dart';
@@ -11,10 +12,6 @@ import 'package:garbanzo_ai/features/topics/providers/topic_discovery_provider.d
 import 'package:garbanzo_ai/features/topics/widgets/active_context_topic_section.dart';
 import 'package:garbanzo_ai/features/topics/widgets/active_context_tree.dart';
 import 'package:garbanzo_ai/features/topics/widgets/topic_archives_dialog.dart';
-import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
-
-AppLocalizations _l10n(BuildContext c) =>
-    AppLocalizations.of(c) ?? lookupAppLocalizations(const Locale('en'));
 
 class ActiveContextPanel extends StatefulWidget {
   const ActiveContextPanel({
@@ -82,7 +79,7 @@ class _ActiveContextPanelState extends State<ActiveContextPanel> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<ActiveContextProvider>();
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
     final active = provider.context?.conversationId == widget.conversationId
         ? provider.context
         : null;
@@ -275,7 +272,7 @@ class _ActiveContextPanelState extends State<ActiveContextPanel> {
 
   Future<void> _showAddSource(BuildContext context) async {
     final provider = context.read<ActiveContextProvider>();
-    final l = _l10n(context);
+    final l = context.l10n;
     final chat = context.read<ChatProvider?>();
     final messages = chat?.messages
         .where(
@@ -393,7 +390,7 @@ class _ReadinessBanner extends StatelessWidget {
       return const SizedBox.shrink();
     }
     final limited = readiness == ActiveContextReadiness.limited;
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     return Semantics(
@@ -446,7 +443,7 @@ class _ContextUnavailable extends StatelessWidget {
           const Icon(Icons.layers_outlined, size: 40),
           const SizedBox(height: 12),
           Text(message, textAlign: TextAlign.center),
-          TextButton(onPressed: onRetry, child: Text(_l10n(context).tryAgain)),
+          TextButton(onPressed: onRetry, child: Text(context.l10n.tryAgain)),
         ],
       ),
     ),
@@ -454,11 +451,10 @@ class _ContextUnavailable extends StatelessWidget {
 }
 
 String _localizedError(BuildContext c, String e) => switch (e) {
-  'Active context is temporarily unavailable' => _l10n(
-    c,
-  ).activeContextUnavailable,
-  'Could not update this context source' => _l10n(c).contextSourceUpdateFailed,
-  'Could not add this context source' => _l10n(c).contextSourceAddFailed,
-  'Could not update topic pin' => _l10n(c).topicPinUpdateFailed,
+  'Active context is temporarily unavailable' =>
+    c.l10n.activeContextUnavailable,
+  'Could not update this context source' => c.l10n.contextSourceUpdateFailed,
+  'Could not add this context source' => c.l10n.contextSourceAddFailed,
+  'Could not update topic pin' => c.l10n.topicPinUpdateFailed,
   _ => e,
 };

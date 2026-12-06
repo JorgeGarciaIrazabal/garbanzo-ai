@@ -8,13 +8,10 @@ import 'package:garbanzo_ai/core/log.dart';
 import 'package:garbanzo_ai/core/mute_util.dart';
 import 'package:garbanzo_ai/core/reading_column.dart';
 import 'package:garbanzo_ai/core/smart_scroll_controller.dart';
-import 'package:garbanzo_ai/core/widgets/animated_dialog.dart';
 import 'package:garbanzo_ai/core/widgets/fade_slide_in.dart';
 import 'package:garbanzo_ai/core/widgets/mute_sheet.dart';
 import 'package:garbanzo_ai/core/widgets/skeleton.dart';
-import 'package:garbanzo_ai/core/widgets/user_avatar.dart';
 import 'package:garbanzo_ai/features/chat/models/chat_attachment.dart';
-import 'package:garbanzo_ai/features/chat/models/thinking_level.dart';
 import 'package:garbanzo_ai/features/chat/services/clipboard_image_reader.dart';
 import 'package:garbanzo_ai/features/chat/widgets/input/attach_menu_button.dart';
 import 'package:garbanzo_ai/features/chat/widgets/input/attachment_preview.dart';
@@ -22,16 +19,14 @@ import 'package:garbanzo_ai/features/chat/widgets/input/file_picker_helper.dart'
 import 'package:garbanzo_ai/features/chat/widgets/input/message_composer.dart';
 import 'package:garbanzo_ai/features/chat/widgets/input/pulsing_dot.dart';
 import 'package:garbanzo_ai/features/chat/widgets/input/voice_recording_helper.dart';
-import 'package:garbanzo_ai/features/friends/providers/friends_provider.dart';
-import 'package:garbanzo_ai/features/friends/widgets/friend_picker_field.dart';
 import 'package:garbanzo_ai/features/mentions/models/mention_candidate.dart';
 import 'package:garbanzo_ai/features/mentions/models/mention_sources.dart';
 import 'package:garbanzo_ai/features/mentions/widgets/mention_autocomplete.dart';
 import 'package:garbanzo_ai/features/mentions/widgets/mention_text_controller.dart';
 import 'package:garbanzo_ai/features/rooms/models/room_models.dart';
 import 'package:garbanzo_ai/features/rooms/providers/room_provider.dart';
-import 'package:garbanzo_ai/features/rooms/widgets/add_agent_dialog.dart';
 import 'package:garbanzo_ai/features/rooms/widgets/room_connection_banner.dart';
+import 'package:garbanzo_ai/features/rooms/widgets/room_members_agents_panel.dart';
 import 'package:garbanzo_ai/features/rooms/widgets/room_message_bubble.dart';
 import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
 
@@ -333,7 +328,9 @@ class _RoomChatViewState extends State<RoomChatView>
                                 child: show
                                     ? FloatingActionButton.small(
                                         heroTag: 'room_jump_to_bottom',
-                                        tooltip: 'Jump to latest message',
+                                        tooltip: AppLocalizations.of(
+                                          context,
+                                        )!.jumpToLatestMessage,
                                         onPressed: () => _scroll.resumeFollow(),
                                         child: const Icon(
                                           Icons.keyboard_arrow_down,
@@ -570,7 +567,7 @@ class _RoomChatViewState extends State<RoomChatView>
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (_) => const _MembersAgentsPanel(),
+      builder: (_) => const RoomMembersAgentsPanel(),
     );
   }
 }
@@ -695,258 +692,6 @@ class _ErrorBanner extends StatelessWidget {
             tooltip: AppLocalizations.of(context)!.labelRetry,
             onPressed: onDismiss,
             visualDensity: VisualDensity.compact,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MembersAgentsPanel extends StatelessWidget {
-  const _MembersAgentsPanel();
-
-  @override
-  Widget build(BuildContext context) {
-    final provider = context.watch<RoomProvider>();
-    final room = provider.currentRoom;
-    if (room == null) return const SizedBox.shrink();
-
-    final theme = Theme.of(context);
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-      shrinkWrap: true,
-      children: [
-        Text(
-          AppLocalizations.of(context)!.titleRoomMembers,
-          style: theme.textTheme.titleMedium,
-        ),
-        const SizedBox(height: 4),
-        for (final m in room.members)
-          ListTile(
-            leading: UserAvatar(
-              profilePictureB64: m.profilePictureB64,
-              displayName: m.displayName,
-              backgroundColor: provider.onlineUsers.contains(m.userId)
-                  ? Colors.green
-                  : Colors.grey,
-              foregroundColor: Colors.white,
-              radius: 20,
-            ),
-            title: Text(m.displayName),
-            subtitle: Text(_memberSubtitle(m)),
-            trailing: m.role == 'owner'
-                ? null
-                : IconButton(
-                    icon: const Icon(Icons.remove_circle_outline),
-                    tooltip: 'Remove member',
-                    onPressed: () => _confirmRemoveMember(context, provider, m),
-                  ),
-          ),
-        TextButton.icon(
-          onPressed: () => _showInviteDialog(context, provider),
-          icon: const Icon(Icons.person_add),
-          label: Text(AppLocalizations.of(context)!.labelInviteMembers),
-        ),
-        const Divider(height: 32),
-        Text(
-          AppLocalizations.of(context)!.titleRoomAgents,
-          style: theme.textTheme.titleMedium,
-        ),
-        const SizedBox(height: 4),
-        for (final a in room.agents)
-          ListTile(
-            leading: CircleAvatar(
-              backgroundColor: theme.colorScheme.tertiaryContainer,
-              foregroundColor: theme.colorScheme.onTertiaryContainer,
-              child: a.avatar != null && a.avatar!.isNotEmpty
-                  ? Text(a.avatar!, style: const TextStyle(fontSize: 18))
-                  : const Icon(Icons.smart_toy, size: 18),
-            ),
-            title: Text(a.name),
-            subtitle: Text(_agentSubtitle(a)),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.edit_outlined),
-                  tooltip: AppLocalizations.of(context)!.editAgentTitle,
-                  onPressed: () =>
-                      showAddAgentDialog(context, provider, existing: a),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.delete_outline),
-                  tooltip: 'Remove agent',
-                  onPressed: () => _confirmDeleteAgent(context, provider, a),
-                ),
-              ],
-            ),
-          ),
-        TextButton.icon(
-          onPressed: () => showAddAgentDialog(context, provider),
-          icon: const Icon(Icons.smart_toy_outlined),
-          label: Text(AppLocalizations.of(context)!.addAgentTitle),
-        ),
-      ],
-    );
-  }
-
-  /// Subtitle for a member row: show the email (when the title is a real name)
-  /// alongside the role; degrade to just the role when there's no name to
-  /// distinguish it from the email already shown in the title.
-  String _memberSubtitle(RoomMember m) {
-    final hasName = m.fullName != null && m.fullName!.trim().isNotEmpty;
-    return hasName ? '${m.userId} · ${m.role}' : m.role;
-  }
-
-  String _agentSubtitle(RoomAgent a) {
-    final parts = <String>[a.model, _modeLabel(a.responseMode)];
-    if (a.thinkingLevel != null) {
-      parts.add('thinking ${a.thinkingLevel!.label.toLowerCase()}');
-    }
-    if (a.isModerator) parts.add('moderator');
-    return parts.join(' · ');
-  }
-
-  String _modeLabel(String mode) {
-    switch (mode) {
-      case 'mention':
-        return 'on @mention';
-      case 'always':
-        return 'always replies';
-      case 'round_robin':
-        return 'round-robin';
-      case 'auto':
-        return 'auto (smart)';
-      default:
-        return mode;
-    }
-  }
-
-  Future<void> _confirmRemoveMember(
-    BuildContext context,
-    RoomProvider provider,
-    RoomMember member,
-  ) async {
-    final ok = await showAnimatedDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.titleRemoveMember),
-        content: Text('Remove ${member.userId} from this room?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(AppLocalizations.of(context)!.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(ctx).colorScheme.error,
-            ),
-            child: Text(AppLocalizations.of(context)!.remove),
-          ),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    try {
-      await provider.removeMember(member.userId);
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Failed to remove member: $e')));
-      }
-    }
-  }
-
-  Future<void> _confirmDeleteAgent(
-    BuildContext context,
-    RoomProvider provider,
-    RoomAgent agent,
-  ) async {
-    final ok = await showAnimatedDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.titleDeleteAgent),
-        content: Text('Delete agent ${agent.name}? This cannot be undone.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(AppLocalizations.of(context)!.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(ctx).colorScheme.error,
-            ),
-            child: Text(AppLocalizations.of(context)!.delete),
-          ),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    try {
-      await provider.deleteAgent(agent.id);
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Failed to delete agent: $e')));
-      }
-    }
-  }
-
-  Future<void> _showInviteDialog(
-    BuildContext context,
-    RoomProvider provider,
-  ) async {
-    final pickerKey = GlobalKey<FriendPickerFieldState>();
-    final memberEmails =
-        provider.currentRoom?.members.map((m) => m.userId).toSet() ?? {};
-    // Fresh friends for the picker suggestions; best-effort.
-    unawaited(context.read<FriendsProvider>().refresh());
-
-    await showAnimatedDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.labelInviteMembers),
-        content: SizedBox(
-          width: 420,
-          child: Consumer<FriendsProvider>(
-            builder: (_, friends, _) => FriendPickerField(
-              key: pickerKey,
-              friends: friends.friends,
-              label: 'Friends or any email',
-              excludeEmails: memberEmails,
-              onChanged: (_) {},
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(AppLocalizations.of(context)!.cancel),
-          ),
-          FilledButton(
-            onPressed: () async {
-              pickerKey.currentState?.commitPendingText();
-              final emails = pickerKey.currentState?.selectedEmails ?? const [];
-              if (emails.isEmpty) return;
-              try {
-                for (final email in emails) {
-                  await provider.addMember(email);
-                }
-                if (ctx.mounted) Navigator.of(ctx).pop();
-              } catch (e) {
-                if (ctx.mounted) {
-                  ScaffoldMessenger.of(
-                    ctx,
-                  ).showSnackBar(SnackBar(content: Text('Failed: $e')));
-                }
-              }
-            },
-            child: Text(AppLocalizations.of(context)!.invite),
           ),
         ],
       ),

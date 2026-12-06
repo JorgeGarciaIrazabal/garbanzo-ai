@@ -15,6 +15,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+from . import common
 from .common import WorkflowError
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8001"
@@ -33,9 +34,8 @@ def load_spec(root: Path, path: Path, report_id: str) -> dict[str, Any]:
         raise WorkflowError("behavior spec is outside the repository") from exc
     if not (root / ".git").exists():
         raise WorkflowError("behavior verification requires a Git repository")
-    from .common import run
 
-    tracked = run(root, ["git", "ls-files", "--error-unmatch", relative.as_posix()]).strip()
+    tracked = common.run(root, ["git", "ls-files", "--error-unmatch", relative.as_posix()]).strip()
     if tracked != relative.as_posix():
         raise WorkflowError("behavior spec must be committed and tracked")
     value = json.loads(resolved.read_text(encoding="utf-8"))

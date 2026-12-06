@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import DateTime, ForeignKey, String, func
+from sqlalchemy import DateTime, ForeignKey, String, func, select
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.config import get_settings
@@ -57,8 +57,6 @@ class UserMemory(Base):
 
         Optionally scoped to a specific user.
         """
-        from sqlalchemy import select
-
         query = select(cls).where(cls.is_active == True)  # noqa: E712
         if user_id is not None:
             query = query.where(cls.user_id == user_id)

@@ -6,13 +6,13 @@ import 'package:provider/provider.dart';
 
 import 'package:garbanzo_ai/core/responsive.dart';
 import 'package:garbanzo_ai/core/smart_scroll_controller.dart';
-import 'package:garbanzo_ai/features/chat/models/chat_attachment.dart';
 import 'package:garbanzo_ai/features/chat/models/conversation.dart';
 import 'package:garbanzo_ai/features/chat/providers/chat_provider.dart';
 import 'package:garbanzo_ai/features/chat/providers/model_provider.dart';
 import 'package:garbanzo_ai/features/chat/providers/read_aloud_auto_play_tracker.dart';
 import 'package:garbanzo_ai/features/chat/providers/read_aloud_controller.dart';
 import 'package:garbanzo_ai/features/chat/services/transcript_export_service.dart';
+import 'package:garbanzo_ai/features/chat/utils/composer_conversation.dart';
 import 'package:garbanzo_ai/features/chat/widgets/chat_app_bar.dart';
 import 'package:garbanzo_ai/features/chat/widgets/chat_drop_zone.dart';
 import 'package:garbanzo_ai/features/chat/widgets/chat_input_widget.dart';
@@ -36,33 +36,8 @@ import 'package:garbanzo_ai/features/topics/providers/topic_discovery_provider.d
 import 'package:garbanzo_ai/features/topics/widgets/active_context_panel.dart';
 import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
 
-@visibleForTesting
-Future<void> submitChatComposerMessage({
-  required ChatProvider chatProvider,
-  required TopicDiscoveryProvider topicDiscovery,
-  required String message,
-  required List<ChatAttachment> attachments,
-}) async {
-  if (topicDiscovery.startingTopic || chatProvider.isSending) return;
-  // The landing map is the "no topic chosen yet" surface: every explicit
-  // selection closes it (setSelectedTopic/activate set showLanding false), so
-  // while it is visible a send starts a clean regular thread. Do not key this
-  // on `selectedTopic` — the delayed server sync (synchronizeSelectedTopic)
-  // repopulates it from the primary's persisted active topic without closing
-  // the landing, which would append the message to the primary's loaded
-  // history instead of opening an empty thread (user report 41c79409).
-  final startsRegularThread =
-      chatProvider.currentConversation?.isPrimary == true &&
-      topicDiscovery.showLanding;
-  if (startsRegularThread) {
-    await chatProvider.createConversation(
-      initialMessage: message,
-      initialAttachments: attachments,
-    );
-    return;
-  }
-  await chatProvider.sendMessage(message, attachments: attachments);
-}
+export 'package:garbanzo_ai/features/chat/utils/composer_conversation.dart'
+    show submitChatComposerMessage;
 
 /// Main chat page with conversation sidebar and message area.
 ///
@@ -720,26 +695,12 @@ class _ChatPageContentState extends State<_ChatPageContent>
                                     await chatProvider.loadConversation(id);
                                   }
                                 },
-                                ensureFolderConversation: () async {
-                                  final discovery = context
-                                      .read<TopicDiscoveryProvider>();
-                                  var conversation =
-                                      chatProvider.currentConversation;
-                                  if (conversation == null ||
-                                      (conversation.isPrimary &&
-                                          discovery.showLanding)) {
-                                    conversation = await chatProvider
-                                        .createConversation();
-                                    if (conversation == null) {
-                                      throw StateError(
-                                        chatProvider.error ??
-                                            'Could not create conversation',
-                                      );
-                                    }
-                                    discovery.conversationStarted();
-                                  }
-                                  return conversation.id;
-                                },
+                                ensureFolderConversation: () =>
+                                    ensureComposerFolderConversation(
+                                      chatProvider: chatProvider,
+                                      topicDiscovery: context
+                                          .read<TopicDiscoveryProvider>(),
+                                    ),
                                 onSend: (message, attachments) async {
                                   final merged = [...attachments];
                                   if (provider.pendingAttachments != null) {

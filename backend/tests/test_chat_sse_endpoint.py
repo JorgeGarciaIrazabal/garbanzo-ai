@@ -216,7 +216,7 @@ async def test_detached_turn_finishes_after_sse_consumer_disconnect(
     db_session, visual, monkeypatch
 ):
     """Losing Android's response socket must not cancel model generation."""
-    from app.api.v1.endpoints.chat import _sse_stream
+    from app.api.chat_sse import chat_sse_stream as _sse_stream
 
     provider = _GatedProvider()
     if visual:
@@ -293,7 +293,7 @@ async def test_detached_turn_finishes_after_sse_consumer_disconnect(
 async def test_client_tool_request_chunk_serializes_with_its_type():
     """A client_tool_request chunk (idea 17) maps to its own SSE event type so
     the desktop client knows to serve the read locally."""
-    from app.api.v1.endpoints.chat import _sse_stream
+    from app.api.chat_sse import chat_sse_stream as _sse_stream
 
     async def _one() -> AsyncIterator[ChatChunk]:
         yield ChatChunk(

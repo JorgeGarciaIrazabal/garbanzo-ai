@@ -147,6 +147,30 @@ String? _serverDetail(Object error) {
   return detail;
 }
 
+/// Lightweight disposal guard for [ChangeNotifier] controllers that manage
+/// custom state fields without [GuardedStateMixin]'s single `error`/`isLoading`
+/// pair, suppressing post-[dispose] [notifyListeners] calls when async work
+/// completes after an [AuthState.epoch] bump or widget teardown.
+mixin DisposableNotifierMixin on ChangeNotifier {
+  bool _disposed = false;
+
+  /// Whether [dispose] has been called on this notifier.
+  @protected
+  bool get isDisposed => _disposed;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  @override
+  void notifyListeners() {
+    if (_disposed) return;
+    super.notifyListeners();
+  }
+}
+
 /// Mixin for [ChangeNotifier] providers that removes the copy-pasted
 /// `String? _error` / `bool _isLoading` / `catch (e) { _error = '…$e'; … }`
 /// boilerplate. Wrap an async operation in [runGuarded] and it will manage the
@@ -180,6 +204,12 @@ mixin GuardedStateMixin on ChangeNotifier {
   void dispose() {
     _disposed = true;
     super.dispose();
+  }
+
+  @override
+  void notifyListeners() {
+    if (_disposed) return;
+    super.notifyListeners();
   }
 
   /// Clear any current [error] and notify listeners (only if something changed).

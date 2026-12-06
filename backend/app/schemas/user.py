@@ -32,10 +32,6 @@ class UserOut(BaseModel):
     model_config = {"from_attributes": True}
 
 
-class UserInDB(UserOut):
-    hashed_password: str
-
-
 class UserUpdate(BaseModel):
     """Partial update of the authenticated user's profile."""
 

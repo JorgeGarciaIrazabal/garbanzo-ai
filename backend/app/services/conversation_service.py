@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 SNIPPET_CONTEXT_CHARS = 100
 
 
-def _build_snippet(content: str, query: str, context: int = SNIPPET_CONTEXT_CHARS) -> str:
+def build_snippet(content: str, query: str, context: int = SNIPPET_CONTEXT_CHARS) -> str:
     """Short excerpt around first occurrence of query (case-insensitive); fallback to head."""
     if not content:
         return ""
@@ -50,6 +50,9 @@ def _build_snippet(content: str, query: str, context: int = SNIPPET_CONTEXT_CHAR
     prefix = "..." if start > 0 else ""
     suffix = "..." if end < len(content) else ""
     return f"{prefix}{content[start:end]}{suffix}"
+
+
+_build_snippet = build_snippet
 
 
 def _like_pattern(raw: str) -> str:

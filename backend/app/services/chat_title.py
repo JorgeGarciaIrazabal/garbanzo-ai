@@ -3,6 +3,8 @@
 import logging
 import re
 
+from app.db import session as db_session
+from app.models.conversation import Conversation
 from app.schemas.chat import ChatOptions
 from app.services.llm_provider import LLMProvider
 from app.services.llm_provider import Message as LLMMessage
@@ -50,10 +52,7 @@ async def generate_and_persist_title(
         title = await generate_conversation_title(provider, model, user_text, assistant_text)
         if not title:
             return
-        from app.db.session import async_session_maker
-        from app.models.conversation import Conversation
-
-        async with async_session_maker() as db:
+        async with db_session.async_session_maker() as db:
             conversation = await db.get(Conversation, conversation_id)
             if conversation is not None:
                 conversation.title = title

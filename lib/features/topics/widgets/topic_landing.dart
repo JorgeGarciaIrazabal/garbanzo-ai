@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'package:garbanzo_ai/core/l10n_extension.dart';
 import 'package:garbanzo_ai/features/chat/models/style.dart';
 import 'package:garbanzo_ai/features/chat/providers/model_provider.dart';
 import 'package:garbanzo_ai/features/chat/providers/style_provider.dart';
@@ -11,10 +12,6 @@ import 'package:garbanzo_ai/features/topics/providers/topic_discovery_provider.d
 import 'package:garbanzo_ai/features/topics/widgets/topic_breadcrumbs.dart';
 import 'package:garbanzo_ai/features/topics/widgets/topic_field.dart';
 import 'package:garbanzo_ai/features/topics/widgets/topic_starter_card.dart';
-import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
-
-AppLocalizations _l10n(BuildContext c) =>
-    AppLocalizations.of(c) ?? lookupAppLocalizations(const Locale('en'));
 
 class TopicLanding extends StatefulWidget {
   const TopicLanding({
@@ -77,10 +74,11 @@ class _TopicLandingState extends State<TopicLanding> {
   }
 
   /// A new-topic window composes a clean slate: the user's default style
-  /// (or last-used fallback) is selected, thinking starts at Medium, and the
-  /// next thread adopts those settings when it is created. Runs on startup
-  /// and every New topic action; providers are optional so widget tests that
-  /// mount the landing alone keep working.
+  /// (or last-used fallback) is selected, preserving its saved thinking level
+  /// (defaulting to Medium only when Auto/absent), and the next thread adopts
+  /// those settings when it is created. Runs on startup and every New topic
+  /// action; providers are optional so widget tests that mount the landing
+  /// alone keep working.
   Future<void> _seedNewTopicDefaults() async {
     final topics = _topics;
     if (topics == null || !mounted) return;
@@ -124,7 +122,7 @@ class _TopicLandingState extends State<TopicLanding> {
   @override
   Widget build(BuildContext context) {
     final p = context.watch<TopicDiscoveryProvider>();
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
     final styles = context.watch<StyleProvider?>();
     final topics = p.visibleTopics;
     final parentLabel = p.searchQuery.isEmpty ? p.path.lastOrNull?.label : null;
@@ -286,7 +284,7 @@ class _ModeSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
     return Center(
       child: Container(
         key: const ValueKey('topic_mode_selector'),
@@ -380,7 +378,7 @@ class _SomethingNewButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
     return Material(
       color: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -459,7 +457,7 @@ class _PromptCard extends StatelessWidget {
               const SizedBox(width: 9),
               Expanded(
                 child: Text(
-                  _l10n(context).topicFocusHint,
+                  context.l10n.topicFocusHint,
                   style: theme.textTheme.labelLarge?.copyWith(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
@@ -517,10 +515,7 @@ class _LandingNotice extends StatelessWidget {
           ),
           if (onRetry != null) ...[
             const SizedBox(height: 12),
-            TextButton(
-              onPressed: onRetry,
-              child: Text(_l10n(context).tryAgain),
-            ),
+            TextButton(onPressed: onRetry, child: Text(context.l10n.tryAgain)),
           ],
         ],
       ),
@@ -529,11 +524,10 @@ class _LandingNotice extends StatelessWidget {
 }
 
 String _localizedTopicError(BuildContext c, String e) => switch (e) {
-  'Could not start the topic conversation' => _l10n(c).topicSwitchFailed,
-  'Topics are temporarily unavailable' => _l10n(c).messageCouldNotReachServer,
-  'Historical context is temporarily limited' => _l10n(
-    c,
-  ).historicalContextLimited,
+  'Could not start the topic conversation' => c.l10n.topicSwitchFailed,
+  'Topics are temporarily unavailable' => c.l10n.messageCouldNotReachServer,
+  'Historical context is temporarily limited' =>
+    c.l10n.historicalContextLimited,
   _ => e,
 };
 
@@ -610,7 +604,7 @@ class _TopicSearchBar extends StatelessWidget {
         onChanged: onChanged,
         style: theme.textTheme.bodyMedium,
         decoration: InputDecoration(
-          hintText: _l10n(context).searchTopicsHint,
+          hintText: context.l10n.searchTopicsHint,
           hintStyle: theme.textTheme.bodyMedium?.copyWith(
             color: cs.onSurfaceVariant.withValues(alpha: 0.7),
           ),

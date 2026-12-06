@@ -9,12 +9,17 @@ SECRET_KEY=                      # Required — JWT signing key
 DATABASE_URL=postgresql+asyncpg://garbanzo:garbanzo_dev@localhost:5432/garbanzo_ai
 
 LLM_PROVIDER=ollama
-OLLAMA_BASE_URL=http://localhost:11434   # host.docker.internal when in Docker
+OLLAMA_BASE_URL=http://host.docker.internal:11434   # use http://localhost:11434 on native host
+OLLAMA_API_KEY=                                     # optional cloud/MCP bearer key read from process env
 DEFAULT_MODEL=deepseek-v4.1-flash:cloud        # multimodal chats and general internal calls
 MEMORY_EXTRACTION_MODEL=deepseek-v4.1-flash:cloud    # daily automatic memory extraction
 SCHEDULED_ACTION_MODEL=deepseek-v4.1-flash:cloud     # scheduled actions without an explicit model
 LLM_CONTEXT_WINDOW=300000    # total context: prompt, history, tools and generated response;
                               # clamped to the model's supported maximum
+MEMORY_TOKEN_BUDGET=4000     # injected user-memory token cap per turn
+KB_TOKEN_BUDGET=8000         # injected knowledge-base token cap per turn
+MEMORY_TOP_K=20              # max retrieved user memories before budget trim
+LLM_IMAGE_MAX_DIM=1024       # max pixel edge before vision storage/inference
 TOOL_RESULT_MAX_CHARS=32000  # generic per-result persistence/model cap; web tools use smaller excerpts
 
 # Primary-chat topic context: realtime provisional + hourly deterministic manifest + optional 1-call/user curator (never per-topic). Threads use legacy.
@@ -24,17 +29,15 @@ TOPIC_CONSOLIDATION_INTERVAL_MINUTES=60
 TOPIC_CONSOLIDATION_CONCURRENCY=2  # max concurrent dirty-user jobs (still 1 curator call/user)
 TOPIC_REALTIME_BATCH_SIZE=100
 
-# Blank MODEL is a fatal misconfiguration when TOPIC_CONTEXT_ENABLED is on:
-# topic graph curation has no model to call and the backend refuses to boot.
+# Blank TOPIC_CURATOR_MODEL is a fatal misconfiguration when TOPIC_CONTEXT_ENABLED is on
+# (Settings defaults to "" so operators must choose an explicit local or cloud model).
 # Local Ollama needs a loopback URL in local_only; :cloud needs cloud_allowed
 # (filtered manifest, untrusted JSON, retry once). Changing model/prompt re-queues topics.
 TOPIC_CURATOR_PROVIDER=ollama
-TOPIC_CURATOR_MODEL=deepseek-v4.1-flash:cloud
+TOPIC_CURATOR_MODEL=
 TOPIC_CURATOR_THINKING=medium
-TOPIC_REALTIME_MODEL=
 TOPIC_CONTEXT_PRIVACY_MODE=local_only
-# Cloud opt-in: TOPIC_CURATOR_MODEL=deepseek-v4.1-flash:cloud + TOPIC_CONTEXT_PRIVACY_MODE=cloud_allowed
-TOPIC_BOOTSTRAP_TIMEOUT_SECONDS=12
+# Cloud opt-in example: TOPIC_CURATOR_MODEL=deepseek-v4.1-flash:cloud + TOPIC_CONTEXT_PRIVACY_MODE=cloud_allowed
 
 # STT: "local" (in-process faster-whisper) or "remote" (Docker container)
 STT_MODE=local
@@ -44,10 +47,10 @@ STT_LANGUAGE=auto        # server default when a request omits `language`; "auto
                          # detects per clip, or force an ISO code (e.g. "en").
                          # POST /stt/transcribe's per-request `language` field
                          # always overrides this for that request (idea 13).
+STT_BEAM_SIZE=1
+STT_VAD_MAX_DURATION=10.0
 FASTER_WHISPER_URL=http://localhost:8010  # only used if stt_mode=remote
 
-DEFAULT_TTS_VOICE=af_heart
-DEFAULT_TTS_SPEED=1.0
 TTS_DEVICE=auto          # "auto", "cpu", or "cuda"; forced cuda fails if unavailable
 KOKORO_MODEL_DIR=data/kokoro/models/v1_0
 KOKORO_VOICES_DIR=data/kokoro/voices
@@ -76,16 +79,24 @@ AUTO_ERROR_REPORTS=true
 TEST_USER_EMAIL=          # Optional — auto-creates test user on startup
 TEST_USER_PASSWORD=
 
-# Admin promotion at startup (comma-separated emails)
+# Admin promotion & CORS / Rate limiting
+CORS_ORIGINS=http://localhost:3000,http://localhost:8000
 ADMIN_EMAILS=
+RATE_LIMIT_ENABLED=false
+RATE_LIMIT_CHAT_PER_MINUTE=20
+RATE_LIMIT_TTS_PER_MINUTE=30
+RATE_LIMIT_STT_PER_MINUTE=30
+RATE_LIMIT_SYSTEM_PROMPT_GENERATE_PER_MINUTE=10
 
 # Knowledge Base / RAG
 EMBEDDING_MODEL=nomic-embed-text
 EMBEDDING_DIM=768
 KB_CHUNK_SIZE=1000
 KB_CHUNK_OVERLAP=150
-KB_TOP_K=5
+KB_TOP_K=10
 KB_MAX_FILE_SIZE_MB=25
+KB_MIN_SCORE=0.35
+KB_SEMANTIC_WEIGHT=0.7
 KB_BACKGROUND_EMBEDDING=true
 
 # Reverse geocoding for opt-in coarse location (dynamic <context> block).
@@ -119,7 +130,12 @@ WORKFLOW_IDLE_TIMEOUT_SECONDS=600     # 10 minutes with NO signal at all → end
 
 # Micro-apps agentic workspace (dev points at a locally-managed repo)
 MICROAPPS_REPO_PATH=/abs/path/to/micro-apps
+MICROAPPS_DEV_PORT_BASE=8100
+MICROAPPS_OPENCODE_BIN=opencode
+MICROAPPS_PUBLISH_REMOTE=origin
+MICROAPPS_WORKTREES_DIR=.worktrees
 MICROAPPS_OPENCODE_MODEL=ollama/deepseek-v4.1-flash:cloud
+MICROAPPS_PULL_INTERVAL_MINUTES=10
 # Deployment-only (set via deploy/docker-compose.yml, not backend/.env):
 #   MICROAPPS_GIT_URL      — clone URL; also enables the periodic sync job
 #   MICROAPPS_PROXY_MODE   — serve the panel via the backend /micro-apps proxy

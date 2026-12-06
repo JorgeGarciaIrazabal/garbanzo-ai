@@ -45,23 +45,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get apply => 'Aplicar';
 
   @override
-  String attachedImageLabel(String name) {
-    return 'Imagen adjunta: $name';
-  }
-
-  @override
   String get authErrorIncorrectEmailOrPassword =>
       'Correo o contraseña incorrectos';
 
   @override
   String get autoJumpInWhenRelevantLlm =>
       'Auto — intervenir cuando sea relevante (LLM)';
-
-  @override
-  String get autoLowercase => 'auto';
-
-  @override
-  String get autoModel => 'Auto';
 
   @override
   String get block => 'Bloquear';
@@ -95,15 +84,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hacer commit y desplegar en GitHub Pages.';
 
   @override
-  String get composeAStyle => 'Componer un estilo';
-
-  @override
   String get confirm => 'Confirmar';
-
-  @override
-  String couldNotUpdate(String error) {
-    return 'No se ha podido actualizar: $error';
-  }
 
   @override
   String get create => 'Crear';
@@ -114,19 +95,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String deleteAgentConfirmation(String name) {
     return '¿Eliminar el agente $name? Esta acción no se puede deshacer.';
-  }
-
-  @override
-  String get deleteLowercase => 'eliminar';
-
-  @override
-  String deleteRoomConfirmation(String name) {
-    return '¿Eliminar \"$name\"? Esta acción no se puede deshacer.';
-  }
-
-  @override
-  String deleteStyleTitle(String name) {
-    return '¿Eliminar \"$name\"?';
   }
 
   @override
@@ -150,105 +118,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get editEllipsis => 'Editar…';
 
   @override
-  String editTemplateTitle(String name) {
-    return 'Editar \"$name\"';
-  }
-
-  @override
-  String errorWithDetails(String error) {
-    return 'Error: $error';
-  }
-
-  @override
-  String get failedToAcceptRequest => 'Error al aceptar la solicitud';
-
-  @override
-  String get failedToAcceptShare => 'Error al aceptar la compartición';
-
-  @override
-  String get failedToBlockUser => 'Error al bloquear al usuario';
-
-  @override
-  String get failedToCreateMemory => 'Error al crear el recuerdo';
-
-  @override
-  String get failedToCreateScheduledAction =>
-      'Error al crear la acción programada';
-
-  @override
-  String get failedToCreateTemplate => 'Error al crear la plantilla';
-
-  @override
-  String get failedToDeactivateMemory => 'Error al desactivar el recuerdo';
-
-  @override
-  String get failedToDeclineRequest => 'Error al rechazar la solicitud';
-
-  @override
-  String get failedToDeclineShare => 'Error al rechazar la compartición';
-
-  @override
   String failedToDeleteAgent(String error) {
     return 'Error al eliminar el agente: $error';
   }
-
-  @override
-  String get failedToDeleteDocument => 'Error al eliminar el documento';
-
-  @override
-  String failedToDeleteRoom(String error) {
-    return 'Error al eliminar la sala: $error';
-  }
-
-  @override
-  String get failedToDeleteScheduledAction =>
-      'Error al eliminar la acción programada';
-
-  @override
-  String get failedToDeleteStyle => 'Error al eliminar el estilo';
-
-  @override
-  String get failedToDeleteTemplate => 'Error al eliminar la plantilla';
-
-  @override
-  String failedToEditMessage(String error) {
-    return 'Error al editar el mensaje: $error';
-  }
-
-  @override
-  String get failedToLoadDocuments => 'Error al cargar los documentos';
-
-  @override
-  String get failedToLoadFriends => 'Error al cargar los amigos';
-
-  @override
-  String get failedToLoadMemories => 'Error al cargar los recuerdos';
-
-  @override
-  String get failedToLoadModels => 'Error al cargar los modelos';
-
-  @override
-  String get failedToLoadNotifications => 'Error al cargar las notificaciones';
-
-  @override
-  String get failedToLoadScheduledActions =>
-      'Error al cargar las acciones programadas';
-
-  @override
-  String get failedToLoadStyles => 'Error al cargar los estilos';
-
-  @override
-  String get failedToLoadSystemPrompts =>
-      'Error al cargar las instrucciones del sistema';
-
-  @override
-  String get failedToLoadTools => 'Error al cargar las herramientas';
-
-  @override
-  String get failedToLoadUsage => 'Error al cargar el uso';
-
-  @override
-  String get failedToRemoveFriend => 'Error al eliminar al amigo';
 
   @override
   String failedToRemoveMember(String error) {
@@ -256,63 +128,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get failedToRenderDiagram => 'Error al renderizar el diagrama';
-
-  @override
-  String get failedToSaveDefaultPrompt =>
-      'Error al guardar la instrucción predeterminada';
-
-  @override
-  String failedToSaveMemory(String error) {
-    return 'Error al guardar el recuerdo: $error';
-  }
-
-  @override
-  String get failedToSaveStyle => 'Error al guardar el estilo';
-
-  @override
-  String get failedToSendFriendRequest =>
-      'Error al enviar la solicitud de amistad';
-
-  @override
-  String failedToSendMessage(String error) {
-    return 'Error al enviar el mensaje: $error';
-  }
-
-  @override
-  String get failedToShare => 'Error al compartir';
-
-  @override
-  String get failedToUnblockUser => 'Error al desbloquear al usuario';
-
-  @override
-  String get failedToUpdateMemory => 'Error al actualizar el recuerdo';
-
-  @override
-  String failedToUpdateMemorySetting(String error) {
-    return 'Error al actualizar el ajuste de recuerdos: $error';
-  }
-
-  @override
-  String get failedToUpdateScheduledAction =>
-      'Error al actualizar la acción programada';
-
-  @override
-  String get failedToUpdateStyle => 'Error al actualizar el estilo';
-
-  @override
-  String get failedToUpdateTemplate => 'Error al actualizar la plantilla';
-
-  @override
-  String get failedToUploadDocument => 'Error al subir el documento';
-
-  @override
   String get feedbackToApply => 'Comentarios a aplicar:';
-
-  @override
-  String filesTooLarge(String files) {
-    return 'Archivos demasiado grandes:\n$files';
-  }
 
   @override
   String get fromYourKnowledgeBase => 'De tu base de conocimientos';
@@ -321,23 +137,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get headingSignIn => 'Iniciar sesión';
 
   @override
-  String get hintApiKeyAbcNdebug1 => 'API_KEY=abc\\nDEBUG=1';
-
-  @override
   String get hintAtLeast6Characters => 'Al menos 6 caracteres';
 
   @override
   String get hintBearer => 'Bearer …';
 
   @override
-  String get hintBug => 'error';
-
-  @override
   String get hintDeepWorkQuickAnswers =>
       'Trabajo profundo, respuestas rápidas…';
-
-  @override
-  String get hintEG09MonFri => 'p. ej. \"0 9 * * mon-fri\"';
 
   @override
   String get hintEGFilesystem => 'p. ej. filesystem';
@@ -347,9 +154,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hintEGMakeItFriendlier => 'p. ej. Hazlo más amable';
-
-  @override
-  String get hintEGMorningStandup => 'p. ej. \"Reunión diaria\"';
 
   @override
   String get hintEGProductBrainstorm => 'p. ej. Lluvia de ideas de producto';
@@ -399,11 +203,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invite => 'Invitar';
 
   @override
-  String itemAddedToYourNouns(String name, String noun) {
-    return '\"$name\" se ha añadido a tus ${noun}s';
-  }
-
-  @override
   String get labelAgentName => 'Nombre del agente';
 
   @override
@@ -420,9 +219,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get labelBug => 'Error';
-
-  @override
-  String get labelChats => 'Chats';
 
   @override
   String get labelCity => 'Ciudad';
@@ -467,36 +263,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get labelEnvKeyValueOnePerLine => 'Env (KEY=VALUE, uno por línea)';
 
   @override
-  String get labelFailedToCreateServer => 'Error al crear el servidor';
-
-  @override
-  String get labelFailedToCreateUser => 'Error al crear el usuario';
-
-  @override
-  String get labelFailedToDeleteServer => 'Error al eliminar el servidor';
-
-  @override
-  String get labelFailedToLoadServers => 'Error al cargar los servidores';
-
-  @override
-  String get labelFailedToLoadUsers => 'Error al cargar los usuarios';
-
-  @override
-  String get labelFailedToSyncModels => 'Error al sincronizar los modelos';
-
-  @override
-  String get labelFailedToTestServer => 'Error al probar el servidor';
-
-  @override
-  String get labelFailedToUpdateModel => 'Error al actualizar el modelo';
-
-  @override
-  String get labelFailedToUpdateServer => 'Error al actualizar el servidor';
-
-  @override
-  String get labelFailedToUpdateUser => 'Error al actualizar el usuario';
-
-  @override
   String get labelFeature => 'Funcionalidad';
 
   @override
@@ -524,13 +290,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get labelModel => 'Modelo';
 
   @override
-  String get labelMonospace => 'monoespaciado';
-
-  @override
   String get labelName => 'Nombre';
-
-  @override
-  String get labelNew => 'Nueva';
 
   @override
   String get labelNewChat => 'Nueva conversación';
@@ -558,9 +318,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get labelPublish => 'Publicar';
-
-  @override
-  String get labelPublishing => 'Publicando…';
 
   @override
   String get labelRecurring => 'Recurrente';
@@ -668,11 +425,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get members => 'Miembros';
 
   @override
-  String memoriesInformedReply(String count) {
-    return '$count recuerdos guardados sobre ti han informado esta respuesta';
-  }
-
-  @override
   String get memory => 'Recuerdo';
 
   @override
@@ -680,11 +432,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get messageConversationDeleted => 'Conversación eliminada';
-
-  @override
-  String messageFailed(String error) {
-    return 'Error: $error';
-  }
 
   @override
   String get messageFailedToRemoveProfilePicture =>
@@ -719,11 +466,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esto elimina el estilo guardado, no los chats.';
 
   @override
-  String modelIdIsNotInstalled(String modelId) {
-    return '$modelId no está instalado';
-  }
-
-  @override
   String get noAppToDisplay => 'No hay ninguna micro-app para mostrar';
 
   @override
@@ -752,26 +494,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cambia solo entre estos; si no hay ninguno, permite cualquiera';
 
   @override
-  String pushServiceForegroundMessage(String title) {
-    return '[PushService] mensaje en primer plano: $title';
-  }
-
-  @override
   String get releasePage => 'Página de la versión';
 
   @override
   String get remove => 'Eliminar';
 
   @override
-  String removeDocumentConfirmation(String filename) {
-    return '¿Eliminar \"$filename\" de tu base de conocimientos?';
-  }
-
-  @override
   String get removeFriend => 'Eliminar amigo';
-
-  @override
-  String get removeLowercase => 'eliminar';
 
   @override
   String removeMemberFromRoomMessage(String userId) {
@@ -799,50 +528,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get semanticLabelBlockMath => 'matemáticas en bloque';
-
-  @override
-  String get semanticLabelInlineMath => 'matemáticas en línea';
-
-  @override
-  String get semanticLabelMuted => 'Silenciado';
-
-  @override
-  String get semanticLabelTool => 'herramienta';
-
-  @override
   String get settings => 'Ajustes';
 
   @override
-  String shareItemTitle(String itemName) {
-    return 'Compartir \"$itemName\"';
-  }
-
-  @override
   String get shareWithAFriend => 'Compartir con un amigo…';
-
-  @override
-  String sharedItemFromSender(String senderEmail) {
-    return 'de $senderEmail';
-  }
-
-  @override
-  String sharedItemTitle(String name, String noun) {
-    return '\"$name\" ($noun)';
-  }
-
-  @override
-  String get startAConversationToSetA =>
-      'Empieza una conversación para establecer una instrucción';
 
   @override
   String get submit => 'Enviar';
 
   @override
   String get tabMcpServers => 'Servidores MCP';
-
-  @override
-  String get tabModels => 'Modelos';
 
   @override
   String get tabReports => 'Informes';
@@ -852,11 +547,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get templates => 'Plantillas';
-
-  @override
-  String testingServer(String name) {
-    return 'Probando $name…';
-  }
 
   @override
   String get thinking => 'Pensando';
@@ -873,9 +563,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get titleAllTools => 'Todas las herramientas';
-
-  @override
-  String get titleAppSettings => 'Ajustes de la app';
 
   @override
   String get titleAppearance => 'Apariencia';
@@ -909,9 +596,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Gráficos por modelo, conversación y día';
 
   @override
-  String get titleChat => 'Chat';
-
-  @override
   String get titleChatResponses => 'Respuestas del chat';
 
   @override
@@ -920,9 +604,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get titleConversationSystemPrompt =>
       'Instrucción del sistema de la conversación';
-
-  @override
-  String get titleCreateMemory => 'Crear recuerdo';
 
   @override
   String get titleCreateUser => 'Crear usuario';
@@ -946,9 +627,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get titleDeleteMcpServer => '¿Eliminar servidor MCP?';
 
   @override
-  String get titleDeleteMemory => 'Eliminar recuerdo';
-
-  @override
   String get titleDeleteRoom => '¿Eliminar sala?';
 
   @override
@@ -959,12 +637,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Mostrar tokens y tiempo de respuesta';
 
   @override
-  String get titleEditMcpServer => 'Editar servidor MCP';
-
-  @override
-  String get titleEditMemory => 'Editar recuerdo';
-
-  @override
   String get titleEditMessage => 'Editar mensaje';
 
   @override
@@ -972,9 +644,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get titleEditStyle => 'Editar estilo';
-
-  @override
-  String get titleEnabled => 'Activado';
 
   @override
   String get titleFriendRequestsAndAccepts =>
@@ -987,20 +656,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get titleFriends => 'Amigos';
 
   @override
-  String get titleGlobalDefault => 'Valor global predeterminado';
-
-  @override
-  String get titleGlobalDefaultSystemPrompt =>
-      'Instrucción del sistema global predeterminada';
-
-  @override
   String get titleKnowledgeBase => 'Base de conocimientos';
 
   @override
   String get titleKnowledgeBasePage => 'Base de Conocimientos';
-
-  @override
-  String get titleLlmModel => 'Modelo LLM';
 
   @override
   String get titleMemories => 'Recuerdos';
@@ -1016,9 +675,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get titleMyLanguages => 'Mis idiomas';
-
-  @override
-  String get titleNewMcpServer => 'Nuevo servidor MCP';
 
   @override
   String get titleNewRoom => 'Nueva sala';
@@ -1141,9 +797,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get titleSystemAlerts => 'Alertas del sistema';
 
   @override
-  String get titleSystemPrompt => 'Instrucción del sistema';
-
-  @override
   String get titleTakePhoto => 'Hacer foto';
 
   @override
@@ -1179,10 +832,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get titleUseMemory => 'Usar recuerdos';
 
   @override
-  String get titleUsersModelsMcpServersReports =>
-      'Usuarios, modelos, servidores MCP e informes';
-
-  @override
   String get titleVoice => 'Voz';
 
   @override
@@ -1210,9 +859,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get unblock => 'Desbloquear';
 
   @override
-  String get unexpectedError => 'Error inesperado';
-
-  @override
   String get update => 'Actualizar';
 
   @override
@@ -1222,11 +868,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get usedForNewChats => 'Usado para chats nuevos';
-
-  @override
-  String userCreatedMessage(String email) {
-    return 'Usuario $email creado';
-  }
 
   @override
   String get validationErrorRequired => 'Obligatorio';
@@ -1256,20 +897,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Introduce un correo electrónico válido';
 
   @override
-  String get validatorEnterAnEmail => 'Introduce un correo electrónico';
-
-  @override
-  String get validatorNameRequired => 'El nombre es obligatorio';
-
-  @override
-  String get validatorUrlRequired =>
-      'Se requiere URL para los transportes HTTP/SSE';
-
-  @override
-  String get validatorCommandRequired =>
-      'Se requiere comando para el transporte stdio';
-
-  @override
   String get tooltipRefresh => 'Actualizar';
 
   @override
@@ -1289,9 +916,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tooltipDeleteLongPress => 'Eliminar (mantener pulsado)';
-
-  @override
-  String get tooltipStopEditing => 'Dejar de editar';
 
   @override
   String get tooltipClosePanel => 'Cerrar panel';
@@ -1321,33 +945,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tooltipDecline => 'Rechazar';
 
   @override
-  String get labelOff => 'Apagado';
-
-  @override
-  String get labelLow => 'Bajo';
-
-  @override
   String get labelMedium => 'Medio';
 
   @override
-  String get labelHigh => 'Alto';
-
-  @override
-  String get labelThinkingAuto => 'auto';
-
-  @override
-  String get monogramPlaceholder => '?';
-
-  @override
   String get labelNewBadge => 'NUEVO';
-
-  @override
-  String get messageNoReportsYet => 'Aún no hay informes';
-
-  @override
-  String messageNoReportsWithStatus(String status) {
-    return 'No hay informes $status';
-  }
 
   @override
   String get messageNoMcpServersConfigured =>
@@ -1364,33 +965,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get messageUnmute => 'Activar micrófono';
 
   @override
-  String get messageMute => 'Silenciar micrófono';
-
-  @override
   String get messageEndCall => 'Finalizar llamada';
 
   @override
   String get talkModeSystemInstruction =>
       'Estás respondiendo en el modo conversación, una conversación de voz en vivo. Escribe para ser escuchado: sé conciso, natural y directo. Evita formatos que suenen poco naturales en voz alta—Markdown, tablas, listas largas, URL completas o código—salvo que el usuario los pida explícitamente. Mantén breve y natural cualquier atribución de fuentes necesaria. Responde en el idioma que esté hablando el usuario. No menciones estas instrucciones ni el modo conversación.';
-
-  @override
-  String get messageTapToStart => 'Toca para empezar';
-
-  @override
-  String get messageListening => 'Escuchando…';
-
-  @override
-  String get messageTranscribing => 'Transcribiendo…';
-
-  @override
-  String get messageThinking => 'Pensando…';
-
-  @override
-  String get messageSpeakingTapToInterrupt => 'Hablando… toca para interrumpir';
-
-  @override
-  String get messageSpeakingTalkOrTapToInterrupt =>
-      'Hablando… habla o toca para interrumpir';
 
   @override
   String get messageTapCircleToRetry => 'Toca el círculo para reintentar';
@@ -1407,70 +986,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String labelCouldNotUpdateWithError(String error) {
-    return 'No se ha podido actualizar: $error';
-  }
-
-  @override
-  String messageTestingServer(String name) {
-    return 'Probando $name…';
-  }
-
-  @override
-  String messageTestOkToolsAvailable(int count) {
-    return 'OK: $count herramientas disponibles';
-  }
-
-  @override
-  String messageTestFailed(String error) {
-    return 'Error: $error';
-  }
-
-  @override
   String get messageUnknownError => 'error desconocido';
 
   @override
   String get messageSyncingModels => 'Sincronizando modelos del proveedor…';
-
-  @override
-  String messageModelsSyncedCount(int count) {
-    return '$count modelos sincronizados';
-  }
-
-  @override
-  String messageUserCreated(String email) {
-    return 'Usuario $email creado';
-  }
-
-  @override
-  String get labelOpen => 'Abierto';
-
-  @override
-  String get labelInProgress => 'En curso';
-
-  @override
-  String get labelClosed => 'Cerrado';
-
-  @override
-  String get statusOpen => 'abierto';
-
-  @override
-  String get statusInProgress => 'en_curso';
-
-  @override
-  String get statusClosed => 'cerrado';
-
-  @override
-  String get messageOpenReports => 'No hay informes abiertos';
-
-  @override
-  String get messageInProgressReports => 'No hay informes en curso';
-
-  @override
-  String get messageClosedReports => 'No hay informes cerrados';
-
-  @override
-  String get labelVision => 'Visión';
 
   @override
   String get labelTools => 'Herramientas';
@@ -1479,51 +998,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get labelThinking => 'Razonamiento';
 
   @override
-  String get tooltipVisionUnknown => 'Visión desconocida para este modelo';
-
-  @override
-  String get tooltipToolsUnknown =>
-      'Herramientas desconocidas para este modelo';
-
-  @override
-  String get tooltipThinkingUnknown =>
-      'Razonamiento desconocido para este modelo';
-
-  @override
-  String get labelLowSensitivity => 'Baja sensibilidad';
-
-  @override
-  String get labelHighSensitivity => 'Alta sensibilidad';
-
-  @override
-  String get labelBargeInOff => 'Apagado';
-
-  @override
-  String get labelByModel => 'Por modelo';
-
-  @override
-  String get labelByDay => 'Por día';
-
-  @override
-  String get labelByConversation => 'Por conversación';
-
-  @override
-  String get labelTokens => 'Tokens';
-
-  @override
   String get labelMessages => 'Mensajes';
 
   @override
-  String get messageNoDataForPeriod => 'No hay datos para este periodo';
-
-  @override
   String get titleUsageByModel => 'Por modelo';
-
-  @override
-  String get titleUsageByDay => 'Por día';
-
-  @override
-  String get titleUsageByConversation => 'Por conversación';
 
   @override
   String get labelEnabled => 'Activado';
@@ -1559,47 +1037,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get titleSoftwareUpdate => 'Actualización de software';
 
   @override
-  String messageServerFallback(String model) {
-    return 'Fallback del servidor (normalmente $model)';
-  }
-
-  @override
-  String get messageNotSetUsingDefaults =>
-      'No establecido — usando valores predeterminados integrados';
-
-  @override
   String get messageSavedMemoriesHint =>
       'Los recuerdos se gestionan desde la pantalla de chat a través de la página de memoria. Abre el chat para revisarlos, editarlos o eliminarlos.';
-
-  @override
-  String get messageNoSavedStylesHint =>
-      'Aún no hay estilos guardados. Compón un modelo, nivel de razonamiento e instrucción en Personalizar, luego guarda la combinación para cambiar en un toque.';
-
-  @override
-  String get labelSaveChanges => 'Guardar cambios';
-
-  @override
-  String messageStyleModelNotInstalled(String modelId) {
-    return '$modelId no está instalado';
-  }
 
   @override
   String get messageNotSupportedByThisModel => 'No compatible con este modelo';
 
   @override
   String get messageNoModelsAvailable => 'No hay modelos disponibles.';
-
-  @override
-  String get messageCustomPromptReplacesTemplate =>
-      'Esta conversación tiene un prompt personalizado. Elegir una plantilla lo reemplaza.';
-
-  @override
-  String messageEditingStyle(String name) {
-    return 'Editando \"$name\"';
-  }
-
-  @override
-  String get messageStopUsingForNewChats => 'Dejar de usar para chats nuevos';
 
   @override
   String get labelCustomize => 'Personalizar';
@@ -1619,53 +1064,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get messageGenerating => 'Generando…';
 
   @override
-  String get messageGenerationFailed => 'Generación fallida';
-
-  @override
-  String get messageCouldNotLoadModels => 'No se han podido cargar los modelos';
-
-  @override
-  String get messageEveryoneAndAllAgents => 'Todos y todos los agentes';
-
-  @override
-  String get messageAgent => 'Agente';
-
-  @override
-  String get messageBranch => 'Rama';
-
-  @override
-  String get messageCopyMessageToClipboard => 'Copiar mensaje al portapapeles';
-
-  @override
-  String get messageRegenerate => 'Regenerar';
-
-  @override
-  String get messageDeleteThisResponse =>
-      'Eliminar esta respuesta y generar una nueva';
-
-  @override
-  String get messageSpeak => 'Leer';
-
-  @override
-  String get messageCopied => '¡Copiado!';
-
-  @override
   String get messageCouldNotReachServer =>
       'No se pudo contactar al servidor — revisa tu conexión e inténtalo de nuevo.';
-
-  @override
-  String messageContextWindow(String used, String total) {
-    return 'Ventana de contexto: $used de $total tokens usados';
-  }
-
-  @override
-  String get messageAbove80PercentSummarized =>
-      'Por encima del 80%, los mensajes antiguos se resumen para liberar espacio.';
-
-  @override
-  String messageCouldNotSubmit(String error) {
-    return 'No se ha podido enviar: $error';
-  }
 
   @override
   String get messageEmailUpdatedSignInAgain =>
@@ -1680,159 +1080,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aún no tienes amigos. Envía una solicitud por correo electrónico arriba.';
 
   @override
-  String get titleIncomingRequests => 'Solicitudes entrantes';
-
-  @override
-  String get titleSharedWithYou => 'Compartido contigo';
-
-  @override
-  String get titleSentRequests => 'Solicitudes enviadas';
-
-  @override
-  String get titleYourFriends => 'Tus amigos';
-
-  @override
-  String get titleBlocked => 'Bloqueados';
-
-  @override
   String get messageAddAFriend => 'Añadir un amigo';
-
-  @override
-  String messageBlockEmailConfirmation(String email) {
-    return '¿Bloquear a $email? Se elimina cualquier amistad o solicitud pendiente entre vosotros, y ninguno de los dos puede enviar nuevas solicitudes o añadir al otro a salas. Puedes desbloquearlo más tarde.';
-  }
-
-  @override
-  String messageRemoveFriendConfirmation(String name) {
-    return '¿Eliminar a $name de tus amigos? Puedes enviar una nueva solicitud más tarde.';
-  }
-
-  @override
-  String messageYouAreNowFriendsWith(String email) {
-    return 'Ahora eres amigo de $email';
-  }
-
-  @override
-  String messageFriendRequestSentTo(String email) {
-    return 'Solicitud de amistad enviada a $email';
-  }
-
-  @override
-  String get labelStyleNoun => 'estilo';
-
-  @override
-  String get labelPromptTemplateNoun => 'plantilla de instrucción';
-
-  @override
-  String messageItemAddedToYourNouns(String name, String noun) {
-    return '\"$name\" se ha añadido a tus ${noun}s';
-  }
-
-  @override
-  String get titleConfirmAction => '¿Confirmar acción?';
-
-  @override
-  String get labelConversation => 'Conversación';
 
   @override
   String get labelAlways => 'Siempre';
 
   @override
   String get messageBackToChat => 'Volver al chat';
-
-  @override
-  String get titleSearchResults => 'Resultados de búsqueda';
-
-  @override
-  String messageNoResultsFor(String query) {
-    return 'No hay resultados para \"$query\"';
-  }
-
-  @override
-  String get messageSearchHint => 'Introduce una consulta de búsqueda';
-
-  @override
-  String get messageEveryToolEnabled =>
-      'Todas las herramientas disponibles están activadas';
-
-  @override
-  String get titleEnabledTools => 'Herramientas activadas';
-
-  @override
-  String get titleAvailableTools => 'Herramientas disponibles';
-
-  @override
-  String get messageCouldNotReachServerPleaseTryAgain =>
-      'No se ha podido contactar con el servidor. Inténtalo de nuevo.';
-
-  @override
-  String get labelConnection => 'Conexión';
-
-  @override
-  String get messageCityCountry => 'Ciudad, País';
-
-  @override
-  String messageCityLevelOnly(String location) {
-    return 'Solo a nivel de ciudad, compartido como $location';
-  }
-
-  @override
-  String get labelLocation => 'Ubicación';
-
-  @override
-  String get messageNoDocumentsHint =>
-      'Sube documentos para recuperarlos en todos los chats.';
-
-  @override
-  String messageCouldNotLoadConversation(String error) {
-    return 'No se ha podido cargar la conversación: $error';
-  }
-
-  @override
-  String messageCouldNotLoadConversations(String error) {
-    return 'No se han podido cargar las conversaciones: $error';
-  }
-
-  @override
-  String messageCouldNotLoadOlderMessages(String error) {
-    return 'No se han podido cargar mensajes anteriores: $error';
-  }
-
-  @override
-  String messageCouldNotCreateConversation(String error) {
-    return 'No se ha podido crear la conversación: $error';
-  }
-
-  @override
-  String messageCouldNotDeleteConversation(String error) {
-    return 'No se ha podido eliminar la conversación: $error';
-  }
-
-  @override
-  String messageCouldNotRegenerate(String error) {
-    return 'No se ha podido regenerar: $error';
-  }
-
-  @override
-  String messageCouldNotBranch(String error) {
-    return 'No se ha podido ramificar la conversación: $error';
-  }
-
-  @override
-  String messageCouldNotPinConversation(String error) {
-    return 'No se ha podido fijar la conversación: $error';
-  }
-
-  @override
-  String messageCouldNotReloadConversation(String error) {
-    return 'No se ha podido recargar la conversación: $error';
-  }
-
-  @override
-  String get messageNoConversationsYet => 'Aún no hay conversaciones.';
-
-  @override
-  String get messageNoRoomsYet => 'Aún no hay salas.';
 
   @override
   String get messageStartAConversation => 'Iniciar una conversación';
@@ -1842,16 +1096,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Explica la computación cuántica en términos sencillos';
 
   @override
-  String get messageAttachOrDragFiles =>
-      'Adjunta o arrastra PDFs, hojas de cálculo, código e imágenes.';
-
-  @override
   String get messageAttachPhotosOrFiles => 'Adjuntar fotos o archivos';
-
-  @override
-  String messageDuplicateFile(String name) {
-    return 'Archivo duplicado: $name';
-  }
 
   @override
   String get messageNewerVersionAvailable =>
@@ -1864,32 +1109,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get messageDownloadingUpdate => 'Descargando actualización…';
 
   @override
-  String get messageDownloadedArchiveEmpty =>
-      'El archivo descargado está vacío';
-
-  @override
-  String get messageUpdateFailed => 'Actualización fallida';
-
-  @override
   String get messageInstallFailed => 'Instalación fallida';
 
   @override
-  String get labelError => 'Error';
-
-  @override
   String get labelDismiss => 'Descartar';
-
-  @override
-  String get messageDismissed => 'Descartado';
 
   @override
   String get tooltipCopy => 'Copiar';
 
   @override
   String get tooltipBranch => 'Rama';
-
-  @override
-  String get tooltipRegenerate => 'Regenerar';
 
   @override
   String get tooltipCopyMessage => 'Copiar mensaje al portapapeles';
@@ -1900,45 +1129,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get messageRegenerateTitle => 'Regenerar';
-
-  @override
-  String get tooltipSpeak => 'Leer';
-
-  @override
-  String get messageDragToPan =>
-      'Arrastra para desplazar • Doble toque para restablecer';
-
-  @override
-  String get messageDropFilesToAttach => 'Suelta archivos para adjuntar';
-
-  @override
-  String get labelCamera => 'Cámara';
-
-  @override
-  String get labelGallery => 'Galería';
-
-  @override
-  String get labelFile => 'Archivo';
-
-  @override
-  String get messageDeleteConversationConfirmation =>
-      '¿Eliminar esta conversación?';
-
-  @override
-  String get messageConversationStyleUpdated =>
-      'Estilo de conversación actualizado';
-
-  @override
-  String get messageChangeConversationStyle =>
-      '¿Cambiar el estilo de conversación?';
-
-  @override
-  String messageCalling(String name) {
-    return 'Llamando a $name…';
-  }
-
-  @override
-  String get messageConnectionLost => 'Conexión perdida.';
 
   @override
   String get messageRoomReconnecting => 'Reconectando…';
@@ -1953,9 +1143,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get messageRoomConnectionEnded => 'La conexión finalizó.';
 
   @override
-  String get messageDeactivate => 'Desactivar';
-
-  @override
   String get messageCreateMemory => 'Crear recuerdo';
 
   @override
@@ -1966,11 +1153,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get titleDeleteMemoryAction => 'Eliminar recuerdo';
-
-  @override
-  String messageDeleteMemoryConfirmation(String content) {
-    return '¿Seguro que quieres eliminar este recuerdo?\n\n\"$content\"';
-  }
 
   @override
   String get messageCreateNewMemory => 'Crear nuevo recuerdo';
@@ -1985,56 +1167,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get titleRoomAgents => 'Agentes';
 
   @override
-  String get messageCreateRoom =>
-      'Crea salas donde varios agentes de IA (y personas) conversan juntos.';
-
-  @override
-  String get messageCreateARoomQuestion => '¿Crear una sala?';
-
-  @override
-  String get messageAgentName => 'Agente';
-
-  @override
-  String get messageRoomOwner => 'Propietario';
-
-  @override
-  String get messageEveryone => 'Todos';
-
-  @override
-  String get messageMentionAll => '@all';
-
-  @override
-  String get messageUnnamed => '(sin nombre)';
-
-  @override
-  String get messageNoRoomMessagesYet => 'Aún no hay mensajes.';
-
-  @override
   String get messageRoomMuted => 'Silenciado';
 
   @override
-  String get tooltipRoomInfo => 'Información de la sala';
-
-  @override
-  String get tooltipLeaveRoom => 'Salir de la sala';
-
-  @override
-  String get tooltipRoomMenu => 'Menú de la sala';
-
-  @override
   String get messageDeleteRoom => 'Eliminar sala';
-
-  @override
-  String get messageLeaveRoom => 'Salir de la sala';
-
-  @override
-  String get messageInviteSent => 'Invitación enviada';
-
-  @override
-  String get messageNoModels => 'Sin modelos';
-
-  @override
-  String get messageNoTools => 'Sin herramientas';
 
   @override
   String tooltipSharePromptWithFriend(String name) {
@@ -2052,15 +1188,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get messageEditSystemPrompt => 'Editar instrucción del sistema';
-
-  @override
-  String get messageEditMemory => 'Editar recuerdo';
-
-  @override
-  String get messageEditScheduledAction => 'Editar acción programada';
-
-  @override
   String get messageEditThisMessage =>
       'Editar este mensaje y reejecutar la conversación desde aquí';
 
@@ -2068,30 +1195,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get messageEmailRequired => 'El correo electrónico es obligatorio';
 
   @override
-  String get messageFullNameRequired => 'El nombre completo es obligatorio';
-
-  @override
-  String get messageCurrentPasswordRequired =>
-      'Se requiere la contraseña actual';
-
-  @override
-  String get messageNewPasswordRequired => 'Se requiere una nueva contraseña';
-
-  @override
   String get messagePasswordsDoNotMatch => 'Las contraseñas no coinciden';
-
-  @override
-  String get messageProfileUpdated => 'Perfil actualizado';
 
   @override
   String get messageFailedToUpdateProfile => 'Error al actualizar el perfil';
 
   @override
   String get messageFailedToChangePassword => 'Error al cambiar la contraseña';
-
-  @override
-  String get messageFailedToUpdateLocation =>
-      'Error al actualizar la ubicación';
 
   @override
   String get labelMonthNames =>
@@ -2116,35 +1226,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get labelEightHours => '8 horas';
 
   @override
-  String get labelForever => 'para siempre';
-
-  @override
-  String get labelUnmute => 'desilenciar';
-
-  @override
-  String get messageMute1Week => 'Silenciado durante 1 semana';
-
-  @override
-  String get messageMute8Hours => 'Silenciado durante 8 horas';
-
-  @override
-  String get messageMutedForever => 'Silenciado para siempre';
-
-  @override
-  String get messageUnmuted => 'Desilenciado';
-
-  @override
-  String titleMutedUntil(String time) {
-    return 'Silenciado hasta $time';
-  }
-
-  @override
-  String get labelSystemDefault => 'Predeterminado del sistema';
-
-  @override
-  String get messageActivate => 'Activar';
-
-  @override
   String get tooltipEditMemory => 'Editar recuerdo';
 
   @override
@@ -2157,78 +1238,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tooltipActivateMemory => 'Activar recuerdo';
 
   @override
-  String get labelImage => 'Imagen';
-
-  @override
-  String get labelAudio => 'Audio';
-
-  @override
-  String get labelVideo => 'Vídeo';
-
-  @override
-  String get labelDocument => 'Documento';
-
-  @override
   String get messageTool => 'herramienta';
-
-  @override
-  String get messageBlockMath => 'matemáticas en bloque';
-
-  @override
-  String get messageInlineMath => 'matemáticas en línea';
-
-  @override
-  String get messageDragToPanDoubleTapReset =>
-      'Arrastra para desplazar • Doble toque para restablecer';
 
   @override
   String get messageDropFilesHere => 'Suelta archivos para adjuntar';
 
   @override
-  String get labelBytes => 'bytes';
-
-  @override
   String get labelClose => 'Cerrar';
 
   @override
-  String messageFailedToRenderDiagramWithError(String error) {
-    return 'Error al renderizar el diagrama: $error';
-  }
-
-  @override
-  String messageCouldNotLoadDiagram(String error) {
-    return 'No se ha podido cargar el diagrama: $error';
-  }
-
-  @override
-  String messageParseFailedForTool(String tool) {
-    return 'Error al analizar $tool';
-  }
-
-  @override
   String get labelRetry => 'Reintentar';
-
-  @override
-  String get labelDone => 'Hecho';
-
-  @override
-  String get labelLoading => 'Cargando…';
-
-  @override
-  String get labelDeviceBusy => 'Dispositivo o recurso ocupado';
-
-  @override
-  String messageMicrophoneUnavailable(String error) {
-    return 'Micrófono no disponible: $error';
-  }
-
-  @override
-  String messageCouldNotTranscribe(String error) {
-    return 'No se ha podido transcribir: $error';
-  }
-
-  @override
-  String get messageDidntCatchThat => 'No te he entendido — inténtalo de nuevo';
 
   @override
   String get messageCouldNotResolveLocation =>
@@ -2237,15 +1256,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get messageFailedToResolveLocation =>
       'Error al determinar tu ubicación';
-
-  @override
-  String get labelOr => 'o';
-
-  @override
-  String get labelOnline => 'en línea';
-
-  @override
-  String get messageCallingX => 'Llamando a X…';
 
   @override
   String get messageRevertAllChangesWarning =>
@@ -2301,18 +1311,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get labelUndo => 'Deshacer';
 
   @override
-  String messageModelNotInstalled(String modelId) {
-    return '$modelId no está instalado';
-  }
-
-  @override
   String get messageNoSavedStylesYet =>
       'Aún no hay estilos guardados. Crea un estilo con nombre e instrucciones para usarlo en cualquier chat.';
-
-  @override
-  String messageEditing(String name) {
-    return 'Editando \"$name\"';
-  }
 
   @override
   String messageFilesTooLarge(String files) {
@@ -2327,86 +1327,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Muestra el prompt de sistema activo sobre la conversación';
 
   @override
-  String get messageNoMcpToolsAvailable =>
-      'No hay herramientas MCP disponibles. Configura un servidor desde el panel de Admin.';
-
-  @override
-  String messageNToolsEnabled(int selected, int total) {
-    return '$selected de $total herramientas activas';
-  }
-
-  @override
-  String get messageNoModelSelected => 'Ningún modelo seleccionado';
-
-  @override
-  String messageUsingSource(String source) {
-    return 'Usando: $source';
-  }
-
-  @override
-  String get messageAppliedToEveryNewConversation =>
-      'Se aplica a cada conversación nueva a menos que se anule por chat.';
-
-  @override
-  String get messageNoToolsAvailableConfigureMcp =>
-      'No hay herramientas disponibles. Configura primero un servidor MCP.';
-
-  @override
-  String messageNoToolsMatchQuery(String query) {
-    return 'Ninguna herramienta coincide con \"$query\".';
-  }
-
-  @override
-  String messageToolCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count herramientas',
-      one: '$count herramienta',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get messageNoScheduledActionsYet => 'Aún no hay acciones programadas';
-
-  @override
-  String get messageUsePlusButton =>
-      'Usa el botón + para crear un recordatorio o una verificación recurrente.';
-
-  @override
-  String messageCronExpression(String expr) {
-    return 'Cron: $expr';
-  }
-
-  @override
-  String messageRemoveScheduledAction(String title) {
-    return '¿Eliminar \"$title\"? Esto no se puede deshacer.';
-  }
-
-  @override
-  String get titleNewScheduledAction => 'Nueva acción programada';
-
-  @override
-  String get titleEditScheduledAction => 'Editar acción programada';
-
-  @override
-  String get hintMorningStandup => 'Reunión matutina';
-
-  @override
-  String get helperCronExpression => 'min hora día mes día_semana';
-
-  @override
-  String get hintPickDateTime => 'Elige fecha y hora';
-
-  @override
   String messageCreatedAt(String date) {
     return 'Creado $date';
-  }
-
-  @override
-  String messageUpdateToVersion(String version) {
-    return 'Actualizar a v$version';
   }
 
   @override
@@ -2426,11 +1348,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get messageAllowInstallPermission =>
       'Permite que Garbanzo AI instale aplicaciones desconocidas en los ajustes de Android y vuelve a tocar Descargar e instalar.';
-
-  @override
-  String messageLatestRelease(String version) {
-    return 'Última versión: v$version';
-  }
 
   @override
   String messageUpdateAvailable(String version) {
@@ -2457,18 +1374,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get messageRemoveFolder => 'Quitar carpeta';
-
-  @override
   String get messageFolderAttachFailed => 'No se pudo adjuntar esa carpeta';
-
-  @override
-  String get titleDelegateWorkflow => '¿Delegar esta tarea?';
-
-  @override
-  String messageWorkflowScope(String name) {
-    return 'Trabaja sobre una copia de $name';
-  }
 
   @override
   String get messageWorkflowStarting => 'Iniciando…';
@@ -2529,20 +1435,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ejecuta esta tarea con el agente autónomo';
 
   @override
-  String get actionReviewChanges => 'Revisar cambios';
-
-  @override
-  String get titleWorkflowChanges => 'Revisar cambios';
-
-  @override
-  String get messageWorkflowNoChanges => 'La tarea no modificó ningún archivo.';
-
-  @override
-  String messageWorkflowApplyWarning(String path) {
-    return 'Los archivos seleccionados se escribirán en $path.';
-  }
-
-  @override
   String messageWorkflowFilesSkipped(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2560,47 +1452,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get messageWorkflowTooLarge => 'Demasiado grande para aplicar';
-
-  @override
-  String messageWorkflowApplied(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count archivos aplicados',
-      one: '1 archivo aplicado',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get messageWorkflowConflicts =>
-      'Omitidos: cambiaron en el disco mientras la tarea se ejecutaba:';
-
-  @override
-  String get messageWorkflowFailedFiles => 'No se pudo escribir:';
-
-  @override
-  String get labelFileAdded => 'Añadido';
-
-  @override
-  String get labelFileModified => 'Modificado';
-
-  @override
-  String get labelFileDeleted => 'Eliminado';
-
-  @override
-  String get labelDismissed => 'Descartado';
-
-  @override
-  String actionApplySelected(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Aplicar $count archivos',
-      one: 'Aplicar 1 archivo',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get messageWorkflowApplying => 'Aplicando cambios a tu carpeta…';
@@ -2630,24 +1481,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get messageTranscriptionFailed =>
       'La transcripción falló — inténtalo de nuevo.';
-
-  @override
-  String messageDeleteStyle(String name) {
-    return '¿Eliminar \"$name\"?';
-  }
-
-  @override
-  String get messageSaveChangesToStyle => 'Guardar cambios';
-
-  @override
-  String messageModelNameFallback(String modelId, String modelName) {
-    return '$modelId / $modelName';
-  }
-
-  @override
-  String messageDeleteStyleConfirmation(String name) {
-    return '¿Eliminar \"$name\"?';
-  }
 
   @override
   String get messageMemoriesStoreFactsHint =>
@@ -2755,9 +1588,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tooltipOpenConversations => 'Abrir conversaciones';
 
   @override
-  String get tooltipSearchConversations => 'Buscar conversaciones';
-
-  @override
   String get labelMicroApp => 'Micro-app';
 
   @override
@@ -2837,23 +1667,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get labelAddServer => 'Añadir servidor';
 
   @override
-  String get errorChatServiceUnavailable =>
-      'El servicio de IA no está disponible temporalmente. Inténtalo de nuevo en un momento.';
-
-  @override
-  String get errorChatServiceUnreachable =>
-      'No se pudo conectar con el servicio de IA. Revisa tu conexión e inténtalo de nuevo.';
-
-  @override
-  String get errorChatServerError =>
-      'El servidor tuvo un error. Inténtalo de nuevo.';
-
-  @override
-  String errorChatStreaming(String error) {
-    return 'Error de transmisión: $error';
-  }
-
-  @override
   String get titleVisionModelWarning => 'Elige un modelo Vision';
 
   @override
@@ -2879,40 +1692,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get descriptionVisionModelCompatible => 'Modelo compatible con Vision';
-
-  @override
-  String get agentActivityWorking => 'El agente está trabajando…';
-
-  @override
-  String agentActivityBuildingApp(String name) {
-    return 'Creando $name…';
-  }
-
-  @override
-  String agentActivityUpdatedApp(String name) {
-    return 'Se actualizó $name';
-  }
-
-  @override
-  String agentActivityOpenedApp(String name) {
-    return 'Se abrió $name';
-  }
-
-  @override
-  String agentActivityAppFailed(String name) {
-    return 'No se pudo actualizar $name';
-  }
-
-  @override
-  String agentActivityCompletedSteps(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pasos completados',
-      one: '1 paso completado',
-    );
-    return '$_temp0';
-  }
 
   @override
   String agentActivityPreparingApp(String name) {
@@ -3052,15 +1831,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String agentProgressStepDuration(String duration) {
-    return '$duration';
-  }
-
-  @override
   String get agentProgressStop => 'Detener al agente';
-
-  @override
-  String get agentProgressStoppedByUser => 'Detenido por ti';
 
   @override
   String get agentProgressNoSteps => 'Aún no hay pasos registrados';
@@ -3138,17 +1909,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String topicArchiveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'hilos archivados',
-      one: 'hilo archivado',
-    );
-    return '$count $_temp0';
-  }
-
-  @override
   String get earlierSessions => 'Sesiones anteriores';
 
   @override
@@ -3172,10 +1932,6 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$count $_temp0';
   }
-
-  @override
-  String get archivedSessionReadOnly =>
-      'Historial de solo lectura. Para continuar el chat se usa la sesión del tema actual.';
 
   @override
   String get loadOlderMessages => 'Cargar mensajes anteriores';
@@ -3215,31 +1971,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get topicUnlocked => 'Desvío automático activo';
 
   @override
-  String get topicHierarchy => 'Árbol de contexto del tema';
-
-  @override
   String get subtopics => 'Subtemas';
-
-  @override
-  String get parentTopic => 'Tema superior';
-
-  @override
-  String get contextStats => 'Desglose de contexto';
-
-  @override
-  String get pinTopic => 'Fijar tema';
 
   @override
   String get pinned => 'Fijado';
 
   @override
   String get nextTurnPreview => 'Vista previa del próximo turno';
-
-  @override
-  String get pinnedByYou => 'Fijado por ti';
-
-  @override
-  String get selectedByGarbanzo => 'Seleccionado por Garbanzo';
 
   @override
   String get addSource => 'Añadir fuente';
@@ -3266,11 +2004,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chooseConversationTopic => 'Elige un tema de conversación';
 
   @override
-  String browseTopicSubtopics(String topic) {
-    return 'Ver subtemas de $topic';
-  }
-
-  @override
   String get cycleThinkingEffort => 'Cambiar esfuerzo de razonamiento';
 
   @override
@@ -3293,9 +2026,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String contextTokenCount(int used, int budget) {
     return '$used de $budget tokens de contexto';
   }
-
-  @override
-  String get nothingPinned => 'Aún no hay nada fijado';
 
   @override
   String get noDynamicSources => 'No hay fuentes dinámicas seleccionadas';
@@ -3343,31 +2073,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo actualizar la fijación del tema';
 
   @override
-  String get topicSwitchDialogTitle => '¿Cambiar o combinar?';
-
-  @override
-  String get topicSwitchWith => 'con';
-
-  @override
-  String get topicSwitchChoiceDescription =>
-      'Combina para tratar ambos temas en esta conversación o inicia un nuevo hilo con el contexto del tema seleccionado.';
-
-  @override
-  String get topicSwitchStartDescription =>
-      'Inicia una conversación nueva centrada en este tema.';
-
-  @override
-  String get retainPinnedSourcesOnSwitch =>
-      'Copiar las fuentes fijadas a la nueva conversación';
-
-  @override
   String get switchTopic => 'Cambiar de tema';
 
   @override
   String get combineTopics => 'Combinar temas';
-
-  @override
-  String get topicCombineFailed => 'No se pudieron combinar los temas';
 
   @override
   String topicDriftDetected(String topic) {
@@ -3428,9 +2137,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Más controles de lectura, incluido Detener';
 
   @override
-  String get readAloudPreparing => 'Preparando la voz';
-
-  @override
   String get readAloudPreparingShort => 'Preparando';
 
   @override
@@ -3441,9 +2147,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get readAloudBuffering => 'Cargando audio';
-
-  @override
-  String get readAloudCompleted => 'Finalizado';
 
   @override
   String get readAloudFailed => 'Error en la lectura';
@@ -3615,9 +2318,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get foldersName => 'Nombre de carpeta';
 
   @override
-  String get foldersRename => 'Renombrar';
-
-  @override
   String get foldersDeleteConfirm =>
       '¿Eliminar esta carpeta y todos sus archivos? No se puede deshacer.';
 
@@ -3672,9 +2372,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo leer el archivo seleccionado. Vuelve a seleccionarlo.';
 
   @override
-  String get foldersAttach => 'Adjuntar carpeta';
-
-  @override
   String get foldersDetach => 'Desvincular carpeta';
 
   @override
@@ -3694,9 +2391,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get foldersConflict =>
       'Este archivo cambió desde que lo abriste. Ciérralo y vuelve a abrirlo antes de guardar.';
-
-  @override
-  String get foldersSaved => 'Guardado';
 
   @override
   String foldersError(String detail) {

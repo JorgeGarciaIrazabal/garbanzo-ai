@@ -14,24 +14,28 @@ demand: `../docs/architecture.md` (layout, flows, startup), `../docs/api.md`
 - `just be-upgrade pyjwt urllib3 virtualenv` — upgrade only named dependencies;
   without names, upgrades all. Exact synchronization removes unused packages
   left in `.venv`; audit the synchronized environment, not stale installations.
-- `just be-lint` / `just be-format` — ruff check / format
-- `just be-lint-imports` — Pylint C0415 (no in-function imports); the one
-  rule ruff lacks. Baseline of pre-existing offenders in
-  `.pylint-allowlist`; shrink it by moving imports to top level. Run via
-  `just check` (which also runs ruff, the FE linters, and both formatters).
-  Commit hooks use a separate pinned Ruff version and can report additional
-  rules; resolve those findings as well as passing `just check`.
+- `just be-lint` / `just be-format` — ruff check (including `PLC0415` top-level
+  import enforcement) / ruff format
+- `just be-lint-arch` — backend structural & repo hygiene invariants (import-free
+  `__init__.py` namespaces, isolated `document_extract_worker` import closure,
+  no eager `from app.db.session import async_session_maker`, layer boundaries,
+  ratcheted 800-line module ceiling, migration numbering, `AGENTS.md`/`CLAUDE.md`
+  symlink parity). Run via `just check` alongside Ruff and the FE linters.
+  Intentional lazy imports carry `# noqa: PLC0415` with a rationale comment.
 ## Where code goes
 
-- `app/api/v1/endpoints/*.py` — one router per resource, wired in `router.py`.
+- `app/api/v1/endpoints/*.py` — one router per resource, wired in `router.py`;
+  shared detached SSE framing/headers live in `app/api/chat_sse.py`.
 - `app/models/` — SQLAlchemy ORM. `app/schemas/` — Pydantic I/O.
 - `app/services/` — business logic; endpoints stay thin.
+- `app/topics/` — self-contained dynamic topic graph & GraphRAG context compiler
+  (see `app/topics/AGENTS.md`).
 - `app/core/` — `config.py` (pydantic-settings), `security.py` (JWT/bcrypt).
 
 ## Conventions
 
 - Auth: depend on `get_current_user` (validates `Authorization: Bearer <token>`).
-- Streaming: SSE chunks (`chunk`/`thinking`/`tool_call`/`tool_result`/`tool_execution`/`action_proposal`/`client_tool_request`/`done`/`error`).
+- Streaming: SSE chunks (`chunk`/`thinking`/`tool_call`/`tool_result`/`tool_execution`/`heartbeat`/`action_proposal`/`client_tool_request`/`topic_update`/`context_preparing`/`context_update`/`topic_drift`/`done`/`error`).
 - Async everywhere: `AsyncSession`, `await` DB calls.
 - New LLM provider: implement the `LLMProvider` ABC, register in `ProviderRegistry`.
 
@@ -99,15 +103,16 @@ EXISTS`. Applied once each at startup (`db/migrations.py`), tracked in
   a rebase the dev server is restarted so the new app is registered.
 
 - PostgreSQL runs only via Docker (`just docker-up-db`) — never a host instance.
-- Startup ordering lives in `main.py` (`init_db` → test user → admin promotion →
-  template seed → TTS/STT background load → scheduler → firebase).
+- Startup ordering lives in `main.py` (`validate_topic_runtime_config` →
+  `validate_decision_startup` → `init_db` → test user → admin promotion →
+  template seed → style seed → fail stale workflow runs → TTS/STT background
+  load → read-aloud cache init → scheduler → firebase).
 - Tests run against an in-memory SQLite DB — never the real Postgres. conftest
   swaps `app.db.session.engine` and `async_session_maker` per test, so code
   paths that bypass `get_db` (`get_current_admin_user`, background jobs, etc.)
-  also hit SQLite. Modules that did `from app.db.session import
-  async_session_maker` at top level keep the old (Postgres) reference — those
-  callers must be patched per-test, or call into `app.db.session` lazily (like
-  `get_current_admin_user` does) to pick up the swap.
+  also hit SQLite. Always import `from app.db import session as db_session` and
+  call `db_session.async_session_maker()` rather than importing
+  `async_session_maker` at module top level (`just be-lint-arch` enforces this).
   Async SQLite also requires local socket IPC for asyncio's thread wakeups.
   A session that denies socket sends cannot run these tests; the fixture exits
   with an explicit error before opening the DB instead of hanging.

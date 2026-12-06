@@ -8,7 +8,7 @@ built against.
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -192,10 +192,3 @@ class HouseCreateRequest(BaseModel):
         None,
         description="Template house filename to copy (default: tiny-cabin.house.json)",
     )
-
-
-class FeatureDisabledResponse(BaseModel):
-    """Returned (404) when MICROAPPS_REPO_PATH is unset."""
-
-    detail: str = Field(default="Micro-apps workspace feature is disabled")
-    metadata: dict[str, Any] | None = None

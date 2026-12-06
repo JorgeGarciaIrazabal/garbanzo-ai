@@ -555,9 +555,6 @@ class WorkflowProvider extends ChangeNotifier {
     });
   }
 
-  Future<List<WorkflowChange>> fetchChanges(String runId) =>
-      _service.getChanges(runId);
-
   /// Stop a live run.
   ///
   /// With runs allowed up to three hours, being able to stop one matters: the

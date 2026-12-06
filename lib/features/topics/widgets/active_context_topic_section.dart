@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:garbanzo_ai/core/l10n_extension.dart';
 import 'package:garbanzo_ai/features/topics/models/active_context.dart';
 import 'package:garbanzo_ai/features/topics/models/topic_node.dart';
-import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
-
-AppLocalizations _l10n(BuildContext c) =>
-    AppLocalizations.of(c) ?? lookupAppLocalizations(const Locale('en'));
 
 class ContextBudgetBar extends StatelessWidget {
   const ContextBudgetBar({super.key, required this.active});
@@ -15,7 +12,7 @@ class ContextBudgetBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
 
     final ratio = active.tokenBudget > 0
         ? (active.tokenCount / active.tokenBudget).clamp(0.0, 1.0)
@@ -134,7 +131,7 @@ class TopicHierarchyTree extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  parentNode?.label ?? _l10n(context).topicGraphRoot,
+                  parentNode?.label ?? context.l10n.topicGraphRoot,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.labelMedium?.copyWith(
@@ -283,7 +280,7 @@ class ContextTopicSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
     final cs = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final resolvedDescription =

@@ -9,12 +9,7 @@ Flutter web may show `WARNING: Falling back to CPU-only rendering. Reason: webGL
 This project includes a Chrome wrapper with WebGL/GPU flags:
 
 ```bash
-just fe-run-webgl
-```
-
-Or manually:
-```bash
-CHROME_EXECUTABLE="$(pwd)/scripts/chrome-webgl" just fe-run
+CHROME_EXECUTABLE="$(pwd)/scripts/chrome-webgl" just fe-run-chrome
 ```
 
 ---

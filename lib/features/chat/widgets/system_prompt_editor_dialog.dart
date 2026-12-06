@@ -108,13 +108,11 @@ class _SystemPromptEditorDialogState extends State<SystemPromptEditorDialog> {
     // SettingsProvider lives at the app root, so it is always present in
     // production — the try/catch lets widget tests that don't register it
     // exercise the dialog in isolation.
-    try {
-      final settings = context.read<SettingsProvider>();
+    final settings = context.read<SettingsProvider?>();
+    if (settings != null) {
       context.read<SystemPromptProvider>().setLocale(
         settings.effectiveLanguageCode,
       );
-    } catch (_) {
-      // No SettingsProvider in tree (e.g. isolated widget test) — skip.
     }
   }
 
@@ -709,7 +707,9 @@ class _AiGeneratePanel extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                isFirstGeneration ? 'Create with AI' : 'Refine draft',
+                isFirstGeneration
+                    ? AppLocalizations.of(context)!.labelCreateWithAi
+                    : AppLocalizations.of(context)!.messageRefineDraft,
                 style: theme.textTheme.titleSmall,
               ),
             ],

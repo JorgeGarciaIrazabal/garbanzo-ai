@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:garbanzo_ai/core/guarded_state.dart';
 import 'package:garbanzo_ai/core/log.dart';
 import 'package:garbanzo_ai/core/platform_info.dart';
 import 'package:garbanzo_ai/features/settings/models/release_info.dart';
@@ -26,7 +27,7 @@ enum UpdateErrorKind { check, install, installPermission }
 ///
 /// Web, iOS, and macOS are no-ops because this project does not publish an
 /// installable release asset for them.
-class UpdateProvider extends ChangeNotifier {
+class UpdateProvider extends ChangeNotifier with DisposableNotifierMixin {
   UpdateProvider({UpdateService? service, UpdateInstaller? installer})
     : _service = service ?? UpdateService.instance,
       _installer = installer ?? UpdateInstaller();

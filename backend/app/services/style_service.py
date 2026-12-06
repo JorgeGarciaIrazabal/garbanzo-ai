@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.db import session as db_session
 from app.models.style import Style
 from app.models.system_prompt import SystemPromptTemplate
 from app.models.user import User
@@ -464,9 +465,7 @@ async def seed_builtin_styles_task() -> None:
     """Run at startup to ensure built-in styles exist. Must run *after*
     seed_builtin_templates_task so the template references resolve.
     """
-    from app.db.session import async_session_maker
-
-    async with async_session_maker() as db:
+    async with db_session.async_session_maker() as db:
         svc = StyleService(db)
         try:
             await svc.seed_builtin_styles()

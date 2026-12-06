@@ -1,14 +1,14 @@
 """Scheduler module for background jobs using APScheduler."""
 
 import logging
-from datetime import UTC
+from datetime import UTC, datetime
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
 from apscheduler.triggers.interval import IntervalTrigger
 
 from app.core.config import get_settings
-from app.db.session import async_session_maker
+from app.db import session as db_session
 from app.jobs.extract_memories_job import run_memory_extraction_job
 from app.jobs.microapps_sync_job import run_microapps_sync_job
 from app.jobs.scheduled_action_job import run_scheduled_action
@@ -108,28 +108,6 @@ def stop_scheduler() -> None:
         _scheduler = None
 
 
-def add_memory_extraction_job(
-    hour: int = 2,
-    minute: int = 0,
-    day_of_week: str = "*",
-) -> None:
-    """Add or update the daily memory extraction job."""
-    scheduler = get_scheduler()
-    scheduler.add_job(
-        run_memory_extraction_job,
-        CronTrigger(hour=hour, minute=minute, day_of_week=day_of_week),
-        id="daily-memory-extraction",
-        name="Daily Memory Extraction",
-        replace_existing=True,
-    )
-    logger.info(
-        "Memory extraction job scheduled for %02d:%02d (%s)",
-        hour,
-        minute,
-        day_of_week,
-    )
-
-
 # ---------------------------------------------------------------------------
 # User-defined scheduled actions
 # ---------------------------------------------------------------------------
@@ -170,7 +148,7 @@ def unregister_scheduled_action(action_id: str) -> None:
 
 async def _load_active_scheduled_actions() -> None:
     """One-shot bootstrap: register every active scheduled action on startup."""
-    async with async_session_maker() as db:
+    async with db_session.async_session_maker() as db:
         svc = ScheduledActionService(db)
         actions = await svc.list_active()
         for action in actions:
@@ -178,7 +156,5 @@ async def _load_active_scheduled_actions() -> None:
         logger.info("Bootstrapped %d active scheduled action(s)", len(actions))
 
 
-def _now():
-    from datetime import datetime
-
+def _now() -> datetime:
     return datetime.now(tz=UTC)

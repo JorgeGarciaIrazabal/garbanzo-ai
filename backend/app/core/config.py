@@ -59,9 +59,6 @@ class Settings(BaseSettings):
     stt_language: str = "auto"  # auto or ISO code; per-request overrides
     stt_beam_size: int = 1
     stt_vad_max_duration: float = 10.0
-    kokoro_url: str = "http://localhost:8020"
-    default_tts_voice: str = "af_heart"
-    default_tts_speed: float = 1.0
     tts_device: Literal["auto", "cpu", "cuda"] = "auto"
     kokoro_model_dir: str = "data/kokoro/models/v1_0"
     kokoro_voices_dir: str = "data/kokoro/voices"
@@ -109,10 +106,8 @@ class Settings(BaseSettings):
     topic_curator_provider: str = "ollama"
     topic_curator_model: str = ""
     topic_curator_thinking: Literal["off", "low", "medium", "high"] = "medium"
-    topic_realtime_model: str = ""
     topic_context_privacy_mode: Literal["local_only", "cloud_allowed"] = "local_only"
     topic_consolidation_interval_minutes: int = 60
-    topic_bootstrap_timeout_seconds: float = 12.0
     topic_consolidation_concurrency: int = 2
     topic_realtime_batch_size: int = 100
 
@@ -136,7 +131,16 @@ class Settings(BaseSettings):
 
 
 _PLACEHOLDER_SECRETS = frozenset(
-    {"", "change-this-in-production", "changeme", "change-me", "secret", "your-secret-key"}
+    {
+        "",
+        "change-this-in-production",
+        "change-me-in-production",
+        "your-super-secret-key-change-this-in-production",
+        "changeme",
+        "change-me",
+        "secret",
+        "your-secret-key",
+    }
 )
 
 

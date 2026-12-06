@@ -83,14 +83,14 @@ class STTService:
     @staticmethod
     def _load_sync() -> "STTService":
         """Synchronous heavy lifting — runs in a worker thread."""
-        from faster_whisper import WhisperModel
+        from faster_whisper import WhisperModel  # noqa: PLC0415
 
         settings = get_settings()
 
         device = settings.stt_device
         if device == "auto":
             try:
-                import torch
+                import torch  # noqa: PLC0415
 
                 device = "cuda" if torch.cuda.is_available() else "cpu"
             except ImportError:
@@ -157,7 +157,7 @@ class STTService:
         )
 
     def _transcribe_sync(self, audio_bytes: bytes, filename: str, language: str | None) -> dict:
-        import soundfile as sf
+        import soundfile as sf  # noqa: PLC0415
 
         # Decode audio bytes to numpy array
         audio_data, sample_rate = sf.read(io.BytesIO(audio_bytes))
@@ -223,7 +223,7 @@ class RemoteSTTService:
 
     async def _get_client(self):
         if self._client is None or self._client.is_closed:
-            import httpx
+            import httpx  # noqa: PLC0415
 
             self._client = httpx.AsyncClient(timeout=120.0)
         return self._client

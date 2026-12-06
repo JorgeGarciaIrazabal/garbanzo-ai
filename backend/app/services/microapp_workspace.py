@@ -22,6 +22,7 @@ node/opencode.
 
 from __future__ import annotations
 
+import asyncio
 import atexit
 import contextlib
 import hashlib
@@ -38,7 +39,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.core.config import Settings, get_settings
+from app.db import session as db_session
 from app.schemas.microapp import ChangeFile, ChangesSummary, PublishResult
+from app.services.mcp_service import build_opencode_mcp_config
 from app.services.opencode_config import build_config as build_opencode_config
 from app.services.opencode_config import write_config as write_opencode_config
 from app.services.opencode_process import (
@@ -405,8 +408,6 @@ class MicroappWorkspaceManager:
         return ws
 
     async def ensure(self, user_email: str) -> Workspace:
-        import asyncio
-
         return await asyncio.to_thread(self.ensure_sync, user_email)
 
     async def prepare_mcp(
@@ -422,9 +423,6 @@ class MicroappWorkspaceManager:
         same allowance again is free, and opencode is only (re)started by
         ``ensure()`` when it is not already healthy.
         """
-        from app.db import session as db_session  # late import: tests swap the maker
-        from app.services.mcp_service import build_opencode_mcp_config
-
         self._require_enabled()
         slug = slugify_email(user_email)
         try:

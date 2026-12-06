@@ -21,9 +21,15 @@ and delegates specialized concerns to focused controllers:
   in-flight bookmark PATCHes via `_epoch` so concurrent conversation reloads
   cannot overwrite a newer confirmed star or clobber server message text.
 - `ConversationListController` (`providers/conversation_list_controller.dart`) —
-  sidebar list, pin, mute, and optimistic delete with 3-second undo window.
+  sidebar list, pin, mute, and optimistic delete with 6-second undo window.
 - `ClientFolderController` (`providers/client_folder_controller.dart`) — serves
   desktop `client_tool_request` folder reads locally (`dart:io` only; web throws).
+- `bindAssistantTurnStream` (`providers/chat_turn_stream_binder.dart`) — binds
+  each assistant SSE stream to `ChatProvider`'s epoch/message/tool/topic state
+  callbacks, including `client_tool_request` interception and recovery fallback.
+- `chat_session_actions.dart` (`providers/chat_session_actions.dart`) — stateless
+  REST session helpers for conversation creation, primary bootstrap, history
+  window pagination, settings PATCHes, model-switch retries, and background reload.
 
 ## Critical Invariants
 
@@ -48,7 +54,9 @@ and delegates specialized concerns to focused controllers:
    on `showLanding`, never on `selectedTopic`.
 5. **UI Structure (`widgets/`):**
    - `chat_page.dart` — route↔provider URL sync, shell layout, and room host
-     (`/rooms/:roomId` swaps the center pane to `RoomChatView`).
+     (`/rooms/:roomId` swaps the center pane to `RoomChatView`); composer
+     primary-landing vs regular-thread submission lives in
+     `utils/composer_conversation.dart` (re-exported by `chat_page.dart`).
    - `chat_transcript_view.dart` — transcript list, tool-group folding
      (excluding `actionProposal`, `visualPresentation`, and in-flight
      `render_ui` calls which render `VisualSkeletonCard`), and empty states.

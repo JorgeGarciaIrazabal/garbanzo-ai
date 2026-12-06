@@ -292,7 +292,7 @@ async def _execute_scheduled_actions(
 
         # Register the APScheduler job so it fires on this running instance.
         try:
-            from app.scheduler import register_scheduled_action
+            from app.scheduler import register_scheduled_action  # noqa: PLC0415
 
             register_scheduled_action(item)
         except Exception:
@@ -334,7 +334,10 @@ async def _execute_scheduled_actions(
 
         # Sync the live scheduler job.
         try:
-            from app.scheduler import register_scheduled_action, unregister_scheduled_action
+            from app.scheduler import (  # noqa: PLC0415
+                register_scheduled_action,
+                unregister_scheduled_action,
+            )
 
             if item.is_active:
                 register_scheduled_action(item)
@@ -353,7 +356,7 @@ async def _execute_scheduled_actions(
             return {"ok": False, "error": "Scheduled action not found."}
         # Unregister the scheduler job.
         try:
-            from app.scheduler import unregister_scheduled_action
+            from app.scheduler import unregister_scheduled_action  # noqa: PLC0415
 
             unregister_scheduled_action(action_id)
         except Exception:

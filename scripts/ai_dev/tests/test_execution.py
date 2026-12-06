@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from scripts.ai_dev.__main__ import _controller_modules
@@ -22,12 +23,14 @@ from scripts.ai_dev.execution import (
     WORKER_RECIPE_REQUIREMENTS,
     _direct_patch,
     _direct_review_prompt,
+    _handle_status,
     _preflight_worker_verification,
     _thread_id,
     _verification_argv,
     assign,
     execute,
     execute_batch,
+    gc_local_state,
     register,
     verify,
     verify_direct,
@@ -385,8 +388,8 @@ class ExecutionTests(unittest.TestCase):
             self.root / "scripts/ai_dev/__init__.py",
             self.root / "scripts/ai_dev/app_server.py",
             self.root / "scripts/ai_dev/AGENTS.md",
-            self.root / "backend/.pylintrc",
-            self.root / "backend/.pylint-allowlist",
+            self.root / "scripts/be_lint_arch.py",
+            self.root / "scripts/fe_lint_arch.py",
             self.root / "backend/.python-version",
             self.root / "backend/uv.lock",
             self.root / "build.yaml",
@@ -429,8 +432,8 @@ class ExecutionTests(unittest.TestCase):
             self.root / "justfile",
             self.root / ".agents/skills/testing/SKILL.md",
             self.root / "scripts/ai_dev/CLAUDE.md",
-            self.root / "backend/.pylintrc",
-            self.root / "backend/.pylint-allowlist",
+            self.root / "scripts/be_lint_arch.py",
+            self.root / "scripts/fe_lint_arch.py",
             self.root / "backend/.python-version",
             self.root / "backend/uv.lock",
             self.root / "build.yaml",
@@ -555,6 +558,39 @@ class ExecutionTests(unittest.TestCase):
             )
         self.assertEqual(result["status"], "declared_files_changed")
         reviewer.assert_called_once()
+
+    @patch("scripts.ai_dev.execution.beads.issues")
+    def test_gc_prunes_closed_and_integrated_workers_only(self, issues_mock) -> None:
+        issues_mock.return_value = [
+            {"id": "closed-task", "status": "closed"},
+            {"id": "open-task", "status": "open"},
+        ]
+        workers = self.root / ".ai/local/workers"
+        for tid, status in (
+            ("closed-task", "assigned"),
+            ("integrated-task", "integrated"),
+            ("open-task", "assigned"),
+        ):
+            w = workers / tid
+            w.mkdir(parents=True)
+            (w / ".assignment.json").write_text(json.dumps({"task_id": tid, "status": status}))
+
+        status_before = _handle_status(SimpleNamespace(root=self.root, task_id=None))
+        by_id = {row["task_id"]: row for row in status_before["assignments"]}
+        self.assertTrue(by_id["closed-task"]["stale"])
+        self.assertTrue(by_id["integrated-task"]["stale"])
+        self.assertFalse(by_id["open-task"]["stale"])
+
+        dry = gc_local_state(self.root, dry_run=True)
+        self.assertEqual(dry["status"], "dry_run")
+        self.assertEqual(len(dry["pruned_workers"]), 2)
+        self.assertTrue((workers / "closed-task").exists())
+
+        cleaned = gc_local_state(self.root, dry_run=False)
+        self.assertEqual(cleaned["status"], "cleaned")
+        self.assertFalse((workers / "closed-task").exists())
+        self.assertFalse((workers / "integrated-task").exists())
+        self.assertTrue((workers / "open-task").exists())
 
 
 if __name__ == "__main__":

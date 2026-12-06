@@ -68,10 +68,10 @@ async def _ensure_test_user() -> None:
         return
 
     from app.core.security import hash_password
-    from app.db.session import async_session_maker
+    from app.db import session as db_session
     from app.services.user_service import UserService
 
-    async with async_session_maker() as db:
+    async with db_session.async_session_maker() as db:
         svc = UserService(db)
         existing = await svc.get_by_email(settings.test_user_email)
         if existing:
@@ -105,11 +105,11 @@ async def _promote_admin_emails() -> None:
     if not emails:
         return
 
-    from app.db.session import async_session_maker
+    from app.db import session as db_session
     from app.services.user_service import UserService
 
     try:
-        async with async_session_maker() as db:
+        async with db_session.async_session_maker() as db:
             svc = UserService(db)
             for email in emails:
                 user = await svc.get_by_email(email)
@@ -131,11 +131,11 @@ async def _fail_stale_workflow_runs() -> None:
     ``queued``/``running`` can never advance — a polling client would wait on
     it forever.
     """
-    from app.db.session import async_session_maker
+    from app.db import session as db_session
     from app.services.workflow_service import WorkflowService
 
     try:
-        async with async_session_maker() as db:
+        async with db_session.async_session_maker() as db:
             swept = await WorkflowService(db).sweep_stale()
             if swept:
                 logger.info("Failed %s workflow run(s) orphaned by restart", swept)

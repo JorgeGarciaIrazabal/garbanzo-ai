@@ -28,6 +28,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.config import get_settings
+from app.db import session as db_session
 from app.models.room import Room, RoomAgent, RoomAudioNote, RoomMessage
 from app.schemas.chat import AttachmentIn, ChatOptions
 from app.schemas.room import (
@@ -40,6 +41,7 @@ from app.schemas.room import (
     RoomToolEvent,
     RoomWSMessage,
 )
+from app.services import fcm_service
 from app.services.agent_turn import run_agent_turn
 from app.services.chat_context import build_dynamic_context_block
 from app.services.decision_service import DecisionError, get_decision_service
@@ -1099,9 +1101,6 @@ class RoomChatService:
         exclude = exclude_user_ids or set()
         now = datetime.now(UTC)
 
-        from app.db.session import async_session_maker
-        from app.services.fcm_service import send_to_user
-
         seen: set[str] = set()
         for member in room.members:
             target = member.user_id
@@ -1115,8 +1114,8 @@ class RoomChatService:
             if is_muted(member.muted_until, now):
                 continue
             try:
-                async with async_session_maker() as session:
-                    await send_to_user(
+                async with db_session.async_session_maker() as session:
+                    await fcm_service.send_to_user(
                         session,
                         target,
                         title=f"{sender_label} in {room.name}",
@@ -1132,8 +1131,6 @@ def schedule_room_agent_turns(room_id: str, triggering_content: str) -> None:
     """Continue an HTTP-originated room turn after its response is detached."""
 
     async def run() -> None:
-        from app.db import session as db_session
-
         try:
             async with db_session.async_session_maker() as db:
                 service = RoomChatService(db)

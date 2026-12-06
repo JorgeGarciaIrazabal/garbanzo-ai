@@ -31,9 +31,6 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
   dio: ^5.4.0
   shared_preferences: ^2.2.2
   provider: ^6.1.2
@@ -54,7 +51,6 @@ dependencies:
   record: ^7.1.1
   wakelock_plus: ^1.2.8
   audioplayers: ^6.1.0
-  audioplayers_web: ^5.2.0
   just_audio: ^0.10.6
   just_audio_media_kit: ^2.1.0
   media_kit_libs_linux: ^1.2.1

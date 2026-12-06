@@ -105,8 +105,6 @@ class ModelProvider extends ChangeNotifier with GuardedStateMixin {
     );
   }
 
-  Future<void> refreshModels() async => _loadModels();
-
   /// Preferred choices for recovering from an image sent to a text-only
   /// model. Only return models that the server currently exposes: a choice in
   /// this list is safe for the UI to switch to immediately.

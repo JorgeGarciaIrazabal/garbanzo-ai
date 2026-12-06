@@ -1,24 +1,21 @@
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.12.7
-    hooks:
-      - id: ruff-format
-        args: [--check]
-        files: ^backend/app/
-      - id: ruff
-        args: [--fix, --exit-non-zero-on-fix]
-        files: ^backend/app/
   - repo: local
     hooks:
-      - id: dart-format
-        name: dart format (check)
-        entry: dart format --set-exit-if-changed lib/ test/
+      - id: backend-format-and-lint
+        name: backend format, ruff & architecture gate
+        entry: bash -c 'just be-format-check && just be-lint && just be-lint-arch'
         language: system
-        files: ^(lib|test)/.*\.dart$
+        files: ^(backend/.*\.py|scripts/be_lint_arch\.py|backend/migrations/.*\.sql)$
         pass_filenames: false
-      - id: flutter-analyze
-        name: flutter analyze
-        entry: flutter analyze
+      - id: ai-dev-lint
+        name: ai_dev controller ruff check
+        entry: just ai-lint
         language: system
-        files: ^(lib|test)/.*\.dart$
+        files: ^scripts/ai_dev/.*\.py$
+        pass_filenames: false
+      - id: frontend-format-and-lint
+        name: frontend format, flutter analyze & architecture gate
+        entry: bash -c 'just fe-format-check && just fe-lint && just fe-lint-arch'
+        language: system
+        files: ^(lib/.*\.dart|test/.*\.dart|lib/l10n/.*\.arb|scripts/fe_lint_arch\.py)$
         pass_filenames: false

@@ -32,7 +32,7 @@ def _extract_with_markitdown(filename: str, data: bytes) -> str | None:
     short-lived server temp file (never the client's path) to preserve it.
     """
     try:
-        from markitdown import MarkItDown
+        from markitdown import MarkItDown  # noqa: PLC0415 — defer Magika ONNX init
 
         suffix = Path(filename).suffix or ".bin"
         with tempfile.NamedTemporaryFile(suffix=suffix) as tmp:

@@ -525,22 +525,6 @@ class TopicConsolidationService:
             output, topics, evidence, expected_topic_ids=expected_topic_ids
         )
 
-    @staticmethod
-    def _lexically_grounded(content: str, source_text: str) -> bool:
-        return TopicReconciler.lexically_grounded(content, source_text)
-
-    @staticmethod
-    def _validate_graph_depth(
-        output: UserTopicGraphCuratorOutput,
-        topics: dict[str, Topic],
-        merged_ids: set[str],
-    ) -> None:
-        TopicClusterer.validate_graph_depth(output, topics, merged_ids)
-
-    @staticmethod
-    def _mark_graph_signature(topics: Any, signature: str) -> None:
-        TopicClusterer.mark_graph_signature(topics, signature)
-
     async def _apply_graph_proposal(
         self,
         proposal: TopicGraphProposal,
@@ -552,49 +536,6 @@ class TopicConsolidationService:
         await TopicClusterer.apply_graph_proposal(
             self.db, proposal, topics, evidence, curator_signature=curator_signature
         )
-
-    async def _resolve_curated_parent(
-        self,
-        topic: Topic,
-        parent_topic_id: str | None,
-        label: str | None,
-        topics: dict[str, Topic],
-        *,
-        curator_signature: str,
-    ) -> str | None:
-        return await TopicClusterer.resolve_curated_parent(
-            self.db,
-            topic,
-            parent_topic_id,
-            label,
-            topics,
-            curator_signature=curator_signature,
-        )
-
-    async def _merge_topic(self, source: Topic, target: Topic) -> None:
-        await TopicClusterer.merge_topic(self.db, source, target)
-
-    async def _move_aliases(self, source: Topic, target: Topic) -> None:
-        await TopicClusterer.move_aliases(self.db, source, target)
-
-    async def _move_memberships(self, source: Topic, target: Topic) -> None:
-        await TopicClusterer.move_memberships(self.db, source, target)
-
-    async def _move_assertions(self, source: Topic, target: Topic) -> None:
-        await TopicClusterer.move_assertions(self.db, source, target)
-
-    async def _redirect_topic_refs(self, source: Topic, target: Topic) -> None:
-        await TopicClusterer.redirect_topic_refs(self.db, source, target)
-
-    async def _ensure_topic_alias(
-        self,
-        topic: Topic,
-        label: str,
-        normalized: str,
-        *,
-        target: Topic | None = None,
-    ) -> None:
-        await TopicClusterer.ensure_topic_alias(self.db, topic, label, normalized, target=target)
 
     async def claim_dirty_users(self, *, limit: int = 100, owner: str | None = None) -> list[str]:
         claimed, lease_owner = await ConsolidationWorker.claim_dirty_users(
@@ -614,15 +555,5 @@ class TopicConsolidationService:
         """
         return await self.db.scalar(select(User.locale).where(User.email == user_id))
 
-    @staticmethod
-    def _exclusion_sets(
-        exclusions: list[TopicExclusion], topic_id: str
-    ) -> tuple[set[str], set[str], set[str], bool]:
-        return TopicReconciler.exclusion_sets(exclusions, topic_id)
-
     async def _valid_evidence(self, user_id: str, topic_id: str) -> dict[str, list[str]]:
         return await TopicReconciler.valid_evidence(self.db, user_id, topic_id)
-
-    @staticmethod
-    def _short_summary(topic: Topic, pack: CuratedContextPack) -> str:
-        return ContextPackBuilder.short_summary(topic, pack)

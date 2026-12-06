@@ -100,7 +100,7 @@ async def test_run_scheduled_action_happy_path(db_session, test_user_email):
             return False
 
     session_maker_mock.return_value = _Ctx()
-    patches.append(patch("app.jobs.scheduled_action_job.async_session_maker", session_maker_mock))
+    patches.append(patch("app.db.session.async_session_maker", session_maker_mock))
     patches.append(
         patch(
             "app.jobs.scheduled_action_job.get_settings",
@@ -183,7 +183,7 @@ async def test_run_scheduled_action_uses_visual_summary_in_notification(
             return False
 
     session_maker_mock.return_value = _Ctx()
-    patches.append(patch("app.jobs.scheduled_action_job.async_session_maker", session_maker_mock))
+    patches.append(patch("app.db.session.async_session_maker", session_maker_mock))
     patches.append(
         patch(
             "app.jobs.scheduled_action_job.get_settings",
@@ -228,7 +228,7 @@ async def test_run_scheduled_action_skips_inactive(db_session, test_user_email):
             return False
 
     session_maker_mock = MagicMock(return_value=_Ctx())
-    patches.append(patch("app.jobs.scheduled_action_job.async_session_maker", session_maker_mock))
+    patches.append(patch("app.db.session.async_session_maker", session_maker_mock))
 
     for p in patches:
         p.start()
@@ -258,7 +258,7 @@ async def test_run_scheduled_action_missing_action_is_noop(db_session):
 
     patches.append(
         patch(
-            "app.jobs.scheduled_action_job.async_session_maker",
+            "app.db.session.async_session_maker",
             MagicMock(return_value=_Ctx()),
         )
     )
@@ -316,7 +316,7 @@ async def test_run_scheduled_action_reuses_conversation(db_session, test_user_em
             return False
 
     session_maker_mock.return_value = _Ctx()
-    patches.append(patch("app.jobs.scheduled_action_job.async_session_maker", session_maker_mock))
+    patches.append(patch("app.db.session.async_session_maker", session_maker_mock))
     patches.append(
         patch(
             "app.jobs.scheduled_action_job.get_settings",
@@ -416,7 +416,7 @@ async def test_run_scheduled_action_recreates_if_conversation_deleted(db_session
             return False
 
     session_maker_mock = MagicMock(return_value=_Ctx())
-    patches.append(patch("app.jobs.scheduled_action_job.async_session_maker", session_maker_mock))
+    patches.append(patch("app.db.session.async_session_maker", session_maker_mock))
     patches.append(
         patch(
             "app.jobs.scheduled_action_job.get_settings",

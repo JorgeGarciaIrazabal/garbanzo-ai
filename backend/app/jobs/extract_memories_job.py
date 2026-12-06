@@ -3,7 +3,8 @@
 import logging
 
 from app.core.config import get_settings
-from app.db.session import async_session_maker
+from app.db import session as db_session
+from app.services import memory_service as memory_service_module
 from app.services.memory_extraction import MemoryExtractionService
 
 logger = logging.getLogger(__name__)
@@ -34,7 +35,7 @@ async def run_memory_extraction_job(
     model = model or get_settings().memory_extraction_model
     logger.info("Starting memory extraction job (model=%s, lookback=%dh)", model, lookback_hours)
 
-    async with async_session_maker() as db:
+    async with db_session.async_session_maker() as db:
         service = MemoryExtractionService(db)
 
         try:
@@ -45,9 +46,7 @@ async def run_memory_extraction_job(
 
             # Backfill embeddings for memories created while the embedder
             # was unavailable, so semantic ranking covers the whole store.
-            from app.services.memory_service import MemoryService
-
-            memory_service = MemoryService(db)
+            memory_service = memory_service_module.MemoryService(db)
             for user_id in results:
                 try:
                     await memory_service.backfill_missing_embeddings(user_id)

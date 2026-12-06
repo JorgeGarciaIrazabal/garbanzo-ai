@@ -279,5 +279,17 @@ void main() {
       expect(result, isNull);
       expect(p.notifyCount, countBeforeDispose);
     });
+
+    test('apiErrorDetail extracts nested structured Map detail', () {
+      expect(
+        apiErrorDetail({
+          'detail': {
+            'code': 'session_expired',
+            'message': 'Read-aloud session expired',
+          },
+        }),
+        'Read-aloud session expired',
+      );
+    });
   });
 }

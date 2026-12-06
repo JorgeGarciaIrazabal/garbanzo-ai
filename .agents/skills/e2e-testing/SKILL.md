@@ -7,6 +7,8 @@ description: E2E testing workflow for the Flutter app using MCP tools
 
 ## Workflow Overview
 
+> **Codex MCP note:** `chrome-devtools` and `marionette` are `enabled = false` by default in `.codex/config.toml` so normal coding sessions do not spawn idle browser/VM servers. Enable them on demand when launching an E2E session: `codex -c mcp_servers.chrome-devtools.enabled=true -c mcp_servers.marionette.enabled=true`.
+
 ```
 1. Start backend          → FastAPI on port 8000
 2. Launch Flutter app     → via Dart MCP (launch_app) → get VM service URI

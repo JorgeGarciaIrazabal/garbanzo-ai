@@ -1,5 +1,6 @@
 """Service for extracting user memories from conversations using LLM."""
 
+import json
 import logging
 from datetime import UTC, datetime, timedelta
 
@@ -182,8 +183,6 @@ class MemoryExtractionService:
 
         # Accept only the structured contract. A prose fallback used to turn
         # responses such as "nothing worth remembering" into memory records.
-        import json
-
         try:
             extracted = json.loads(response.strip())
         except json.JSONDecodeError:

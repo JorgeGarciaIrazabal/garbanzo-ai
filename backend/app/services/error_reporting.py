@@ -10,6 +10,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from app.core.config import get_settings
+from app.db import session as db_session
 from app.services.report_service import ReportService
 
 _REPORT_WINDOW_SECONDS = 5 * 60
@@ -63,9 +64,6 @@ async def create_auto_error_report(
     fingerprint = error_fingerprint(error, trace)
     if not should_report_error(user_id, fingerprint):
         return
-
-    # Import lazily so test fixtures replacing the session maker are honored.
-    from app.db import session as db_session
 
     report_metadata = dict(metadata or {})
     report_metadata.setdefault("stack_trace", trace[:10000])

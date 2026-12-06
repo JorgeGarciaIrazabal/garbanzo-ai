@@ -5,6 +5,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response, StreamingResponse
 
+from app.api.chat_sse import SSE_HEADERS
 from app.core.rate_limit import rate_limit
 from app.core.security import get_current_user
 from app.schemas.read_aloud import CreateReadAloudSession, UpdateReadAloudSession
@@ -57,7 +58,7 @@ async def session_events(
         return StreamingResponse(
             events,
             media_type="text/event-stream",
-            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+            headers=SSE_HEADERS,
         )
     except ReadAloudError as exc:
         _raise_api_error(exc)

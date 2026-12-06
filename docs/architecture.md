@@ -183,12 +183,16 @@ durable record. Rendering, validation, and request failures remain visible.
 ```
 core/          config.py (pydantic-settings), security.py (JWT/bcrypt),
                rate_limit.py (in-memory request throttling)
-api/           microapps_proxy.py (authenticated /micro-apps reverse proxy)
+api/           chat_sse.py (shared SSE_HEADERS, detached chat_sse_stream framing,
+               disconnect push helper),
+               microapps_proxy.py (authenticated /micro-apps reverse proxy)
 api/v1/        endpoints/
-               auth.py, admin.py, chat.py, topics.py, devices.py, health.py,
-               knowledge_base.py, mcp.py, memories.py, microapps.py,
-               notifications.py, rooms.py, rooms_ws.py, scheduled_actions.py,
-               stt.py, system_prompts.py, tts.py, read_aloud.py, usage.py
+               auth.py, admin.py, chat.py, visual_ui.py, topics.py, folders.py,
+               friends.py, shares.py, styles.py, reports.py, workflows.py,
+               version.py, devices.py, health.py, knowledge_base.py, mcp.py,
+               memories.py, microapps.py, notifications.py, rooms.py,
+               rooms_ws.py, scheduled_actions.py, stt.py, system_prompts.py,
+               tts.py, read_aloud.py, usage.py
                →  router.py
 models/        SQLAlchemy ORM:
                User, Conversation, Message, UserMemory,
@@ -273,6 +277,10 @@ services/      chat_service.py (turn orchestration + tool loop)
                port picking, readiness probe — used by both micro-apps and
                delegated workflows)
                fcm_service.py, device_service.py, notification_service.py
+               friendship_service.py, share_service.py, style_service.py,
+               virtual_folder_service.py, visual_ui_service.py,
+               transcript_export.py, error_reporting.py, geocoding.py,
+               version_service.py, decision_service.py,
                image_utils.py (format-preserving image attachment resize/encoding)
 db/            base.py, session.py (AsyncSession, init_db), migrations.py
 topics/        Self-contained dynamic-context feature: ORM models and Pydantic
@@ -280,7 +288,7 @@ topics/        Self-contained dynamic-context feature: ORM models and Pydantic
                decomposed semantic graph consolidation (reconciler, clusterer,
                pack builder, worker); hybrid GraphRAG context compiler
                (vector + FTS + 1-hop traversal + pre-warming); active-context
-               mutations; scheduler job. `topics/CLAUDE.md` records its safety
+               mutations; scheduler job. `topics/AGENTS.md` records its safety
                and ownership invariants.
 jobs/          extract_memories_job.py (daily at 2 AM; dedicated
                MEMORY_EXTRACTION_MODEL, deepseek-v4.1-flash:cloud by default)
@@ -467,7 +475,6 @@ features/notifications/
   providers/         NotificationProvider
   services/          notification_api_service.dart, push_service.dart
   models/            AppNotification
-  widgets/           NotificationBell
 features/friends/
   pages/             FriendsPage (send/accept/decline requests, remove
                      friends, incoming shares — accept/decline)

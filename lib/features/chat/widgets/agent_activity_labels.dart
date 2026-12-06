@@ -31,21 +31,3 @@ String agentActivityStepLabel(
     ),
   };
 }
-
-String agentActivityTitle(
-  AgentActivityGroup activity,
-  AppLocalizations l10n, {
-  required bool live,
-}) {
-  if (activity.isMicroApp) {
-    final name = activity.appName ?? l10n.agentActivityMicroApp;
-    if (live) return l10n.agentActivityBuildingApp(name);
-    if (activity.microAppFailed) return l10n.agentActivityAppFailed(name);
-    return activity.isEditing
-        ? l10n.agentActivityUpdatedApp(name)
-        : l10n.agentActivityOpenedApp(name);
-  }
-
-  if (live) return l10n.agentActivityWorking;
-  return l10n.agentActivityCompletedSteps(activity.steps.length);
-}

@@ -60,7 +60,7 @@ async def test_run_memory_extraction_job_happy_path(db_session: AsyncSession, ca
     with (
         patch("app.jobs.extract_memories_job.MemoryExtractionService", return_value=mock_service),
         patch("app.services.memory_service.MemoryService", return_value=mock_mem_svc),
-        patch("app.jobs.extract_memories_job.async_session_maker") as mock_session_maker,
+        patch("app.db.session.async_session_maker") as mock_session_maker,
         caplog.at_level(logging.INFO),
     ):
         mock_session_maker.return_value.__aenter__ = AsyncMock(return_value=db_session)
@@ -96,7 +96,7 @@ async def test_run_memory_extraction_job_no_users_with_conversations(
 
     with (
         patch("app.jobs.extract_memories_job.MemoryExtractionService", return_value=mock_service),
-        patch("app.jobs.extract_memories_job.async_session_maker") as mock_session_maker,
+        patch("app.db.session.async_session_maker") as mock_session_maker,
         patch("app.jobs.extract_memories_job.get_settings") as mock_settings,
         caplog.at_level(logging.INFO),
     ):
@@ -129,7 +129,7 @@ async def test_run_memory_extraction_job_service_error_logged_and_re_raised(
 
     with (
         patch("app.jobs.extract_memories_job.MemoryExtractionService", return_value=mock_service),
-        patch("app.jobs.extract_memories_job.async_session_maker") as mock_session_maker,
+        patch("app.db.session.async_session_maker") as mock_session_maker,
         caplog.at_level(logging.ERROR),
     ):
         mock_session_maker.return_value.__aenter__ = AsyncMock(return_value=db_session)
@@ -174,7 +174,7 @@ async def test_run_memory_extraction_job_backfill_error_logged_but_continues(
     with (
         patch("app.jobs.extract_memories_job.MemoryExtractionService", return_value=mock_service),
         patch("app.services.memory_service.MemoryService", return_value=mock_mem_svc),
-        patch("app.jobs.extract_memories_job.async_session_maker") as mock_session_maker,
+        patch("app.db.session.async_session_maker") as mock_session_maker,
         caplog.at_level(logging.WARNING),
     ):
         mock_session_maker.return_value.__aenter__ = AsyncMock(return_value=db_session)

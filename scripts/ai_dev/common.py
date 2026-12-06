@@ -95,10 +95,11 @@ def write_text(path: Path, value: str, *, mode: int | None = None) -> None:
 
 
 @contextlib.contextmanager
-def lock(root: Path, name: str = "writer"):
+def lock(root: Path, name: str = "writer", *, shared: bool = False):
+    mode = fcntl.LOCK_SH if shared else fcntl.LOCK_EX
     with (local_dir(root) / f"{name}.lock").open("a") as stream:
         try:
-            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(stream, mode | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise WorkflowError(f"{name} is busy; retry after the active operation") from exc
         try:

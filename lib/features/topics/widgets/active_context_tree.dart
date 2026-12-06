@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'package:garbanzo_ai/core/l10n_extension.dart';
 import 'package:garbanzo_ai/features/topics/models/active_context.dart';
 import 'package:garbanzo_ai/features/topics/providers/active_context_provider.dart';
 import 'package:garbanzo_ai/l10n/gen/app_localizations.dart';
-
-AppLocalizations _l10n(BuildContext c) =>
-    AppLocalizations.of(c) ?? lookupAppLocalizations(const Locale('en'));
 
 class ContextTree extends StatelessWidget {
   const ContextTree({
@@ -109,7 +107,7 @@ class ContextTree extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Text(
-          _l10n(context).noDynamicSources,
+          context.l10n.noDynamicSources,
           style: TextStyle(
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
@@ -152,7 +150,7 @@ class ContextBranch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = _l10n(context);
+    final l10n = context.l10n;
     final cs = Theme.of(context).colorScheme;
     final pinned = items
         .where((i) => i.state == ActiveContextItemState.pinned)
@@ -237,7 +235,7 @@ class ContextItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = _l10n(context);
+    final l = context.l10n;
     final cs = Theme.of(context).colorScheme;
     final isPinned = item.state == ActiveContextItemState.pinned;
 

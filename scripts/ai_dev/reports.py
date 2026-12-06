@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import beads, triage
+from . import beads, behavior, triage
 from .common import WorkflowError, local_dir, lock, read_json, run, write_json
 
 REPORT_FIELDS = {
@@ -250,6 +250,9 @@ def can_close(
 
 
 def helper_path(root: Path) -> Path:
+    canonical = root / "scripts/ai_dev/reports.sh"
+    if canonical.exists():
+        return canonical
     preferred = root / ".agents/skills/user-reports/reports.sh"
     return preferred if preferred.exists() else root / ".claude/skills/user-reports/reports.sh"
 
@@ -301,9 +304,7 @@ def verify_report(
             raise WorkflowError("deployed behavior command requires --spec and --report") from exc
         if command_report != report_id:
             raise WorkflowError("deployed behavior command report does not match")
-        from .behavior import load_spec
-
-        load_spec(root, Path(spec_value), report_id)
+        behavior.load_spec(root, Path(spec_value), report_id)
         raw_spec_path = Path(spec_value)
         spec_path = (
             (root / raw_spec_path).resolve()

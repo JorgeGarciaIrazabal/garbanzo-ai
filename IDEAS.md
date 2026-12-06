@@ -1,16 +1,9 @@
-# Ideas — Expanded Backlog
+# Ideas — Historical Design Notes
 
-Difficulty legend (pick the model per task, not per feature):
-
-| Tag | Meaning | Suggested model |
-|-----|---------|-----------------|
-| `easy` | Mechanical, well-trodden pattern in this repo, low ambiguity | Haiku / small model |
-| `easy-med` | Mostly mechanical but touches 2+ layers or needs a migration | Sonnet |
-| `medium` | New endpoint/widget with some design decisions, single feature area | Opus |
-| `med-hard` | Cross-cutting, stateful UI, or careful prompt/tool design | Fable |
-| `hard` | Novel UX, tricky Flutter internals, multi-step agentic behavior | Fable |
-
-Work task by task in order, use subagent with right model to execute on each of the subtasks and commit/push after each task is completed
+> **Note:** Active task tracking, priorities, and acceptance criteria live in
+> Beads (`just ai-task summary`, generated view in `TASKS.md`). Keep this file
+> only as background context for unscheduled design sketches referenced by code
+> or architecture notes (`docs/ai-workflow-guide.md`).
 
 ---
 
