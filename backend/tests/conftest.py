@@ -21,6 +21,7 @@ import socket
 import uuid
 from collections.abc import AsyncGenerator
 
+import dotenv
 import pytest
 import pytest_asyncio
 from pgvector.sqlalchemy import Vector
@@ -31,7 +32,7 @@ from sqlalchemy.pool import StaticPool
 
 import app.models  # noqa: F401 — register all ORM models on Base.metadata
 import app.topics.models  # noqa: F401 — register topic ORM models on Base.metadata
-from app.core.config import Settings
+from app.core.config import Settings, get_settings
 from app.core.security import hash_password
 from app.db import session as db_session_module
 from app.db.base import Base
@@ -64,6 +65,14 @@ def _patch_jsonb_columns() -> None:
 
 
 _patch_jsonb_columns()
+
+# Isolate tests from developer overrides in backend/.env so local `just dev`
+# settings (e.g. LLM_PROVIDER=openai, custom models) never skew unit tests —
+# including third-party imports like `magika` (via `markitdown`) that call
+# `dotenv.load_dotenv()` at import time.
+dotenv.load_dotenv = lambda *args, **kwargs: False
+Settings.model_config["env_file"] = None
+get_settings.cache_clear()
 
 
 @pytest.fixture()
