@@ -33,6 +33,31 @@ def test_native_provider_and_ordered_permissions():
     ]
 
 
+def test_gufo_openai_compatible_provider_in_opencode_config():
+    config = build_config(
+        Settings(
+            _env_file=None,
+            microapps_opencode_model="gufo/qwen4-35b-a3b",
+            openai_base_url="http://host.docker.internal:8090/v1",
+            llm_context_window=262144,
+        )
+    )
+    assert "gufo" in config["providers"]
+    assert "ollama" not in config["providers"]
+    provider = config["providers"]["gufo"]
+    assert provider["settings"]["baseURL"] == "http://host.docker.internal:8090/v1"
+    assert provider["models"]["qwen4-35b-a3b"]["limit"]["context"] == 262144
+
+    with pytest.raises(ValueError, match="OPENAI_BASE_URL"):
+        build_config(
+            Settings(
+                _env_file=None,
+                microapps_opencode_model="gufo/qwen4-35b-a3b",
+                openai_base_url="",
+            )
+        )
+
+
 def test_project_legacy_config_keeps_restrictions_when_mcp_injected(tmp_path, monkeypatch):
     config = {
         "model": "project/custom",

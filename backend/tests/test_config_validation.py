@@ -93,3 +93,47 @@ def test_feature_summary_reflects_settings():
     assert "micro-apps     : enabled" in joined
     assert "test user      : enabled" in joined
     assert "admin emails   : 2 configured" in joined
+
+
+def test_openai_provider_and_searxng_require_base_urls():
+    fatal, _ = validate_startup_config(_settings(llm_provider="openai", openai_base_url=""))
+    assert any("OPENAI_BASE_URL" in f for f in fatal)
+
+    fatal, _ = validate_startup_config(
+        _settings(web_search_provider="searxng", searxng_base_url="")
+    )
+    assert any("SEARXNG_BASE_URL" in f for f in fatal)
+
+    fatal, _ = validate_startup_config(
+        _settings(
+            topic_curator_provider="openai",
+            topic_curator_model="qwen4-35b-a3b",
+            openai_base_url="",
+        )
+    )
+    assert any("TOPIC_CURATOR_PROVIDER" in f for f in fatal)
+
+    fatal, warns = validate_startup_config(
+        _settings(
+            llm_provider="openai",
+            openai_base_url="http://host.docker.internal:8090/v1",
+            topic_curator_provider="openai",
+            topic_curator_model="qwen4-35b-a3b",
+            web_search_provider="searxng",
+            searxng_base_url="http://searxng:8080",
+        )
+    )
+    assert not fatal
+    assert not warns
+    summary = "\n".join(
+        feature_summary(
+            _settings(
+                llm_provider="openai",
+                openai_base_url="http://host.docker.internal:8090/v1",
+                web_search_provider="searxng",
+                searxng_base_url="http://searxng:8080",
+            )
+        )
+    )
+    assert "openai @ http://host.docker.internal:8090/v1" in summary
+    assert "web search     : searxng (http://searxng:8080)" in summary

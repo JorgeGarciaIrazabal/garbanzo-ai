@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     # LLM / context — see docs/environment.md
     llm_provider: str = "ollama"
     ollama_base_url: str = "http://host.docker.internal:11434"
+    openai_base_url: str = ""
+    openai_api_key: str = ""
+    web_search_provider: Literal["ollama", "searxng"] = "ollama"
+    searxng_base_url: str = ""
     default_model: str = "deepseek-v4.1-flash:cloud"
     memory_extraction_model: str = "deepseek-v4.1-flash:cloud"
     scheduled_action_model: str = "deepseek-v4.1-flash:cloud"
@@ -162,12 +166,32 @@ def validate_startup_config(settings: "Settings") -> tuple[list[str], list[str]]
             "MICROAPPS_PROXY_MODE is on but MICROAPPS_REPO_PATH is empty — the /micro-apps proxy has nothing to serve"
         )
 
+    if settings.llm_provider == "openai" and not settings.openai_base_url.strip():
+        _fatal_or_warn(
+            "LLM_PROVIDER is 'openai' but OPENAI_BASE_URL is empty — set OPENAI_BASE_URL in .env"
+        )
+
+    if settings.web_search_provider == "searxng" and not settings.searxng_base_url.strip():
+        _fatal_or_warn(
+            "WEB_SEARCH_PROVIDER is 'searxng' but SEARXNG_BASE_URL is empty — "
+            "set SEARXNG_BASE_URL in .env"
+        )
+
     if settings.topic_context_enabled and (
         not settings.topic_curator_provider.strip() or not settings.topic_curator_model.strip()
     ):
         _fatal_or_warn(
             "TOPIC_CONTEXT_ENABLED is on but TOPIC_CURATOR_PROVIDER/MODEL are unset — "
             "topic graph curation has no model to call"
+        )
+    elif (
+        settings.topic_context_enabled
+        and settings.topic_curator_provider.strip().casefold() == "openai"
+        and not settings.openai_base_url.strip()
+    ):
+        _fatal_or_warn(
+            "TOPIC_CURATOR_PROVIDER is 'openai' but OPENAI_BASE_URL is empty — "
+            "set OPENAI_BASE_URL in .env"
         )
     return fatal, warns
 
@@ -178,7 +202,14 @@ def feature_summary(settings: "Settings") -> list[str]:
     def flag(enabled: bool) -> str:
         return "enabled " if enabled else "disabled"
 
-    llm_line = f"llm            : {settings.llm_provider} @ {settings.ollama_base_url} (default model: {settings.default_model})"
+    llm_endpoint = (
+        settings.openai_base_url if settings.llm_provider == "openai" else settings.ollama_base_url
+    )
+    llm_line = f"llm            : {settings.llm_provider} @ {llm_endpoint} (default model: {settings.default_model})"
+    web_target = (
+        settings.searxng_base_url if settings.web_search_provider == "searxng" else "ollama"
+    )
+    web_line = f"web search     : {settings.web_search_provider} ({web_target})"
     stt_line = f"stt            : {flag(True)} (mode: {settings.stt_mode})"
     rows: list[tuple[str, bool, str]] = [
         ("push (FCM)     ", Path(settings.firebase_credentials_path).is_file(), ""),
@@ -190,7 +221,7 @@ def feature_summary(settings: "Settings") -> list[str]:
         ("microapps sync ", bool(settings.microapps_git_url), ""),
         ("test user      ", bool(settings.test_user_email and settings.test_user_password), ""),
     ]
-    lines = [llm_line, stt_line]
+    lines = [llm_line, web_line, stt_line]
     for label, enabled, suffix in rows:
         lines.append(f"{label}: {flag(enabled)}{suffix}")
     lines.append(f"admin emails   : {len(settings.admin_emails_list)} configured")

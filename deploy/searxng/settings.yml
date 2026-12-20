@@ -1,0 +1,19 @@
+# Internal-only SearXNG configuration for Garbanzo AI web search.
+# Never exposed on a host port or public tunnel; reached only by the backend
+# container over the Docker network when WEB_SEARCH_PROVIDER=searxng.
+use_default_settings: true
+
+general:
+  instance_name: "Garbanzo Search"
+  contact_url: "mailto:garbanzo-search@localhost"
+
+server:
+  limiter: false
+  image_proxy: false
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  formats:
+    - html
+    - json

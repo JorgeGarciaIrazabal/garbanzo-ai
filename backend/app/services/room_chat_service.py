@@ -616,7 +616,7 @@ class RoomChatService:
         if not history:
             return False
 
-        provider = self._get_provider(agent.provider or "ollama")
+        provider = self._get_provider(agent.provider or get_settings().llm_provider)
         judge_model = get_settings().room_auto_judge_model
 
         # Most recent ~8 messages, labeled by speaker
@@ -810,7 +810,7 @@ class RoomChatService:
         room_id = ctx.room.id
         agent_id = agent.id
         agent_name = agent.name
-        provider = self._get_provider(agent.provider or "ollama")
+        provider = self._get_provider(agent.provider or get_settings().llm_provider)
         llm_messages = self._build_llm_history(ctx.room, agent, history)
 
         # Resolve MCP tools for this agent (null=all, []=none, list=subset)

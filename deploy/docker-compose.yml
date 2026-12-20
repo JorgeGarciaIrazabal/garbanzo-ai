@@ -68,10 +68,34 @@ services:
       start_period: 300s
     # Internal-only service. Audio reaches clients through the authenticated backend.
 
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-garbanzo-internal-searxng-local-only}
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=5)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    # Internal-only service. Reached only by backend when WEB_SEARCH_PROVIDER=searxng.
+
   backend:
     image: garbanzo-backend:latest
     restart: unless-stopped
     init: true # reap zombies from micro-apps dev-server/opencode subprocesses
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       # ---- prod invariants (not overridable from deploy/.env) ----
       DEBUG: "false"
@@ -103,17 +127,26 @@ services:
       # ---- user-provided (deploy/.env) ----
       SECRET_KEY: ${SECRET_KEY}
       ADMIN_EMAILS: ${ADMIN_EMAILS:-}
-      # Ollama hosted web_search/web_fetch API key (websearch MCP stdio server).
+      # LLM provider (ollama or openai for local Gufo/llama-server/vLLM).
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # Web search MCP provider (ollama hosted or self-hosted searxng).
+      WEB_SEARCH_PROVIDER: ${WEB_SEARCH_PROVIDER:-ollama}
+      SEARXNG_BASE_URL: ${SEARXNG_BASE_URL:-}
+      # Ollama hosted web_search/web_fetch API key (when WEB_SEARCH_PROVIDER=ollama).
       OLLAMA_API_KEY: ${OLLAMA_API_KEY:-}
       DEFAULT_MODEL: ${DEFAULT_MODEL:-deepseek-v4.1-flash:cloud}
       LLM_CONTEXT_WINDOW: ${LLM_CONTEXT_WINDOW:-300000}
       MEMORY_EXTRACTION_MODEL: ${MEMORY_EXTRACTION_MODEL:-deepseek-v4.1-flash:cloud}
       SCHEDULED_ACTION_MODEL: ${SCHEDULED_ACTION_MODEL:-deepseek-v4.1-flash:cloud}
+      ROOM_AUTO_JUDGE_MODEL: ${ROOM_AUTO_JUDGE_MODEL:-deepseek-v4.1-flash:cloud}
       MICROAPPS_GIT_URL: ${MICROAPPS_GIT_URL:-}
       MICROAPPS_OPENCODE_MODEL: ${MICROAPPS_OPENCODE_MODEL:-ollama/deepseek-v4.1-flash:cloud}
       WORKFLOW_MAX_RUN_SECONDS: ${WORKFLOW_MAX_RUN_SECONDS:-10800}
       WORKFLOW_IDLE_TIMEOUT_SECONDS: ${WORKFLOW_IDLE_TIMEOUT_SECONDS:-600}
       # Topic context: semantic curator (empty model = deterministic only).
+      TOPIC_CURATOR_PROVIDER: ${TOPIC_CURATOR_PROVIDER:-ollama}
       TOPIC_CURATOR_MODEL: ${TOPIC_CURATOR_MODEL:-}
       TOPIC_CONTEXT_PRIVACY_MODE: ${TOPIC_CONTEXT_PRIVACY_MODE:-local_only}
       # Repo whose GitHub Releases feed the desktop auto-updater.
@@ -135,6 +168,8 @@ services:
       ollama:
         condition: service_healthy
       read-aloud:
+        condition: service_healthy
+      searxng:
         condition: service_healthy
     healthcheck:
       test:

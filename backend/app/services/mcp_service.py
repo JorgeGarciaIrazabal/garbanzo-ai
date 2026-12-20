@@ -27,7 +27,12 @@ logger = logging.getLogger(__name__)
 # need — notably the websearch server's OLLAMA_API_KEY, injected into the prod
 # container. Kept to a small allowlist so we don't leak SECRET_KEY/DB creds to
 # every registered server. A server row's own ``env`` still overrides these.
-_STDIO_ENV_PASSTHROUGH = ("OLLAMA_API_KEY", "OLLAMA_BASE_URL")
+_STDIO_ENV_PASSTHROUGH = (
+    "OLLAMA_API_KEY",
+    "OLLAMA_BASE_URL",
+    "WEB_SEARCH_PROVIDER",
+    "SEARXNG_BASE_URL",
+)
 
 
 # Simple in-process tool-list cache. {key: (expires_at, value)}

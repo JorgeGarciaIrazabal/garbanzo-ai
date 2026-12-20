@@ -10,6 +10,7 @@ from sqlalchemy import desc, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.core.config import get_settings
 from app.models.room import Room, RoomAgent, RoomMember, RoomMessage
 from app.models.user import User
 from app.services.friendship_service import FriendshipService
@@ -367,7 +368,7 @@ class RoomService:
         *,
         name: str,
         model: str,
-        provider: str = "ollama",
+        provider: str | None = None,
         avatar: str | None = None,
         system_prompt: str | None = None,
         thinking_level: str | None = None,
@@ -383,7 +384,7 @@ class RoomService:
             room_id=room_id,
             name=name,
             avatar=avatar,
-            provider=provider,
+            provider=provider or get_settings().llm_provider,
             model=model,
             system_prompt=system_prompt,
             thinking_level=thinking_level,

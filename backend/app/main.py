@@ -87,16 +87,30 @@ async def _ensure_test_user() -> None:
 
 
 def _register_default_llm_provider() -> None:
-    """Register the default (Ollama) LLM provider in the process-wide registry.
+    """Register configured LLM providers in the process-wide registry.
 
     Idempotent — safe to call even if a provider with the same name is
     already registered (e.g. re-registered during tests).
     """
     from app.services.llm_provider import ProviderRegistry
     from app.services.ollama_provider import OllamaProvider
+    from app.services.openai_provider import OpenAIProvider
 
-    if "ollama" not in ProviderRegistry.list_providers():
+    registered = set(ProviderRegistry.list_providers())
+    if "ollama" not in registered:
         ProviderRegistry.register(OllamaProvider(base_url=settings.ollama_base_url))
+    if settings.openai_base_url.strip() and "openai" not in registered:
+        ProviderRegistry.register(
+            OpenAIProvider(
+                base_url=settings.openai_base_url,
+                api_key=settings.openai_api_key,
+            )
+        )
+    if ProviderRegistry.get(settings.llm_provider) is None:
+        raise RuntimeError(
+            f"Configured LLM_PROVIDER={settings.llm_provider!r} is not registered "
+            f"(registered: {sorted(ProviderRegistry.list_providers())})"
+        )
 
 
 async def _promote_admin_emails() -> None:

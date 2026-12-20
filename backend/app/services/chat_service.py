@@ -211,9 +211,9 @@ class ChatService:
 
     _active_streams: dict[str, asyncio.Event] = active_streams
 
-    def __init__(self, db: AsyncSession, *, provider_name: str = "ollama"):
+    def __init__(self, db: AsyncSession, *, provider_name: str | None = None):
         self.db = db
-        self._provider_name = provider_name
+        self._provider_name = provider_name or get_settings().llm_provider
         self._conversations = ConversationService(db)
         self._memories = MemoryService(db)
         self._system_prompts = SystemPromptService(db)

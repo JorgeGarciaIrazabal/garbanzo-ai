@@ -643,10 +643,18 @@ Core Directives:
         settings = get_settings()
         if settings.topic_context_privacy_mode == "cloud_allowed":
             return True
-        if provider_name.casefold() != "ollama" or ":cloud" in model.casefold():
+        if ":cloud" in model.casefold():
             return False
 
-        parsed = urlparse(settings.ollama_base_url)
+        normalized = provider_name.casefold()
+        if normalized == "ollama":
+            base_url = settings.ollama_base_url
+        elif normalized == "openai":
+            base_url = settings.openai_base_url
+        else:
+            return False
+
+        parsed = urlparse(base_url)
         hostname = (parsed.hostname or "").casefold()
         return hostname in {
             "localhost",
@@ -654,4 +662,6 @@ Core Directives:
             "::1",
             "host.docker.internal",
             "ollama",
+            "gufo",
+            "gufo-qwen4",
         }

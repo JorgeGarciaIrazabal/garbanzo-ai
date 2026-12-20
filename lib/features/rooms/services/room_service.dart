@@ -93,7 +93,7 @@ class RoomService {
     String roomId, {
     required String name,
     required String model,
-    String provider = 'ollama',
+    String? provider,
     String? avatar,
     String? systemPrompt,
     ThinkingLevel? thinkingLevel,
@@ -107,7 +107,7 @@ class RoomService {
       data: {
         'name': name,
         'model': model,
-        'provider': provider,
+        'provider': ?provider,
         'avatar': ?avatar,
         'system_prompt': ?systemPrompt,
         'thinking_level': ?thinkingLevel?.name,

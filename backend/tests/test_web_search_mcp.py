@@ -153,3 +153,100 @@ def test_provider_failure_is_not_hidden(monkeypatch):
         web.web_search("query")
     with pytest.raises(RuntimeError, match="unavailable"):
         web.web_fetch("https://example.com")
+
+
+def test_searxng_search_parses_results_and_deduplicates(monkeypatch):
+    import httpx
+
+    monkeypatch.setenv("WEB_SEARCH_PROVIDER", "searxng")
+    monkeypatch.setenv("SEARXNG_BASE_URL", "http://searxng:8080")
+
+    def fake_get(url, **kwargs):
+        assert url == "http://searxng:8080/search"
+        assert kwargs["params"] == {"q": "aurora launch", "format": "json"}
+        return httpx.Response(
+            200,
+            json={
+                "results": [
+                    {
+                        "title": "Aurora Update",
+                        "url": "https://example.com/aurora",
+                        "content": "Aurora launch is set for October 24.",
+                        "publishedDate": "2026-10-01",
+                    },
+                    {
+                        "title": "Duplicate",
+                        "url": "https://example.com/aurora",
+                        "content": "Duplicate entry",
+                    },
+                ]
+            },
+            request=httpx.Request("GET", url),
+        )
+
+    monkeypatch.setattr(web.httpx, "get", fake_get)
+    response = web.web_search("aurora launch", max_results=3)
+
+    assert len(response["results"]) == 1
+    hit = response["results"][0]
+    assert hit["title"] == "Aurora Update"
+    assert hit["url"] == "https://example.com/aurora"
+    assert "[2026-10-01]" in hit["content"]
+    assert "October 24" in hit["content"]
+    assert hit["query_matched"] is True
+
+
+def test_searxng_fetch_extracts_html_text_and_links(monkeypatch):
+    import httpx
+
+    monkeypatch.setenv("WEB_SEARCH_PROVIDER", "searxng")
+    monkeypatch.setenv("SEARXNG_BASE_URL", "http://searxng:8080")
+    html = (
+        "<!doctype html><html><head><title>Spec Page</title>"
+        "<style>.x{color:red}</style><script>alert(1)</script></head>"
+        "<body><h1>Overview</h1><p>Warranty covers seven years.</p>"
+        '<a href="/details">Details</a><a href="javascript:void(0)">Ignore</a></body></html>'
+    )
+
+    def fake_get(url, **kwargs):
+        return httpx.Response(
+            200,
+            text=html,
+            headers={"content-type": "text/html; charset=utf-8"},
+            request=httpx.Request("GET", url),
+        )
+
+    monkeypatch.setattr(web.httpx, "get", fake_get)
+    page = web.web_fetch("https://example.com/spec")
+    assert page["title"] == "Spec Page"
+    assert "Warranty covers seven years." in page["content"]
+    assert "alert(1)" not in page["content"]
+    assert page["links"] == ["https://example.com/details"]
+
+
+@pytest.mark.parametrize(
+    "bad_url",
+    [
+        "http://127.0.0.1:8090/v1/models",
+        "http://localhost:8000/api/v1/health",
+        "http://169.254.169.254/latest/meta-data",
+        "http://postgres:5432/",
+        "file:///etc/passwd",
+    ],
+)
+def test_searxng_fetch_blocks_private_and_non_http_urls(monkeypatch, bad_url):
+    monkeypatch.setenv("WEB_SEARCH_PROVIDER", "searxng")
+    monkeypatch.setenv("SEARXNG_BASE_URL", "http://searxng:8080")
+    with pytest.raises(ValueError, match="Refusing|Unsupported"):
+        web.web_fetch(bad_url)
+
+
+def test_searxng_fails_fast_without_base_url_or_unknown_provider(monkeypatch):
+    monkeypatch.setenv("WEB_SEARCH_PROVIDER", "searxng")
+    monkeypatch.delenv("SEARXNG_BASE_URL", raising=False)
+    with pytest.raises(RuntimeError, match="SEARXNG_BASE_URL"):
+        web.web_search("test")
+
+    monkeypatch.setenv("WEB_SEARCH_PROVIDER", "unknown_backend")
+    with pytest.raises(RuntimeError, match="Unsupported WEB_SEARCH_PROVIDER"):
+        web.web_search("test")

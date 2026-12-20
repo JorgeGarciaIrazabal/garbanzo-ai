@@ -8,9 +8,13 @@ this file current: new env vars get documented here in the same commit (and in
 SECRET_KEY=                      # Required — JWT signing key
 DATABASE_URL=postgresql+asyncpg://garbanzo:garbanzo_dev@localhost:5432/garbanzo_ai
 
-LLM_PROVIDER=ollama
-OLLAMA_BASE_URL=http://host.docker.internal:11434   # use http://localhost:11434 on native host
-OLLAMA_API_KEY=                                     # optional cloud/MCP bearer key read from process env
+LLM_PROVIDER=ollama                                 # "ollama" or "openai" (Gufo, llama-server, vLLM, etc.)
+OLLAMA_BASE_URL=http://host.docker.internal:11434   # use http://localhost:11434 on native host (also used for embeddings + local decisions)
+OPENAI_BASE_URL=                                    # required when LLM_PROVIDER=openai or TOPIC_CURATOR_PROVIDER=openai (e.g. http://host.docker.internal:8090/v1)
+OPENAI_API_KEY=                                     # optional Bearer token for OPENAI_BASE_URL
+WEB_SEARCH_PROVIDER=ollama                          # "ollama" (hosted web_search/web_fetch) or "searxng" (self-hosted JSON search + direct fetch)
+SEARXNG_BASE_URL=                                   # required when WEB_SEARCH_PROVIDER=searxng (e.g. http://searxng:8080)
+OLLAMA_API_KEY=                                     # optional cloud/MCP bearer key read from process env (when WEB_SEARCH_PROVIDER=ollama)
 DEFAULT_MODEL=deepseek-v4.1-flash:cloud        # multimodal chats and general internal calls
 MEMORY_EXTRACTION_MODEL=deepseek-v4.1-flash:cloud    # daily automatic memory extraction
 SCHEDULED_ACTION_MODEL=deepseek-v4.1-flash:cloud     # scheduled actions without an explicit model
@@ -31,7 +35,8 @@ TOPIC_REALTIME_BATCH_SIZE=100
 
 # Blank TOPIC_CURATOR_MODEL is a fatal misconfiguration when TOPIC_CONTEXT_ENABLED is on
 # (Settings defaults to "" so operators must choose an explicit local or cloud model).
-# Local Ollama needs a loopback URL in local_only; :cloud needs cloud_allowed
+# Local Ollama or local OpenAI-compatible hosts (loopback / host.docker.internal / gufo)
+# are allowed in local_only; :cloud or remote hosts require cloud_allowed
 # (filtered manifest, untrusted JSON, retry once). Changing model/prompt re-queues topics.
 TOPIC_CURATOR_PROVIDER=ollama
 TOPIC_CURATOR_MODEL=

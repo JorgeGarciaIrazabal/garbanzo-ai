@@ -85,18 +85,45 @@ def build_config(
 ) -> dict[str, Any]:
     """Build the opencode config dict for a working directory."""
     model = settings.microapps_opencode_model
-    bare_model = (model.split("/", 1)[1] if "/" in model else model).split("#", 1)[0]
-    models = {name: {"name": name} for name in (bare_model, *CLOUD_MODELS)}
+    provider_key, bare_raw = model.split("/", 1) if "/" in model else ("ollama", model)
+    bare_model = bare_raw.split("#", 1)[0]
+
+    providers: dict[str, Any] = {}
+    if provider_key in ("gufo", "openai"):
+        if not settings.openai_base_url.strip():
+            raise ValueError(
+                f"MICROAPPS_OPENCODE_MODEL={model!r} requires OPENAI_BASE_URL to be configured"
+            )
+        provider_settings: dict[str, Any] = {"baseURL": settings.openai_base_url.rstrip("/")}
+        if settings.openai_api_key:
+            provider_settings["apiKey"] = settings.openai_api_key
+        providers[provider_key] = {
+            "package": "aisdk:@ai-sdk/openai-compatible",
+            "name": "Gufo (local)" if provider_key == "gufo" else "OpenAI-compatible",
+            "settings": provider_settings,
+            "models": {
+                bare_model: {
+                    "name": bare_model,
+                    "limit": {"context": settings.llm_context_window},
+                    "capabilities": {
+                        "tools": True,
+                        "reasoning": {"supported": True, "effort": ["low", "medium", "high"]},
+                    },
+                }
+            },
+        }
+    else:
+        models = {name: {"name": name} for name in (bare_model, *CLOUD_MODELS)}
+        providers["ollama"] = {
+            "package": "aisdk:@ai-sdk/openai-compatible",
+            "name": "Ollama (local)",
+            "settings": {"baseURL": f"{settings.ollama_base_url.rstrip('/')}/v1"},
+            "models": models,
+        }
+
     config: dict[str, Any] = {
         "$schema": "https://opencode.ai/config.json",
-        "providers": {
-            "ollama": {
-                "package": "aisdk:@ai-sdk/openai-compatible",
-                "name": "Ollama (local)",
-                "settings": {"baseURL": f"{settings.ollama_base_url.rstrip('/')}/v1"},
-                "models": models,
-            }
-        },
+        "providers": providers,
         "model": model,
         "permissions": permission_rules(DEFAULT_PERMISSION if permission is None else permission),
         "update": "disable",

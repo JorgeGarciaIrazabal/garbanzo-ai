@@ -68,9 +68,9 @@ MEMORY_RESPONSE_SCHEMA = {
 class MemoryExtractionService:
     """Handles LLM-based extraction of user memories from conversations."""
 
-    def __init__(self, db: AsyncSession, provider_name: str = "ollama"):
+    def __init__(self, db: AsyncSession, provider_name: str | None = None):
         self.db = db
-        self._provider_name = provider_name
+        self._provider_name = provider_name or get_settings().llm_provider
         self._memory_service = MemoryService(db)
 
     def _get_provider(self) -> LLMProvider:

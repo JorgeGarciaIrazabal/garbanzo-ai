@@ -169,7 +169,8 @@ durable record. Rendering, validation, and request failures remain visible.
 - **Clipboard paste:** images copied to the system clipboard (screenshots) are
   read through `super_clipboard` by `ClipboardImageReader` and staged as
   attachments on Ctrl/Cmd+V in either composer; plain text paste is unchanged.
-- **LLM:** Ollama (default) via a pluggable provider pattern
+- **LLM:** Ollama (default) or OpenAI-compatible HTTP endpoints (e.g. local Gufo / llama-server / vLLM via `OpenAIProvider`) through a pluggable provider registry; Ollama also serves local embeddings (`nomic-embed-text`) and typed decision models (`tev1:0.8b` or `clef:cloud`)
+- **Web Search (MCP):** Configurable `WEB_SEARCH_PROVIDER` (`ollama` hosted or self-hosted internal `searxng` container + SSRF-guarded direct HTTP fetch) with no silent fallback
 - **TTS:** Kokoro (in-process for Talk Mode and legacy speech); Pocket TTS int8 (separate CPU worker for read-aloud)
 - **STT:** Faster Whisper (in-process local by default; remote Docker fallback on port 8010)
 - **Streaming:** Server-Sent Events (SSE) from backend to frontend
@@ -210,7 +211,8 @@ services/      chat_service.py (turn orchestration + tool loop)
                conversation_turn_sink.py (persists a turn's messages)
                conversation_service.py, user_service.py
                llm_provider.py (abstract base + ProviderRegistry)
-               ollama_provider.py (concrete impl)
+               ollama_provider.py (Ollama impl)
+               openai_provider.py (OpenAI-compatible SSE/chat/vision/tools impl)
                stt_service.py, tts_service.py,
                read_aloud_text.py (Markdown-to-speech preparation),
                read_aloud_sessions.py (owned sessions, bounded synthesis/cache)

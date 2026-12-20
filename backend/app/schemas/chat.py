@@ -413,7 +413,9 @@ class ModelInfo(BaseModel):
     name: str = Field(..., description="Human-readable name")
     description: str | None = Field(None, description="Model description")
     context_length: int | None = Field(None, description="Maximum context length tokens")
-    provider: str = Field(default="ollama", description="Provider name")
+    provider: str = Field(
+        default_factory=lambda: get_settings().llm_provider, description="Provider name"
+    )
     supports_tools: bool | None = Field(
         None, description="Whether supports tool calling (None=unknown)"
     )

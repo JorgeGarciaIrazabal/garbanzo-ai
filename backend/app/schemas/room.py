@@ -21,7 +21,7 @@ class RoomAgentCreate(BaseModel):
 
     name: str = Field(..., min_length=1, max_length=100)
     avatar: str | None = Field(None, max_length=20, description="Emoji or short glyph")
-    provider: str = Field(default="ollama", max_length=50)
+    provider: str | None = Field(default=None, max_length=50)
     model: str = Field(..., min_length=1, max_length=100)
     system_prompt: str | None = None
     thinking_level: ThinkingLevel | None = Field(
