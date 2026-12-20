@@ -114,7 +114,20 @@ cp "$REPO/android/app/google-services.json" "$WT/android/app/"
 
 # --- Integrated quality gate --------------------------------------------------
 step "Testing the exact source snapshot before shipping"
-(cd "$WT" && just test)
+# prod_config exports deploy/.env into this shell for docker compose; scrub
+# those production overrides and secrets inside this subshell so snapshot tests
+# always assert code defaults in a clean environment.
+(
+    while IFS='=' read -r key _; do
+        key="${key#"${key%%[![:space:]]*}"}"
+        key="${key#export }"
+        key="${key%"${key##*[![:space:]]}"}"
+        [[ -z "$key" || "$key" == \#* ]] && continue
+        [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] && unset "$key"
+    done < "$ENV_FILE"
+    unset PUBLIC_TUNNELS PUBLIC_APP_URL PROD_CORS_ORIGINS
+    cd "$WT" && just test
+)
 
 # --- Build --------------------------------------------------------------------
 step "Building Flutter web"
