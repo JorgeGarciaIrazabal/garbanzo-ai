@@ -4,6 +4,10 @@ Release notes for Garbanzo AI. Each entry is generated automatically on
 `just deploy` — Codex writes it from the release's commits and
 the user reports it addressed. See `scripts/changelog-instructions.md`.
 
+## v1.0.48 — 2026-12-20
+
+- Added support for OpenAI-compatible local LLM providers and self-hosted SearXNG web search.
+
 ## v1.0.47 — 2026-12-05
 
 - Visual answers are clearer and more polished, with improved live follow-ups.
