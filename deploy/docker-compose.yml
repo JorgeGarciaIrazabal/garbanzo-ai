@@ -131,6 +131,7 @@ services:
       LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_LORA_MODELS: ${OPENAI_LORA_MODELS:-}
       # Web search MCP provider (ollama hosted or self-hosted searxng).
       WEB_SEARCH_PROVIDER: ${WEB_SEARCH_PROVIDER:-ollama}
       SEARXNG_BASE_URL: ${SEARXNG_BASE_URL:-}

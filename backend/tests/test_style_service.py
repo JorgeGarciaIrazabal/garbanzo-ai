@@ -484,19 +484,23 @@ class TestStyleServiceBuiltins:
         # Every user sees the built-ins, even without an account row.
         listed = await svc.list_for_user("anyone@example.com")
         names = sorted((s.name, s.locale) for s in listed if s.is_builtin)
-        # 6 English + 6 Spanish built-ins (see StyleService.BUILTIN_STYLES).
+        # 7 English + 7 Spanish built-ins (see StyleService.BUILTIN_STYLES).
         # "Coding"/"Programación" were dropped from the seed list and pruned by
         # migration 031, so neither should appear.
         assert ("Concise", "en") in names
         assert ("Truth Seeker", "en") in names
+        assert ("Uncensored", "en") in names
         assert ("Conciso", "es") in names
         assert ("Buscador de la verdad", "es") in names
+        assert ("Sin censura", "es") in names
         assert ("Coding", "en") not in names
         assert ("Programación", "es") not in names
-        assert sum(1 for s in listed if s.is_builtin) == 12
+        assert sum(1 for s in listed if s.is_builtin) == 14
         by_name = {s.name: s.model_id for s in listed if s.is_builtin}
         assert by_name.pop("Mistral Writing") == "mistral-large-4:cloud"
         assert by_name.pop("Escritura con Mistral") == "mistral-large-4:cloud"
+        assert by_name.pop("Uncensored") == "qwen4-35b-a3b-uncensored"
+        assert by_name.pop("Sin censura") == "qwen4-35b-a3b-uncensored"
         assert set(by_name.values()) == {"deepseek-v4.1-flash:1017-cloud"}
 
     async def test_seed_is_idempotent(self, db_session):
@@ -517,7 +521,7 @@ class TestStyleServiceBuiltins:
 
         assert await self._seed_builtins(db_session) == 2
         listed = await StyleService(db_session).list_for_user("anyone@example.com")
-        assert len(listed) == 12
+        assert len(listed) == 14
         for style in listed:
             if style.model_id == "mistral-large-4:cloud":
                 template = await db_session.get(

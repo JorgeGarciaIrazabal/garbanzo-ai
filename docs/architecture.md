@@ -212,7 +212,7 @@ services/      chat_service.py (turn orchestration + tool loop)
                conversation_service.py, user_service.py
                llm_provider.py (abstract base + ProviderRegistry)
                ollama_provider.py (Ollama impl)
-               openai_provider.py (OpenAI-compatible SSE/chat/vision/tools impl)
+               openai_provider.py (OpenAI-compatible SSE/chat/vision/tools/per-request LoRA alias impl)
                stt_service.py, tts_service.py,
                read_aloud_text.py (Markdown-to-speech preparation),
                read_aloud_sessions.py (owned sessions, bounded synthesis/cache)

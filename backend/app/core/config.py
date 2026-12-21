@@ -1,6 +1,7 @@
+import json
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -31,6 +32,7 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://host.docker.internal:11434"
     openai_base_url: str = ""
     openai_api_key: str = ""
+    openai_lora_models: str = ""
     web_search_provider: Literal["ollama", "searxng"] = "ollama"
     searxng_base_url: str = ""
     default_model: str = "deepseek-v4.1-flash:cloud"
@@ -148,6 +150,72 @@ _PLACEHOLDER_SECRETS = frozenset(
 )
 
 
+def parse_openai_lora_models(raw: str) -> dict[str, dict[str, Any]]:
+    """Parse and validate ``OPENAI_LORA_MODELS`` JSON into normalized alias specs.
+
+    Expected JSON object mapping virtual model IDs to::
+
+        {
+            "base_model": "qwen4-35b-a3b",
+            "lora": [{"id": 0, "scale": 1.0}],
+            "name": "Optional Display Name",
+            "description": "Optional description"
+        }
+
+    Raises ``ValueError`` on malformed JSON or invalid adapter entries.
+    """
+    text = raw.strip()
+    if not text:
+        return {}
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"OPENAI_LORA_MODELS must be valid JSON: {exc}") from exc
+    if not isinstance(parsed, dict):
+        raise ValueError("OPENAI_LORA_MODELS must be a JSON object mapping alias IDs to specs")
+
+    normalized: dict[str, dict[str, Any]] = {}
+    for alias_id, spec in parsed.items():
+        if not isinstance(alias_id, str) or not alias_id.strip():
+            raise ValueError("OPENAI_LORA_MODELS keys must be non-empty model IDs")
+        if not isinstance(spec, dict):
+            raise ValueError(f"OPENAI_LORA_MODELS[{alias_id!r}] must be an object")
+        base_model = spec.get("base_model")
+        if not isinstance(base_model, str) or not base_model.strip():
+            raise ValueError(
+                f"OPENAI_LORA_MODELS[{alias_id!r}].base_model must be a non-empty string"
+            )
+        raw_lora = spec.get("lora")
+        if not isinstance(raw_lora, list) or not raw_lora:
+            raise ValueError(
+                f"OPENAI_LORA_MODELS[{alias_id!r}].lora must be a non-empty list of adapters"
+            )
+        adapters: list[dict[str, Any]] = []
+        for idx, item in enumerate(raw_lora):
+            if not isinstance(item, dict):
+                raise ValueError(f"OPENAI_LORA_MODELS[{alias_id!r}].lora[{idx}] must be an object")
+            adapter_id = item.get("id")
+            scale = item.get("scale")
+            if isinstance(adapter_id, bool) or not isinstance(adapter_id, int) or adapter_id < 0:
+                raise ValueError(
+                    f"OPENAI_LORA_MODELS[{alias_id!r}].lora[{idx}].id must be a non-negative integer"
+                )
+            if isinstance(scale, bool) or not isinstance(scale, (int, float)) or scale <= 0:
+                raise ValueError(
+                    f"OPENAI_LORA_MODELS[{alias_id!r}].lora[{idx}].scale must be a positive number"
+                )
+            adapters.append({"id": adapter_id, "scale": float(scale)})
+        entry: dict[str, Any] = {"base_model": base_model.strip(), "lora": adapters}
+        for opt_key in ("name", "description"):
+            val = spec.get(opt_key)
+            if val is not None:
+                if not isinstance(val, str):
+                    raise ValueError(f"OPENAI_LORA_MODELS[{alias_id!r}].{opt_key} must be a string")
+                entry[opt_key] = val.strip()
+        normalized[alias_id.strip()] = entry
+    return normalized
+
+
 def validate_startup_config(settings: "Settings") -> tuple[list[str], list[str]]:
     """Return (fatal, warnings). Fatal blocked when not debug."""
     fatal: list[str] = []
@@ -170,6 +238,17 @@ def validate_startup_config(settings: "Settings") -> tuple[list[str], list[str]]
         _fatal_or_warn(
             "LLM_PROVIDER is 'openai' but OPENAI_BASE_URL is empty — set OPENAI_BASE_URL in .env"
         )
+
+    if settings.openai_lora_models.strip():
+        try:
+            parse_openai_lora_models(settings.openai_lora_models)
+        except ValueError as exc:
+            _fatal_or_warn(str(exc))
+        if not settings.openai_base_url.strip():
+            _fatal_or_warn(
+                "OPENAI_LORA_MODELS is configured but OPENAI_BASE_URL is empty — "
+                "set OPENAI_BASE_URL in .env"
+            )
 
     if settings.web_search_provider == "searxng" and not settings.searxng_base_url.strip():
         _fatal_or_warn(

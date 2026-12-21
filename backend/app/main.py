@@ -92,6 +92,7 @@ def _register_default_llm_provider() -> None:
     Idempotent — safe to call even if a provider with the same name is
     already registered (e.g. re-registered during tests).
     """
+    from app.core.config import parse_openai_lora_models
     from app.services.llm_provider import ProviderRegistry
     from app.services.ollama_provider import OllamaProvider
     from app.services.openai_provider import OpenAIProvider
@@ -104,6 +105,7 @@ def _register_default_llm_provider() -> None:
             OpenAIProvider(
                 base_url=settings.openai_base_url,
                 api_key=settings.openai_api_key,
+                lora_models=parse_openai_lora_models(settings.openai_lora_models),
             )
         )
     if ProviderRegistry.get(settings.llm_provider) is None:

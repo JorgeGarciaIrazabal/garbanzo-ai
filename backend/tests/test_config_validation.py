@@ -137,3 +137,34 @@ def test_openai_provider_and_searxng_require_base_urls():
     )
     assert "openai @ http://host.docker.internal:8090/v1" in summary
     assert "web search     : searxng (http://searxng:8080)" in summary
+
+
+def test_openai_lora_models_validation():
+    valid_json = (
+        '{"qwen4-35b-a3b-uncensored":{"base_model":"qwen4-35b-a3b","lora":[{"id":0,"scale":1.0}]}}'
+    )
+    fatal, warns = validate_startup_config(
+        _settings(
+            llm_provider="openai",
+            openai_base_url="http://host.docker.internal:8090/v1",
+            openai_lora_models=valid_json,
+        )
+    )
+    assert not fatal
+    assert not warns
+
+    fatal, _ = validate_startup_config(
+        _settings(openai_base_url="http://host.docker.internal:8090/v1", openai_lora_models="{bad")
+    )
+    assert any("OPENAI_LORA_MODELS" in f for f in fatal)
+
+    fatal, _ = validate_startup_config(
+        _settings(
+            openai_base_url="http://host.docker.internal:8090/v1",
+            openai_lora_models='{"x":{"base_model":"q","lora":[{"id":0,"scale":0}]}}',
+        )
+    )
+    assert any("scale" in f for f in fatal)
+
+    fatal, _ = validate_startup_config(_settings(openai_base_url="", openai_lora_models=valid_json))
+    assert any("OPENAI_BASE_URL" in f for f in fatal)

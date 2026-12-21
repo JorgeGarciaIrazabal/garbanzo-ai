@@ -200,11 +200,23 @@ def _is_unsupported_image_error(detail: str) -> bool:
 class OpenAIProvider(LLMProvider):
     """OpenAI-compatible HTTP provider (Gufo, llama-server, vLLM, etc.)."""
 
-    def __init__(self, base_url: str, api_key: str = ""):
+    def __init__(
+        self,
+        base_url: str,
+        api_key: str = "",
+        lora_models: dict[str, dict[str, Any]] | None = None,
+    ):
         self.base_url = base_url.rstrip("/")
         self._api_key = api_key
+        self._lora_models: dict[str, dict[str, Any]] = dict(lora_models or {})
         self._client: httpx.AsyncClient | None = None
         self._model_meta: dict[str, tuple[int | None, bool]] = {}
+
+    def _resolve_model(self, model: str) -> tuple[str, list[dict[str, Any]] | None]:
+        spec = self._lora_models.get(model)
+        if spec is None:
+            return model, None
+        return str(spec["base_model"]), list(spec["lora"])
 
     @property
     def name(self) -> str:
@@ -258,15 +270,18 @@ class OpenAIProvider(LLMProvider):
         return entries
 
     async def _get_model_meta(self, model: str) -> tuple[int | None, bool] | None:
-        cached = self._model_meta.get(model)
+        resolved, _ = self._resolve_model(model)
+        cached = self._model_meta.get(resolved)
         if cached is not None:
             return cached
         try:
             await self._refresh_model_meta()
         except Exception as e:
-            logger.warning("Failed to fetch OpenAI-compatible model metadata for %s: %s", model, e)
+            logger.warning(
+                "Failed to fetch OpenAI-compatible model metadata for %s: %s", resolved, e
+            )
             return None
-        return self._model_meta.get(model)
+        return self._model_meta.get(resolved)
 
     async def get_model_context_length(self, model: str) -> int | None:
         meta = await self._get_model_meta(model)
@@ -284,12 +299,15 @@ class OpenAIProvider(LLMProvider):
         stream: bool,
         tools: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
+        wire_model, lora = self._resolve_model(model)
         payload: dict[str, Any] = {
-            "model": model,
+            "model": wire_model,
             "messages": _to_openai_messages(messages),
             "stream": stream,
             "temperature": opts.temperature,
         }
+        if lora:
+            payload["lora"] = lora
         if stream:
             payload["stream_options"] = {"include_usage": True}
         if opts.max_tokens is not None:
@@ -606,6 +624,27 @@ class OpenAIProvider(LLMProvider):
                     id=model_id,
                     name=display_name,
                     description=description,
+                    context_length=ctx,
+                    supports_tools=True,
+                    supports_vision=has_vision,
+                    supports_thinking=True,
+                    thinking_levels=["off", "low", "medium", "high"],
+                    default_thinking_level="low",
+                )
+            )
+        seen_ids = {m.id for m in models}
+        for alias_id, spec in self._lora_models.items():
+            if alias_id in seen_ids:
+                continue
+            base_model = str(spec["base_model"])
+            if base_model not in self._model_meta:
+                continue
+            ctx, has_vision = self._model_meta[base_model]
+            models.append(
+                ModelInfo(
+                    id=alias_id,
+                    name=spec.get("name") or alias_id.replace("-", " ").title(),
+                    description=spec.get("description") or f"Local LoRA on {base_model}",
                     context_length=ctx,
                     supports_tools=True,
                     supports_vision=has_vision,

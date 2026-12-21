@@ -300,3 +300,75 @@ def test_topic_privacy_allows_local_openai_and_blocks_remote_openai(monkeypatch)
     )
     monkeypatch.setattr("app.topics.topic_semantic_curator.get_settings", lambda: remote_settings)
     assert TopicSemanticCurator._privacy_allows_call("openai", "gpt-5") is False
+
+
+@pytest.mark.asyncio
+async def test_lora_model_alias_lists_and_injects_per_request_lora():
+    captured_payloads: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/v1/models":
+            return httpx.Response(
+                200,
+                json={
+                    "data": [
+                        {
+                            "id": "qwen4-35b-a3b",
+                            "owned_by": "gufo",
+                            "context_length": 262144,
+                            "architecture": {"input_modalities": ["text", "image"]},
+                        }
+                    ]
+                },
+            )
+        captured_payloads.append(json.loads(request.content.decode("utf-8")))
+        if captured_payloads[-1].get("stream"):
+            body = _sse_bytes([{"choices": [{"delta": {"content": "ok"}}]}, "[DONE]"])
+            return httpx.Response(200, content=body, headers={"content-type": "text/event-stream"})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    provider = OpenAIProvider(
+        base_url="http://gufo-test:8090/v1",
+        lora_models={
+            "qwen4-35b-a3b-uncensored": {
+                "base_model": "qwen4-35b-a3b",
+                "lora": [{"id": 0, "scale": 1.0}],
+                "name": "Qwen4 35B A3B Uncensored",
+                "description": "Heretic v3 LoRA",
+            },
+            "ghost-alias": {
+                "base_model": "missing-model",
+                "lora": [{"id": 1, "scale": 1.0}],
+            },
+        },
+    )
+    provider._client = httpx.AsyncClient(
+        base_url=provider.base_url,
+        headers=provider._headers(),
+        transport=httpx.MockTransport(handler),
+    )
+
+    models = await provider.list_models()
+    assert [m.id for m in models] == ["qwen4-35b-a3b", "qwen4-35b-a3b-uncensored"]
+    alias = models[1]
+    assert alias.name == "Qwen4 35B A3B Uncensored"
+    assert alias.context_length == 262144
+    assert alias.supports_vision is True
+    assert await provider.get_model_context_length("qwen4-35b-a3b-uncensored") == 262144
+
+    # Alias request rewrites model -> base_model and attaches per-request lora
+    _ = [
+        c
+        async for c in provider.stream_chat(
+            [Message(role="user", content="hi", images=["iVBORw0KGgo="])],
+            model="qwen4-35b-a3b-uncensored",
+        )
+    ]
+    # Stock request does not attach lora
+    await provider.chat([Message(role="user", content="hi")], model="qwen4-35b-a3b")
+    await provider.close()
+
+    assert captured_payloads[0]["model"] == "qwen4-35b-a3b"
+    assert captured_payloads[0]["lora"] == [{"id": 0, "scale": 1.0}]
+    assert captured_payloads[1]["model"] == "qwen4-35b-a3b"
+    assert "lora" not in captured_payloads[1]

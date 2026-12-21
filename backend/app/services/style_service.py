@@ -100,6 +100,14 @@ BUILTIN_STYLES: list[dict[str, str | None]] = [
         "thinking_level": None,
     },
     {
+        "locale": "en",
+        "name": "Uncensored",
+        "description": "Direct, unfiltered replies using the local uncensored LoRA.",
+        "model_id": "qwen4-35b-a3b-uncensored",
+        "template_name": "Uncensored",
+        "thinking_level": None,
+    },
+    {
         "locale": "es",
         "name": "Conciso",
         "description": "Respuestas breves, directas y al punto.",
@@ -145,6 +153,14 @@ BUILTIN_STYLES: list[dict[str, str | None]] = [
         "description": "Redacción extensa, edición y pulido de textos con Mistral Large 4.",
         "model_id": "mistral-large-4:cloud",
         "template_name": "Coach de escritura",
+        "thinking_level": None,
+    },
+    {
+        "locale": "es",
+        "name": "Sin censura",
+        "description": "Respuestas directas y sin filtros usando el LoRA local sin censura.",
+        "model_id": "qwen4-35b-a3b-uncensored",
+        "template_name": "Sin censura",
         "thinking_level": None,
     },
 ]

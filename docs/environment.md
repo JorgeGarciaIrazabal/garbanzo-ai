@@ -12,6 +12,7 @@ LLM_PROVIDER=ollama                                 # "ollama" or "openai" (Gufo
 OLLAMA_BASE_URL=http://host.docker.internal:11434   # use http://localhost:11434 on native host (also used for embeddings + local decisions)
 OPENAI_BASE_URL=                                    # required when LLM_PROVIDER=openai or TOPIC_CURATOR_PROVIDER=openai (e.g. http://host.docker.internal:8090/v1)
 OPENAI_API_KEY=                                     # optional Bearer token for OPENAI_BASE_URL
+OPENAI_LORA_MODELS=                                 # optional JSON mapping virtual model IDs to {base_model, lora: [{id, scale}], name?, description?} for per-request Gufo LoRAs
 WEB_SEARCH_PROVIDER=ollama                          # "ollama" (hosted web_search/web_fetch) or "searxng" (self-hosted JSON search + direct fetch)
 SEARXNG_BASE_URL=                                   # required when WEB_SEARCH_PROVIDER=searxng (e.g. http://searxng:8080)
 OLLAMA_API_KEY=                                     # optional cloud/MCP bearer key read from process env (when WEB_SEARCH_PROVIDER=ollama)
