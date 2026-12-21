@@ -190,9 +190,11 @@ done
 # --- Install APK on a connected device (if any) -----------------------------
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
-if command -v adb >/dev/null 2>&1 && adb get-state >/dev/null 2>&1; then
+# Close lock fd 9 when invoking adb so an auto-spawned `adb fork-server` daemon
+# never inherits the flock on .ai/local/writer.lock after deploy.sh exits.
+if command -v adb >/dev/null 2>&1 && adb get-state 9>&- >/dev/null 2>&1; then
     step "Installing APK on connected Android device"
-    adb install -r "$APK_PATH" && echo "APK installed on device." \
+    adb install -r "$APK_PATH" 9>&- && echo "APK installed on device." \
         || echo "WARNING: adb install failed — APK is still at $APK_PATH"
 else
     echo ""
