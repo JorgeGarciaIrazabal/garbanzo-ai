@@ -4,6 +4,10 @@ Release notes for Garbanzo AI. Each entry is generated automatically on
 `just deploy` — Codex writes it from the release's commits and
 the user reports it addressed. See `scripts/changelog-instructions.md`.
 
+## v1.0.49 — 2026-12-21
+
+- Add per-request OpenAI LoRA aliases and built-in Uncensored styles in English and Spanish.
+
 ## v1.0.48 — 2026-12-20
 
 - Added support for OpenAI-compatible local LLM providers and self-hosted SearXNG web search.
